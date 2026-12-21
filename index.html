@@ -24,110 +24,250 @@
   #view { flex:1; overflow-y:auto; padding: 18px 16px 24px; animation: fade .25s ease; }
   @keyframes fade { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform:none; } }
   .serif { font-family: Georgia, "Times New Roman", serif; }
+  a { color:#3dff9e; }
 
   /* masthead */
-  .masthead { text-align:center; padding: 10px 0 4px; }
-  .masthead .kicker { font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:#b8a98f; }
-  .masthead h1 { font-family:Georgia, "Times New Roman", serif; font-size:31px; font-weight:700; letter-spacing:.01em; margin:4px 0 2px; }
+  .masthead { text-align:center; padding: 12px 0 4px; }
+  .kicker {
+    display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.22em; text-transform:uppercase;
+    background:#3dff9e; color:#10240f; padding:4px 12px; border-radius:7px; transform:rotate(-1.2deg);
+    box-shadow:2px 2px 0 rgba(0,0,0,.45);
+  }
+  .masthead h1 { font-family:Georgia, "Times New Roman", serif; font-size:40px; font-weight:800; letter-spacing:-.015em; line-height:1.05; margin:10px 0 4px; }
   .masthead .dateline { font-size:12.5px; color:#cbbfa3; }
-  .rule { border:none; border-top:1px solid rgba(243,233,215,.22); border-bottom:3px double rgba(243,233,215,.22); height:5px; margin:12px 0; }
+  .rule { border:none; border-top:1px solid rgba(243,233,215,.22); border-bottom:3px double rgba(243,233,215,.22); height:5px; margin:14px 0; }
 
   /* briefing */
   .briefing {
     background: linear-gradient(160deg, rgba(61,255,158,.09), rgba(61,255,158,.03));
-    border:1px solid rgba(61,255,158,.35); border-radius:16px; padding:14px 16px; margin-bottom:18px;
+    border:1.5px solid rgba(61,255,158,.4); border-radius:16px; padding:14px 16px; margin-bottom:18px;
   }
-  .briefing .who { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#3dff9e; font-weight:700; }
+  .briefing .who { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#3dff9e; font-weight:800; }
   .briefing .priv { font-size:11px; color:#b8a98f; margin:2px 0 8px; }
   .briefing p { font-size:14.5px; line-height:1.55; }
 
   /* progress */
   .progressWrap { margin: 2px 0 16px; }
-  .progressTrack { height:4px; border-radius:99px; background:rgba(243,233,215,.14); overflow:hidden; }
+  .progressTrack { height:6px; border-radius:99px; background:rgba(243,233,215,.14); overflow:hidden; }
   .progressFill { height:100%; background:#3dff9e; border-radius:99px; transition:width .35s ease; }
-  .progressText { font-size:11.5px; color:#b8a98f; margin-top:6px; letter-spacing:.06em; text-align:center; }
+  .progressText { font-size:11.5px; color:#b8a98f; margin-top:6px; letter-spacing:.06em; text-align:center; font-weight:700; }
 
-  .roomHead { margin: 22px 0 10px; }
-  .roomHead h2 { font-family:Georgia, "Times New Roman", serif; font-size:19px; }
-  .roomHead .purpose { font-size:12.5px; color:#b8a98f; margin-top:2px; line-height:1.45; }
+  .roomHead { margin: 24px 0 10px; }
+  .roomTag {
+    display:inline-block; font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+    color:#16130c; padding:3px 10px; border-radius:6px; transform:rotate(-1deg);
+    box-shadow:2px 2px 0 rgba(0,0,0,.45); margin-bottom:6px;
+  }
+  .roomHead h2 { font-family:Georgia, "Times New Roman", serif; font-size:24px; font-weight:800; letter-spacing:-.01em; }
+  .roomHead .purpose { font-size:12.5px; color:#b8a98f; margin-top:3px; line-height:1.45; }
 
   .card {
-    background: rgba(243,233,215,.045); border:1px solid rgba(243,233,215,.1);
-    border-radius:16px; padding:14px 16px; margin-bottom:12px;
+    background: rgba(243,233,215,.05); border:1.5px solid rgba(243,233,215,.13);
+    border-radius:18px; padding:14px 16px; margin-bottom:12px;
   }
   .card.read { opacity:.62; }
   .pHead { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
   .avatar {
-    width:36px; height:36px; border-radius:50%; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
-    font-size:13px; font-weight:800; color:#191c15; letter-spacing:.02em;
+    width:38px; height:38px; border-radius:50%; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:800; letter-spacing:.02em; border:2px solid rgba(0,0,0,.35);
   }
-  .pName { font-weight:700; font-size:14.5px; line-height:1.25; }
+  .tap { cursor:pointer; }
+  .tap:active { transform:scale(.97); }
+  .pName { font-weight:800; font-size:14.5px; line-height:1.25; }
   .pMeta { font-size:11.5px; color:#b8a98f; line-height:1.35; }
   .pBody { font-size:15px; line-height:1.58; white-space:pre-wrap; }
   .pFoot { display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap; }
   .chip {
-    font-size:11px; color:#cbbfa3; border:1px solid rgba(243,233,215,.2);
-    padding:3px 9px; border-radius:99px; letter-spacing:.03em;
+    font-size:11px; font-weight:700; color:#e6d9bd; border:1.5px solid rgba(243,233,215,.28);
+    background:rgba(243,233,215,.07); padding:3px 10px; border-radius:99px; letter-spacing:.02em;
   }
-  .chip.soon { color:#ffb340; border-color:rgba(255,179,64,.5); }
-  .chip.tomorrow { color:#3dff9e; border-color:rgba(61,255,158,.45); }
+  .chip.soon { background:#ffb340; color:#2a1a00; border-color:#ffb340; transform:rotate(-1deg); }
+  .chip.tomorrow { background:#3dff9e; color:#10240f; border-color:#3dff9e; transform:rotate(-1deg); }
   .spacer { flex:1; }
   button.act {
-    background:none; border:1px solid rgba(243,233,215,.28); color:#f3e9d7;
-    border-radius:99px; padding:6px 13px; font-size:12.5px; font-weight:700; cursor:pointer;
+    background:rgba(243,233,215,.06); border:1.5px solid rgba(243,233,215,.32); color:#f3e9d7;
+    border-radius:99px; padding:6px 14px; font-size:12.5px; font-weight:800; cursor:pointer;
+    box-shadow:2px 2px 0 rgba(0,0,0,.35);
   }
   button.act.on { background:#3dff9e; color:#10240f; border-color:#3dff9e; }
-  button.act:active { transform:scale(.96); }
+  button.act:active { transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(0,0,0,.35); }
 
   .thread { margin-top:12px; border-top:1px solid rgba(243,233,215,.1); padding-top:10px; display:none; }
   .thread.open { display:block; }
   .reply { display:flex; gap:9px; margin-bottom:10px; }
   .reply .avatar { width:28px; height:28px; font-size:11px; }
   .reply .rBody { font-size:14px; line-height:1.5; }
-  .reply .rName { font-weight:700; font-size:13px; }
+  .reply .rName { font-weight:800; font-size:13px; }
   .reply .rMeta { font-size:11px; color:#b8a98f; }
   .noReplies { font-size:13px; color:#b8a98f; margin-bottom:10px; }
   .composeRow { display:flex; gap:8px; align-items:flex-end; }
   textarea, input[type="text"] {
-    flex:1; background:rgba(0,0,0,.28); border:1px solid rgba(243,233,215,.22); color:#f3e9d7;
-    border-radius:12px; padding:10px 12px; font-size:14.5px; font-family:inherit; resize:vertical;
+    flex:1; background:rgba(0,0,0,.28); border:1.5px solid rgba(243,233,215,.24); color:#f3e9d7;
+    border-radius:12px; padding:10px 12px; font-size:14.5px; font-family:inherit; resize:vertical; width:100%;
   }
-  textarea:focus, input:focus { outline:1px solid rgba(61,255,158,.6); }
+  textarea:focus, input:focus { outline:1.5px solid rgba(61,255,158,.65); }
   button.send {
     background:#3dff9e; color:#10240f; border:none; border-radius:12px;
     padding:11px 16px; font-size:13.5px; font-weight:800; cursor:pointer; flex:0 0 auto;
+    box-shadow:2px 2px 0 rgba(0,0,0,.4);
   }
+  button.send:active { transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(0,0,0,.4); }
 
   .endCard { text-align:center; padding:26px 18px 8px; }
-  .endCard .big { font-family:Georgia, "Times New Roman", serif; font-size:21px; margin-bottom:6px; }
+  .endCard .big { font-family:Georgia, "Times New Roman", serif; font-size:24px; font-weight:800; margin-bottom:6px; }
   .endCard p { font-size:13.5px; color:#cbbfa3; line-height:1.55; }
   .quietLine { text-align:center; font-size:12px; color:#8f8268; margin-top:14px; letter-spacing:.05em; }
 
   /* rooms + directory */
-  .roomCard { cursor:pointer; }
-  .roomCard h3 { font-family:Georgia, "Times New Roman", serif; font-size:17.5px; margin-bottom:3px; }
+  .roomCard { cursor:pointer; box-shadow:3px 3px 0 rgba(0,0,0,.3); }
+  .roomCard h3 { font-family:Georgia, "Times New Roman", serif; font-size:20px; font-weight:800; margin-bottom:3px; }
   .roomCard .purpose { font-size:13px; color:#cbbfa3; line-height:1.5; }
-  .roomCard .meta { font-size:11.5px; color:#b8a98f; margin-top:8px; letter-spacing:.04em; }
-  .catHead { font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#b8a98f; margin:20px 0 10px; }
+  .roomCard .meta { font-size:11.5px; color:#b8a98f; margin-top:8px; letter-spacing:.04em; font-weight:700; }
+  .catHead { font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#b8a98f; margin:20px 0 10px; font-weight:800; }
   .memberRow { display:flex; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid rgba(243,233,215,.07); }
   .memberRow:last-child { border-bottom:none; }
-  .memberRow .avatar { width:32px; height:32px; font-size:12px; }
+  .memberRow .avatar { width:34px; height:34px; font-size:12px; }
   .memberRow .bio { font-size:12.5px; color:#b8a98f; line-height:1.4; }
-  .backBtn { background:none; border:none; color:#3dff9e; font-size:14px; font-weight:700; cursor:pointer; padding:2px 0 10px; }
-  .dangerBtn { background:none; border:1px solid rgba(255,120,100,.45); color:#ff9d8a; border-radius:99px; padding:8px 16px; font-size:13px; font-weight:700; cursor:pointer; }
+  .backBtn { background:none; border:none; color:#3dff9e; font-size:14px; font-weight:800; cursor:pointer; padding:2px 0 10px; }
+  .dangerBtn { background:none; border:1.5px solid rgba(255,120,100,.45); color:#ff9d8a; border-radius:99px; padding:8px 16px; font-size:13px; font-weight:800; cursor:pointer; }
 
-  /* shelf */
-  .profile { text-align:center; padding:8px 0 4px; }
-  .profile .avatar { width:64px; height:64px; font-size:22px; margin:0 auto 10px; }
-  .profile h2 { font-family:Georgia, "Times New Roman", serif; font-size:23px; }
-  .badge {
-    display:inline-block; font-size:11px; font-weight:800; letter-spacing:.1em; color:#10240f;
-    background:#3dff9e; border-radius:99px; padding:3px 11px; margin-top:8px; text-transform:uppercase;
+  /* profiles: MySpace soul, 2027 craft */
+  .profWrap { color:var(--pink); }
+  .profWrap .card { color:#f3e9d7; }
+  .prof {
+    background:var(--pbg); color:var(--pink); border:2px solid var(--pacc); border-radius:22px;
+    overflow:hidden; box-shadow:5px 5px 0 rgba(0,0,0,.35); margin-bottom:6px;
   }
-  .profile .sub { font-size:13px; color:#cbbfa3; margin-top:8px; line-height:1.55; }
+  .banner { height:104px; position:relative; background:var(--banner); }
+  .banner .pat { position:absolute; inset:0; }
+  .pat-glow { background:
+    radial-gradient(60% 110% at 16% 0%, rgba(255,255,255,.20), transparent 62%),
+    radial-gradient(50% 90% at 86% 8%, rgba(255,255,255,.13), transparent 60%); }
+  .pat-stripes { background:repeating-linear-gradient(45deg, var(--pat) 0 9px, transparent 9px 20px); }
+  .pat-dots { background-image:radial-gradient(var(--pat) 2.6px, transparent 3.2px); background-size:22px 22px; }
+  .pat-grid { background-image:linear-gradient(var(--pat) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--pat) 1.5px, transparent 1.5px); background-size:26px 26px; }
+  .pat-checker { background-image:conic-gradient(var(--pat) 25%, transparent 0 50%, var(--pat) 0 75%, transparent 0); background-size:28px 28px; }
+  .pat-confetti { background-image:
+    radial-gradient(var(--pat) 3px, transparent 3.6px),
+    radial-gradient(var(--pat) 2px, transparent 2.6px),
+    radial-gradient(var(--pat) 2.4px, transparent 3px);
+    background-size:46px 46px, 34px 34px, 58px 58px;
+    background-position:0 0, 12px 18px, 26px 6px; }
+  .profBody { padding:0 18px 18px; margin-top:-38px; position:relative; }
+  .profAvatar {
+    width:78px; height:78px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:27px; font-weight:800; border:3px solid var(--pbg); box-shadow:3px 3px 0 rgba(0,0,0,.35);
+  }
+  .profName { font-family:Georgia, "Times New Roman", serif; font-size:29px; font-weight:800; letter-spacing:-.01em; margin-top:10px; line-height:1.1; }
+  .badge {
+    display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    background:var(--pacc); color:var(--paccInk); border-radius:7px; padding:3px 10px; margin-top:8px;
+    transform:rotate(-1.4deg); box-shadow:2px 2px 0 rgba(0,0,0,.35);
+  }
+  .moodPill {
+    display:inline-block; font-size:12.5px; font-weight:700; color:var(--pacc);
+    border:1.5px solid var(--pacc); border-radius:99px; padding:3px 12px; margin:8px 0 0 8px;
+  }
+  .profBio { font-size:13px; color:var(--psoft); margin-top:10px; line-height:1.5; }
+  .profAbout { font-size:14.5px; line-height:1.62; margin-top:8px; white-space:pre-wrap; }
+  .songCard {
+    display:flex; gap:13px; align-items:center; margin-top:16px; padding:12px 14px;
+    border:1.5px solid var(--pacc); border-radius:16px;
+    background:color-mix(in srgb, var(--pacc) 9%, transparent);
+  }
+  .disc {
+    width:54px; height:54px; border-radius:50%; flex:0 0 auto; position:relative;
+    background:repeating-radial-gradient(circle, #171717 0 2px, #2b2b2b 2px 4px);
+    border:2px solid rgba(0,0,0,.45); box-shadow:2px 2px 0 rgba(0,0,0,.35);
+  }
+  .disc::after {
+    content:""; position:absolute; left:50%; top:50%; width:16px; height:16px; border-radius:50%;
+    background:var(--pacc); transform:translate(-50%,-50%); border:2px solid rgba(0,0,0,.4);
+  }
+  .songCard .onRepeat { font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--pacc); }
+  .songCard .songTitle { font-weight:800; font-size:15.5px; line-height:1.3; margin-top:2px; }
+  .songCard .songArtist { font-size:13px; color:var(--psoft); line-height:1.35; }
+  .songCard a.yt {
+    margin-left:auto; flex:0 0 auto; font-size:12px; font-weight:800; text-decoration:none;
+    color:var(--paccInk); background:var(--pacc); padding:8px 12px; border-radius:99px;
+    box-shadow:2px 2px 0 rgba(0,0,0,.35); text-align:center; line-height:1.25;
+  }
+  .secTag {
+    display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+    background:var(--pacc); color:var(--paccInk); padding:4px 11px; border-radius:7px;
+    transform:rotate(-1deg); box-shadow:2px 2px 0 rgba(0,0,0,.35); margin:20px 0 12px;
+  }
+  .top8 { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+  .top8 .tile {
+    background:color-mix(in srgb, var(--pink) 7%, transparent);
+    border:1.5px solid color-mix(in srgb, var(--pink) 16%, transparent);
+    border-radius:16px; padding:12px 4px 9px; text-align:center; cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .top8 .tile:active { transform:scale(.96); }
+  .top8 .avatar { width:46px; height:46px; font-size:15px; margin:0 auto 6px; }
+  .top8 .tName { font-size:11.5px; font-weight:800; line-height:1.25; }
+  .note {
+    background:color-mix(in srgb, var(--pink) 7%, transparent);
+    border:1.5px solid color-mix(in srgb, var(--pink) 15%, transparent);
+    border-radius:14px; padding:11px 13px; margin-bottom:10px;
+  }
+  .note:nth-child(odd) { transform:rotate(.35deg); }
+  .note:nth-child(even) { transform:rotate(-.35deg); }
+  .note .nHead { display:flex; align-items:center; gap:8px; margin-bottom:5px; }
+  .note .avatar { width:26px; height:26px; font-size:10.5px; }
+  .note .nName { font-weight:800; font-size:13px; }
+  .note .nMeta { font-size:11px; color:var(--psoft); }
+  .note .nBody { font-size:14px; line-height:1.52; white-space:pre-wrap; }
+  .note .chip { color:var(--psoft); border-color:color-mix(in srgb, var(--pink) 30%, transparent); background:transparent; }
+  .note .chip.soon { background:#ffb340; color:#2a1a00; border-color:#ffb340; }
+  .wallCompose textarea { background:color-mix(in srgb, var(--pink) 6%, transparent); border-color:color-mix(in srgb, var(--pink) 26%, transparent); color:var(--pink); }
+  .wallCompose button.send { background:var(--pacc); color:var(--paccInk); }
+
+  /* your porch + editor */
+  .privLine { font-size:12.5px; color:#b8a98f; text-align:center; margin:10px 0 2px; line-height:1.5; }
+  .editCard { margin-top:14px; }
+  .editCard h3 { font-family:Georgia, "Times New Roman", serif; font-size:19px; font-weight:800; margin-bottom:4px; }
+  .editCard .hint { font-size:12.5px; color:#b8a98f; line-height:1.5; margin-bottom:12px; }
+  .editLabel { font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#cbbfa3; margin:16px 0 8px; }
+  .themeGrid { display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; }
+  .themeSw { border-radius:14px; padding:9px 6px 7px; text-align:center; cursor:pointer; border:2px solid transparent; }
+  .themeSw .swName { font-size:10.5px; font-weight:800; line-height:1.2; margin-top:22px; }
+  .themeSw.sel { border-color:#f3e9d7; box-shadow:3px 3px 0 rgba(0,0,0,.4); }
+  .dotRow { display:flex; gap:10px; flex-wrap:wrap; }
+  .dotSw { width:34px; height:34px; border-radius:50%; cursor:pointer; border:2px solid rgba(0,0,0,.4); }
+  .dotSw.sel { outline:2.5px solid #f3e9d7; outline-offset:2px; }
+  .patRow { display:flex; gap:8px; flex-wrap:wrap; }
+  .patChip {
+    font-size:12.5px; font-weight:800; padding:7px 14px; border-radius:99px; cursor:pointer;
+    border:1.5px solid rgba(243,233,215,.32); color:#f3e9d7; background:rgba(243,233,215,.06);
+  }
+  .patChip.sel { background:#3dff9e; color:#10240f; border-color:#3dff9e; }
+  .songPresets { display:flex; flex-direction:column; gap:7px; }
+  .songPreset {
+    text-align:left; font-size:13px; font-weight:700; padding:9px 13px; border-radius:12px; cursor:pointer;
+    border:1.5px solid rgba(243,233,215,.24); color:#f3e9d7; background:rgba(243,233,215,.05); font-family:inherit;
+  }
+  .songPreset .lane { font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#b8a98f; display:block; margin-bottom:1px; }
+  .songPreset.sel { border-color:#3dff9e; background:rgba(61,255,158,.1); }
+  .pickGrid { display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; }
+  .pickTile {
+    border-radius:14px; padding:10px 4px 8px; text-align:center; cursor:pointer; position:relative;
+    background:rgba(243,233,215,.05); border:1.5px solid rgba(243,233,215,.14);
+  }
+  .pickTile .avatar { width:40px; height:40px; font-size:13px; margin:0 auto 5px; }
+  .pickTile .tName { font-size:11px; font-weight:800; line-height:1.25; color:#f3e9d7; }
+  .pickTile.sel { border-color:#3dff9e; background:rgba(61,255,158,.1); }
+  .pickTile .check {
+    position:absolute; top:-7px; right:-5px; width:20px; height:20px; border-radius:50%;
+    background:#3dff9e; color:#10240f; font-size:12px; font-weight:800; line-height:20px;
+    box-shadow:1.5px 1.5px 0 rgba(0,0,0,.4);
+  }
+  .editNote { font-size:12.5px; color:#ffb340; margin-top:8px; min-height:16px; }
+
   .howto p { font-size:14px; line-height:1.62; margin-bottom:10px; }
   .howto b { color:#fff6e3; }
-  .secHead { font-family:Georgia, "Times New Roman", serif; font-size:18px; margin:24px 0 10px; }
+  .secHead { font-family:Georgia, "Times New Roman", serif; font-size:20px; font-weight:800; margin:24px 0 10px; }
   .emptyNote { font-size:13.5px; color:#b8a98f; line-height:1.55; padding:4px 0 8px; }
 
   /* tab bar */
@@ -139,7 +279,7 @@
   }
   #tabs button {
     flex:1; background:none; border:none; color:#b8a98f; cursor:pointer;
-    font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; padding:8px 0 2px;
+    font-size:10.5px; font-weight:800; letter-spacing:.11em; text-transform:uppercase; padding:8px 0 2px;
   }
   #tabs button .dot { display:block; width:5px; height:5px; border-radius:50%; background:transparent; margin:0 auto 4px; }
   #tabs button.on { color:#f3e9d7; }
@@ -149,82 +289,307 @@
 </head>
 <body>
 <div id="app">
-  <div id="stamp">P1</div>
+  <div id="stamp">P2</div>
   <main id="view"></main>
   <nav id="tabs">
     <button id="tab-edition" data-action="tab" data-tab="edition"><span class="dot"></span>Edition</button>
     <button id="tab-rooms" data-action="tab" data-tab="rooms"><span class="dot"></span>Rooms</button>
     <button id="tab-directory" data-action="tab" data-tab="directory"><span class="dot"></span>Directory</button>
-    <button id="tab-shelf" data-action="tab" data-tab="shelf"><span class="dot"></span>Shelf</button>
+    <button id="tab-porch" data-action="tab" data-tab="porch"><span class="dot"></span>Your Porch</button>
   </nav>
 </div>
 
 <script>
 'use strict';
 /* ================= Porch =================
-   Social media that ends. A daily edition from your rooms.
-   Constitution: finite edition, no metrics anywhere, rooms capped
-   at 40, posts expire in 7 days, no ads. A connected agent is
-   invisible to everyone else: it reads for its owner and briefs
-   them privately, and it cannot post or reply. */
+   Social media that ends. A daily edition from your rooms, and a
+   page that looks like you. Constitution: finite edition, no
+   metrics anywhere, rooms capped at 40, posts and wall notes
+   expire in 7 days, no ads. A connected agent is invisible to
+   everyone else: it reads for its owner and briefs them
+   privately, and it cannot post or reply. Your Top 8 is chosen
+   by you, never counted or ordered by the system. */
 
 var HOUR = 3600000, DAY = 86400000;
 var NOW0 = Date.now();
 function hoursAgo(h) { return NOW0 - h * HOUR; }
 
-/* ---------- seeded members (fictional) ---------- */
+/* ---------- themes and banner patterns ---------- */
+var THEMES = {
+  dusk:      { name:"Dusk Porch",     bg:"#241d16", ink:"#f7ead2", soft:"#c9b393", pat:"rgba(255,255,255,.13)",
+               banner:"linear-gradient(150deg,#4a3319 0%,#2a1e10 55%,#1d150e 100%)" },
+  jade:      { name:"Jade Static",    bg:"#0d1512", ink:"#eafff3", soft:"#9fd8bb", pat:"rgba(61,255,158,.16)",
+               banner:"linear-gradient(150deg,#14532d 0%,#0c2a1c 55%,#08110d 100%)" },
+  vapor:     { name:"Vapor",          bg:"#1d1430", ink:"#f3e9ff", soft:"#c4a8e8", pat:"rgba(255,255,255,.14)",
+               banner:"linear-gradient(150deg,#4c1d95 0%,#2a1450 55%,#14102e 100%)" },
+  newsprint: { name:"Newsprint",      bg:"#f4ecd9", ink:"#1c1a16", soft:"#5c5546", pat:"rgba(28,26,22,.12)",
+               banner:"linear-gradient(150deg,#e3d3ae 0%,#efe4c8 55%,#f4ecd9 100%)" },
+  garden:    { name:"Midnight Garden",bg:"#101c1a", ink:"#e6f5ec", soft:"#a3c9b4", pat:"rgba(255,255,255,.12)",
+               banner:"linear-gradient(150deg,#1b4638 0%,#123028 55%,#0a1512 100%)" },
+  sunset:    { name:"Sunset Strip",   bg:"#2a1420", ink:"#ffe9dc", soft:"#e0a98f", pat:"rgba(255,255,255,.13)",
+               banner:"linear-gradient(150deg,#7a2a3a 0%,#4a1c2c 55%,#2a1420 100%)" },
+  mono:      { name:"Mono",           bg:"#111111", ink:"#f5f5f5", soft:"#a8a8a8", pat:"rgba(255,255,255,.17)",
+               banner:"linear-gradient(150deg,#333333 0%,#1c1c1c 55%,#0d0d0d 100%)" },
+  bubblegum: { name:"Bubblegum",      bg:"#fff0f6", ink:"#3d1226", soft:"#8a4a68", pat:"rgba(61,18,38,.11)",
+               banner:"linear-gradient(150deg,#ffb3d1 0%,#ffd6e8 55%,#fff0f6 100%)" }
+};
+var PATTERNS = [
+  { id:"glow", name:"Glow" }, { id:"stripes", name:"Stripes" }, { id:"dots", name:"Dots" },
+  { id:"grid", name:"Grid" }, { id:"checker", name:"Checker" }, { id:"confetti", name:"Confetti" }
+];
+var ACCENTS = [
+  { c:"#3dff9e", ink:"#10240f" }, { c:"#ffb340", ink:"#2a1a00" }, { c:"#ff7ad9", ink:"#3d0a2a" },
+  { c:"#6fc3ff", ink:"#0a2438" }, { c:"#b388ff", ink:"#241040" }, { c:"#ff6b4a", ink:"#3d1408" },
+  { c:"#ffd166", ink:"#33240a" }, { c:"#6fd3c5", ink:"#07332d" }, { c:"#e93d82", ink:"#ffffff" },
+  { c:"#f5f5f5", ink:"#111111" }
+];
+/* song presets for George's page, from his lanes */
+var SONG_PRESETS = [
+  { lane:"Liquid drum and bass", title:"Together", artist:"Logistics" },
+  { lane:"Liquid drum and bass", title:"Touch", artist:"Hybrid Minds" },
+  { lane:"Liquid drum and bass", title:"Nocturne", artist:"Keeno" },
+  { lane:"Liquid drum and bass", title:"Begin by Letting Go", artist:"Etherwood" },
+  { lane:"Tech house", title:"Shaolin Dreams", artist:"Michael Bibi" },
+  { lane:"Tech house", title:"All Night Long", artist:"Chris Stussy" },
+  { lane:"Minimal", title:"Gravity", artist:"Boris Brejcha" },
+  { lane:"Minimal", title:"Purple Noise", artist:"Boris Brejcha" }
+];
+
+/* ---------- seeded members (fictional people, real pages) ---------- */
 var MEMBERS = {
-  george:  { name:"George", bio:"Builds apps and games. Cutler Bay." },
-  marisol: { name:"Marisol Vega", bio:"School nurse. Mango tree out back that will not quit." },
-  tomas:   { name:"Tomas Reyes", bio:"Retired electrician. Forty years of other people's wiring." },
-  june:    { name:"June Park", bio:"Baker. Up at 4, asleep by 9, no regrets." },
-  devon:   { name:"Devon Clarke", bio:"Makes liquid tunes in a spare bedroom in Kendall." },
-  priya:   { name:"Priya Nair", bio:"Software engineer. Ships small tools on weekends." },
-  marcus:  { name:"Marcus Bell", bio:"High school history teacher. Collects records he cannot afford." },
-  rosa:    { name:"Rosa Delgado", bio:"Grows everything. Gives most of it away." },
-  henry:   { name:"Henry Okafor", bio:"Mechanic. If it has a chain, he can fix it." },
-  lila:    { name:"Lila Tran", bio:"Illustrator. Draws strangers on the Metrorail." },
-  sam:     { name:"Sam Whitaker", bio:"Fishes Biscayne Bay most mornings. Releases almost everything." },
-  ana:     { name:"Ana Ruiz", bio:"ER nurse. Night shift. Professional napper." },
-  ben:     { name:"Ben Kowalski", bio:"Carpenter. Builds furniture that outlives the house." },
-  faith:   { name:"Faith Mensah", bio:"Grad student, public health. Data person." },
-  diego:   { name:"Diego Fuentes", bio:"Line cook. Sunday sauce is a personality trait." },
-  carol:   { name:"Carol Nguyen", bio:"Librarian. Knows where everything is." },
-  pete:    { name:"Pete Sandoval", bio:"Rides a Guerrilla 450. Card Sound Road regular." },
-  ingrid:  { name:"Ingrid Larsen", bio:"Sails out of Dinner Key. Rain gear opinions." },
-  yusuf:   { name:"Yusuf Ali", bio:"Photographer. Chases the last ten minutes of light." }
+  george:  { name:"George", bio:"Builds apps and games. Cutler Bay.",
+    theme:"jade", accent:"#3dff9e", accInk:"#10240f", pattern:"grid",
+    mood:"building something small and honest",
+    about:"I make small apps and games and put them on the internet for free. I like finite things, quiet rooms, and music with space in it. This page is exactly as decorated as I want it to be, which is the whole point.",
+    song:{ title:"Together", artist:"Logistics" },
+    top8:["devon","lila","priya","pete","rosa","marisol","faith","marcus"],
+    wall:[
+      { author:"devon", ts:hoursAgo(30), body:"Your page finally looks like your music taste. Took long enough." },
+      { author:"pete", ts:hoursAgo(52), body:"Sunday loop, wheels up 6:30. You said maybe. Maybe means yes, I checked." },
+      { author:"rosa", ts:hoursAgo(90), body:"The cuttings you took are still alive, I can tell. Good hands." }
+    ] },
+  marisol: { name:"Marisol Vega", bio:"School nurse. Mango tree out back that will not quit.",
+    theme:"sunset", accent:"#ff9e5e", accInk:"#3d1e08", pattern:"dots",
+    mood:"mango season, send help",
+    about:"School nurse by day, mango distributor by force of nature. I have lived on this street nineteen years and I know whose porch light means what. If you are new here, come by and I will feed you something.",
+    song:{ title:"Chan Chan", artist:"Buena Vista Social Club" },
+    top8:["rosa","june","ana","tomas","ben","george","carol","diego"],
+    wall:[
+      { author:"ana", ts:hoursAgo(20), body:"The mango bag had my name on it. I nearly cried in your driveway. Thank you." },
+      { author:"june", ts:hoursAgo(64), body:"Your tree is a public utility at this point. The county should pay it." },
+      { author:"rosa", ts:hoursAgo(120), body:"Nineteen years and you still wave at every car. Never change." }
+    ] },
+  tomas:   { name:"Tomas Reyes", bio:"Retired electrician. Forty years of other people's wiring.",
+    theme:"mono", accent:"#d8d8d8", accInk:"#111111", pattern:"stripes",
+    mood:"retired, not tired",
+    about:"Forty years pulling wire in other people's walls. Now I fix things for neighbors and refuse payment in anything but coffee. If your breaker keeps tripping, do not keep resetting it. Call me first.",
+    song:{ title:"Folsom Prison Blues", artist:"Johnny Cash" },
+    top8:["ben","henry","rosa","marisol","george","sam","carol","pete"],
+    wall:[
+      { author:"ben", ts:hoursAgo(40), body:"You rewired my whole shop panel and asked for one coffee. I owe you a truck bed of lumber." },
+      { author:"marisol", ts:hoursAgo(96), body:"The porch light works again. The street feels safer already." }
+    ] },
+  june:    { name:"June Park", bio:"Baker. Up at 4, asleep by 9, no regrets.",
+    theme:"bubblegum", accent:"#e93d82", accInk:"#ffffff", pattern:"dots",
+    mood:"up at 4, flour on everything",
+    about:"I bake for a cafe in South Miami and I am in bed before your favorite show starts. Sourdough is a pet you can eat. Yes, my starter has a name. No, I will not be taking questions about it.",
+    song:{ title:"Lovely Day", artist:"Bill Withers" },
+    top8:["rosa","marisol","ana","diego","carol","george","lila","ben"],
+    wall:[
+      { author:"diego", ts:hoursAgo(26), body:"That cardamom bun you left at the kitchen door. I think about it weekly." },
+      { author:"carol", ts:hoursAgo(80), body:"Starter update request, as is my right as a friend." },
+      { author:"ana", ts:hoursAgo(130), body:"You are awake when I get off shift and asleep when I wake up. Ships passing, but with bread." }
+    ] },
+  devon:   { name:"Devon Clarke", bio:"Makes liquid tunes in a spare bedroom in Kendall.",
+    theme:"vapor", accent:"#b388ff", accInk:"#241040", pattern:"grid",
+    mood:"in the studio, do not knock",
+    about:"Producer, spare bedroom division. Liquid drum and bass is the whole personality and I have made peace with that. Forty unfinished sketches and counting. The finished ones are coming, they are just shy.",
+    song:{ title:"Nocturne", artist:"Keeno" },
+    top8:["lila","marcus","faith","priya","george","ben","yusuf","carol"],
+    wall:[
+      { author:"lila", ts:hoursAgo(14), body:"Play the 2022 sketch for the room already. We have waited years. Years, Devon." },
+      { author:"marcus", ts:hoursAgo(58), body:"Your restraint lecture in the room was correct and I hate that." },
+      { author:"george", ts:hoursAgo(100), body:"Studio door closed means genius or nap. Both respected here." }
+    ] },
+  priya:   { name:"Priya Nair", bio:"Software engineer. Ships small tools on weekends.",
+    theme:"jade", accent:"#2ee6a8", accInk:"#06301f", pattern:"confetti",
+    mood:"shipping small things",
+    about:"Engineer. I build tiny tools for tiny audiences and I think that is the purest form of the craft. Nine users who love you beats nine thousand who tolerate you. Ask me about my decision log, I dare you.",
+    song:{ title:"Awake", artist:"Tycho" },
+    top8:["faith","devon","yusuf","george","lila","marcus","ana","carol"],
+    wall:[
+      { author:"faith", ts:hoursAgo(18), body:"Your cousins are the best QA team in Florida and it is not close." },
+      { author:"yusuf", ts:hoursAgo(72), body:"The decision log idea saved my shoot last week. Stealing it forever." }
+    ] },
+  marcus:  { name:"Marcus Bell", bio:"High school history teacher. Collects records he cannot afford.",
+    theme:"newsprint", accent:"#e0574b", accInk:"#ffffff", pattern:"stripes",
+    mood:"grading papers, playing records",
+    about:"I teach history to teenagers, which means I compete with phones for a living and occasionally win. Vinyl only, front to back, no skips. My students think I am ancient. My record shelf disagrees.",
+    song:{ title:"Grow", artist:"Calibre" },
+    top8:["devon","lila","carol","faith","george","priya","rosa","ben"],
+    wall:[
+      { author:"carol", ts:hoursAgo(34), body:"Kind of Blue night was perfect. Phones in another room should be law." },
+      { author:"devon", ts:hoursAgo(88), body:"You were right about space in the old tunes. There, I said it on your wall." },
+      { author:"lila", ts:hoursAgo(140), body:"Calibre on repeat is a personality and honestly a good one." }
+    ] },
+  rosa:    { name:"Rosa Delgado", bio:"Grows everything. Gives most of it away.",
+    theme:"garden", accent:"#ff8a70", accInk:"#3d1408", pattern:"dots",
+    mood:"the oregano is winning",
+    about:"My yard is a small farm that refuses to stay small. Cuttings by the mailbox, seeds in envelopes, advice whether you asked or not. Everything I grow, I give away. That is the entire business model.",
+    song:{ title:"Dos Gardenias", artist:"Buena Vista Social Club" },
+    top8:["marisol","june","carol","ana","george","tomas","diego","sam"],
+    wall:[
+      { author:"june", ts:hoursAgo(44), body:"Both monstera cuttings rooted. You are a plant grandmother now." },
+      { author:"carol", ts:hoursAgo(110), body:"Seed swap Saturday. I am bringing the good envelopes this time." },
+      { author:"marisol", ts:hoursAgo(150), body:"Your oregano owns my side yard and we have reached an understanding." }
+    ] },
+  henry:   { name:"Henry Okafor", bio:"Mechanic. If it has a chain, he can fix it.",
+    theme:"dusk", accent:"#ffb340", accInk:"#33200a", pattern:"checker",
+    mood:"grease under the nails, always",
+    about:"Motorcycle mechanic, twenty years. I have heard every noise a bike can make and I can tell you which ones matter. Check your chain. Check your tires. Then come see me about the rest.",
+    song:{ title:"La Grange", artist:"ZZ Top" },
+    top8:["pete","sam","ben","tomas","george","ingrid","diego","marcus"],
+    wall:[
+      { author:"pete", ts:hoursAgo(9), body:"Chain checked, driveway, like a person who learns. Proud of me?" },
+      { author:"ingrid", ts:hoursAgo(66), body:"You fixed the boat trailer lights and refused money. Dinner is on us, no arguments." }
+    ] },
+  lila:    { name:"Lila Tran", bio:"Illustrator. Draws strangers on the Metrorail.",
+    theme:"vapor", accent:"#ff7ad9", accInk:"#3d0a2a", pattern:"confetti",
+    mood:"drawing strangers, judging playlists",
+    about:"Illustrator. I draw people on the Metrorail who will never know. Liquid drum and bass for the night drive, strong opinions about both. If your track pick is weak I will tell you with love.",
+    song:{ title:"Begin by Letting Go", artist:"Etherwood" },
+    top8:["devon","faith","marcus","yusuf","george","priya","carol","june"],
+    wall:[
+      { author:"faith", ts:hoursAgo(11), body:"Blurred Memories made the list and I feel extremely validated." },
+      { author:"yusuf", ts:hoursAgo(54), body:"Saw the Metrorail sketches. The sleeping man with the newspaper is a masterpiece." },
+      { author:"devon", ts:hoursAgo(118), body:"Judging playlists is a public service and you are employee of the month." }
+    ] },
+  sam:     { name:"Sam Whitaker", bio:"Fishes Biscayne Bay most mornings. Releases almost everything.",
+    theme:"garden", accent:"#6fd3c5", accInk:"#07332d", pattern:"stripes",
+    mood:"on the water by dawn",
+    about:"I fish Biscayne Bay most mornings and let almost everything go. It is not about the fish. It is about being the only person awake on glass water while the city is still deciding to start.",
+    song:{ title:"A Pirate Looks at Forty", artist:"Jimmy Buffett" },
+    top8:["ingrid","pete","henry","rosa","george","tomas","ben","ana"],
+    wall:[
+      { author:"ingrid", ts:hoursAgo(28), body:"The manatee report made my whole week. Glass water mornings forever." },
+      { author:"pete", ts:hoursAgo(84), body:"Bike one Sunday, kayak the next. We are becoming people with a rotation." }
+    ] },
+  ana:     { name:"Ana Ruiz", bio:"ER nurse. Night shift. Professional napper.",
+    theme:"mono", accent:"#9db4ff", accInk:"#101a33", pattern:"glow",
+    mood:"night shift, professional napper",
+    about:"ER nurse, nights. I sleep when the sun is up and I have opinions about blackout curtains that border on religious. Sunday sauce is my reset button. Do not text me at noon, I am in the void.",
+    song:{ title:"Teardrop", artist:"Massive Attack" },
+    top8:["marisol","june","diego","rosa","faith","george","carol","priya"],
+    wall:[
+      { author:"marisol", ts:hoursAgo(16), body:"Mango bag secured for the night shift queen. Sleep well, hero." },
+      { author:"diego", ts:hoursAgo(60), body:"Brown the paste. Your grandmother and I are in agreement and that settles it." },
+      { author:"june", ts:hoursAgo(126), body:"Bread delivery at 7:15 sharp next shift. Porch pickup, no knocking." }
+    ] },
+  ben:     { name:"Ben Kowalski", bio:"Carpenter. Builds furniture that outlives the house.",
+    theme:"dusk", accent:"#e0a458", accInk:"#33200a", pattern:"grid",
+    mood:"measuring twice",
+    about:"Carpenter. I build tables that will outlive the houses they sit in. Slow work, honest joints, no particle board on my watch. Also I rescue dead synthesizers, which is carpentry for robots.",
+    song:{ title:"Wildflowers", artist:"Tom Petty" },
+    top8:["tomas","henry","devon","rosa","george","marcus","june","sam"],
+    wall:[
+      { author:"devon", ts:hoursAgo(48), body:"The Juno sings again because of you. The owner cried, I almost cried." },
+      { author:"tomas", ts:hoursAgo(102), body:"That table you built will be here when the house is a parking lot." }
+    ] },
+  faith:   { name:"Faith Mensah", bio:"Grad student, public health. Data person.",
+    theme:"newsprint", accent:"#5b93e6", accInk:"#0a1830", pattern:"dots",
+    mood:"cleaning data, again",
+    about:"Public health grad student. I spend my days cleaning datasets that other people swore were clean. Four spellings of one clinic is my villain origin story. The analysis is the easy part. It is always the easy part.",
+    song:{ title:"Blurred Memories", artist:"Bop" },
+    top8:["priya","lila","devon","marcus","ana","george","yusuf","carol"],
+    wall:[
+      { author:"priya", ts:hoursAgo(13), body:"Yes, Yes, YES, and the letter y. We are in the same war." },
+      { author:"lila", ts:hoursAgo(70), body:"Data janitor by day, night drive tastemaker by night. Range." }
+    ] },
+  diego:   { name:"Diego Fuentes", bio:"Line cook. Sunday sauce is a personality trait.",
+    theme:"sunset", accent:"#ff6b4a", accInk:"#3d1408", pattern:"checker",
+    mood:"sauce is on, do not rush it",
+    about:"Line cook. I feed two hundred strangers a night and then go home and cook slowly for people I love. Sunday sauce takes all afternoon because it should. Roasting my own coffee now, send patience.",
+    song:{ title:"El Cantante", artist:"Hector Lavoe" },
+    top8:["ana","june","marisol","marcus","george","rosa","ben","henry"],
+    wall:[
+      { author:"ana", ts:hoursAgo(36), body:"Family argument settled by a line cook. Grandmother approves from beyond." },
+      { author:"marcus", ts:hoursAgo(92), body:"The darker Huila roast was correct. Chocolate is never a mistake." },
+      { author:"june", ts:hoursAgo(144), body:"Trade you a loaf for a jar of sauce. This is a standing offer forever." }
+    ] },
+  carol:   { name:"Carol Nguyen", bio:"Librarian. Knows where everything is.",
+    theme:"bubblegum", accent:"#b04ae9", accInk:"#ffffff", pattern:"stripes",
+    mood:"knows where everything is",
+    about:"Librarian, which means I am a search engine with better manners. I keep the seed envelopes labeled and the reading list honest. If it exists, I can find it. If it does not exist, I will help you want something better.",
+    song:{ title:"Feeling Good", artist:"Nina Simone" },
+    top8:["rosa","marcus","lila","june","faith","george","ana","priya"],
+    wall:[
+      { author:"rosa", ts:hoursAgo(22), body:"Your labeled envelopes are the backbone of the seed swap. Backbone." },
+      { author:"marcus", ts:hoursAgo(76), body:"You found that pressing in one day. One. Day. Witchcraft." },
+      { author:"faith", ts:hoursAgo(132), body:"The reading list you made me is perfect and I am only slightly mad about it." }
+    ] },
+  pete:    { name:"Pete Sandoval", bio:"Rides a Guerrilla 450. Card Sound Road regular.",
+    theme:"sunset", accent:"#ffc24a", accInk:"#33240a", pattern:"stripes",
+    mood:"wheels up at sunrise",
+    about:"I ride a Guerrilla 450 down Card Sound Road before the heat wakes up. Coffee at the Last Chance, home by nine. The heron in the road and I have an understanding. Early loops are the whole religion.",
+    song:{ title:"Ramblin' Man", artist:"The Allman Brothers Band" },
+    top8:["henry","ingrid","sam","george","tomas","diego","ben","yusuf"],
+    wall:[
+      { author:"ingrid", ts:hoursAgo(32), body:"Thermos packed. See you at the Shell, do not be late this time." },
+      { author:"sam", ts:hoursAgo(98), body:"The heron asked about you. I told him Sunday." },
+      { author:"henry", ts:hoursAgo(148), body:"Chain. Driveway. Tonight. This is a wall post and a warning." }
+    ] },
+  ingrid:  { name:"Ingrid Larsen", bio:"Sails out of Dinner Key. Rain gear opinions.",
+    theme:"garden", accent:"#7be0a3", accInk:"#0a2e18", pattern:"confetti",
+    mood:"checking the wind",
+    about:"I sail out of Dinner Key and ride when the wind is wrong for sailing, which in Florida is often. Rain gear opinions are strong and earned the expensive way. Mesh jacket. Boots that drain. Socks in a zip bag.",
+    song:{ title:"Dreams", artist:"Fleetwood Mac" },
+    top8:["sam","pete","ana","rosa","george","henry","lila","carol"],
+    wall:[
+      { author:"sam", ts:hoursAgo(42), body:"Wind check says Saturday is ours. Bringing the good rope." },
+      { author:"ana", ts:hoursAgo(108), body:"Zip bag socks saved my commute home. You are a prophet." }
+    ] },
+  yusuf:   { name:"Yusuf Ali", bio:"Photographer. Chases the last ten minutes of light.",
+    theme:"mono", accent:"#ffd166", accInk:"#241a00", pattern:"dots",
+    mood:"chasing last light",
+    about:"Photographer. I plan shoots with every tool available and then go stand in the actual light like it is 1975. The generated version is prettier. The real one is better. That gap is my whole job.",
+    song:{ title:"Blue in Green", artist:"Miles Davis" },
+    top8:["lila","priya","faith","devon","george","marcus","ingrid","carol"],
+    wall:[
+      { author:"lila", ts:hoursAgo(46), body:"Prettier is easy, better is the job. I am stealing that for my sketchbook." },
+      { author:"priya", ts:hoursAgo(114), body:"Your scout frames made my little tool look like a product. Thank you." }
+    ] }
 };
 
-/* ---------- seeded rooms ---------- */
+/* ---------- seeded rooms (each with its own color) ---------- */
 var ROOMS = [
-  { id:"neighbors", name:"Cutler Bay Neighbors", cat:"Neighborhood", base:true, count:23,
+  { id:"neighbors", name:"Cutler Bay Neighbors", cat:"Neighborhood", base:true, count:23, color:"#ffb340",
     purpose:"The streets around us. Lost dogs, spare mangoes, road work, who needs a hand.",
     members:["george","marisol","tomas","june","rosa","ben","ana"] },
-  { id:"dnb", name:"Liquid DnB Crate Diggers", cat:"Music", base:true, count:31,
+  { id:"dnb", name:"Liquid DnB Crate Diggers", cat:"Music", base:true, count:31, color:"#b388ff",
     purpose:"Rollers, soulful steppers, and the tunes you put on for the drive home.",
     members:["george","devon","lila","marcus","faith"] },
-  { id:"buildai", name:"People Who Build With AI", cat:"Making things", base:true, count:27,
+  { id:"buildai", name:"People Who Build With AI", cat:"Making things", base:true, count:27, color:"#3dff9e",
     purpose:"Practitioners only. What you shipped, what broke, what you learned.",
     members:["george","priya","faith","yusuf","devon"] },
-  { id:"riders", name:"Miami Riders", cat:"Outdoors", base:true, count:18,
+  { id:"riders", name:"Miami Riders", cat:"Outdoors", base:true, count:18, color:"#6fc3ff",
     purpose:"Routes, weather calls, and coffee stops within a tank of Miami.",
     members:["george","pete","ingrid","henry","sam"] },
-  { id:"garden", name:"South Dade Garden Exchange", cat:"Neighborhood", base:false, count:14,
+  { id:"garden", name:"South Dade Garden Exchange", cat:"Neighborhood", base:false, count:14, color:"#7be0a3",
     purpose:"Cuttings, seeds, and surplus. Trade, do not sell.",
     members:["rosa","june","carol"] },
-  { id:"coffee", name:"Home Coffee Roasters", cat:"Food", base:false, count:22,
+  { id:"coffee", name:"Home Coffee Roasters", cat:"Food", base:false, count:22, color:"#e0a458",
     purpose:"Green beans, roast logs, and honest cupping notes.",
     members:["diego","marcus"] },
-  { id:"sauce", name:"Sunday Sauce Society", cat:"Food", base:false, count:19,
+  { id:"sauce", name:"Sunday Sauce Society", cat:"Food", base:false, count:19, color:"#ff6b4a",
     purpose:"One pot, all afternoon. Recipes and strong opinions.",
     members:["diego","ana","june"] },
-  { id:"synth", name:"Garage Synth Repair", cat:"Making things", base:false, count:11,
+  { id:"synth", name:"Garage Synth Repair", cat:"Making things", base:false, count:11, color:"#ff7ad9",
     purpose:"Dead keys, leaky caps, and bringing old boards back.",
     members:["devon","ben"] },
-  { id:"paddlers", name:"Biscayne Bay Paddlers", cat:"Outdoors", base:false, count:26,
+  { id:"paddlers", name:"Biscayne Bay Paddlers", cat:"Outdoors", base:false, count:26, color:"#6fd3c5",
     purpose:"Sunrise launches and where the manatees were.",
     members:["sam","ingrid"] },
-  { id:"vinyl", name:"Vinyl Only, No Skips", cat:"Music", base:false, count:34,
+  { id:"vinyl", name:"Vinyl Only, No Skips", cat:"Music", base:false, count:34, color:"#ffd166",
     purpose:"One record, front to back, then we talk about it.",
     members:["marcus","lila","carol"] }
 ];
@@ -265,6 +630,8 @@ var POSTS = [
     body:"Not a ride report, a launch report: took the kayak out at dawn instead. Bay was glass. A manatee surfaced next to me close enough to hear it breathe. Some mornings the bike can wait." },
   { id:"p-rosa-swap", room:"garden", author:"rosa", ts:hoursAgo(20), edition:false,
     body:"Seed swap Saturday at my place, 9am. Bring envelopes, leave with more than you brought. That is how it always goes." },
+  { id:"p-carol-envelopes", room:"garden", author:"carol", ts:hoursAgo(31), edition:false,
+    body:"Seed swap logistics, since someone has to: I am bringing labeled envelopes, a pencil that works, and a list of who took what last time so nobody ends up with forty tomato starts again. Looking at no one. Looking at everyone." },
   { id:"p-diego-roast", room:"coffee", author:"diego", ts:hoursAgo(28), edition:false,
     body:"Roasted the Huila a touch darker this week and it went full chocolate. Sometimes the mistake is the recipe." },
   { id:"p-ana-sauce", room:"sauce", author:"ana", ts:hoursAgo(40), edition:false,
@@ -330,7 +697,7 @@ var BRIEFING = "Morning, George. Twelve posts from your four rooms. The thread w
 /* ---------- state (seed + your overlay, persisted) ---------- */
 var LS_KEY = "porch-v1";
 function freshState() {
-  return { read:[], pins:[], replies:{}, posts:[], left:[], joinedExtra:[] };
+  return { read:[], pins:[], replies:{}, posts:[], left:[], joinedExtra:[], profile:null, wall:{} };
 }
 function loadState() {
   try {
@@ -437,12 +804,77 @@ function relTime(ts, now) {
   return days + " days ago";
 }
 
+/* ---------- profiles, top 8, walls ---------- */
+/* A member's page: seeded identity, with George's edits layered on
+   top from his private overlay. Nobody else's page can be edited. */
+function profileOf(st, id) {
+  var m = MEMBERS[id];
+  var p = {
+    theme:m.theme, accent:m.accent, accInk:m.accInk, pattern:m.pattern,
+    mood:m.mood, about:m.about,
+    song:{ title:m.song.title, artist:m.song.artist },
+    top8:m.top8.slice()
+  };
+  if (id === "george" && st.profile) {
+    var o = st.profile;
+    ["theme","accent","accInk","pattern","mood","about"].forEach(function (k) {
+      if (o[k] !== undefined) p[k] = o[k];
+    });
+    if (o.song) p.song = { title:o.song.title, artist:o.song.artist };
+    if (o.top8) p.top8 = o.top8.slice();
+  }
+  return p;
+}
+function setProfileField(st, key, value) {
+  if (!st.profile) st.profile = {};
+  st.profile[key] = value;
+  return profileOf(st, "george")[key];
+}
+/* Top 8 is chosen by the person. The system never counts, orders,
+   or ranks it; it only holds the eight names you picked. */
+function toggleTop8(st, id) {
+  var cur = profileOf(st, "george").top8;
+  var i = cur.indexOf(id);
+  if (i >= 0) cur.splice(i, 1);
+  else {
+    if (cur.length >= 8) return false;
+    cur.push(id);
+  }
+  setProfileField(st, "top8", cur);
+  return true;
+}
+function wallNotes(st, memberId) {
+  var seeded = (MEMBERS[memberId].wall || []).slice();
+  var mine = (st.wall && st.wall[memberId]) || [];
+  return seeded.concat(mine).sort(function (a, b) { return b.ts - a.ts; });
+}
+function addWallNote(st, memberId, body, now) {
+  if (!st.wall) st.wall = {};
+  if (!st.wall[memberId]) st.wall[memberId] = [];
+  var n = { author:"george", ts:now, body:body };
+  st.wall[memberId].push(n);
+  return n;
+}
+function memberPosts(st, memberId) {
+  return allPosts(st).filter(function (p) { return p.author === memberId; })
+    .sort(function (a, b) { return b.ts - a.ts; });
+}
+function songLink(song) {
+  return "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent(song.artist + " " + song.title);
+}
+
 /* ---------- rendering ---------- */
-var view = "edition";       // edition | rooms | room | directory | shelf
+var view = "edition";       // edition | rooms | room | directory | porch | profile
+var activeTab = "edition";
 var openRoomId = null;
+var openProfileId = null;
+var navStack = [];          // where Back returns to
 var openThreads = {};       // postId -> true
 var dirQuery = "";
 var joinedNote = "";        // transient note after joining from directory
+var editing = false;        // Your Porch edit mode
+var editNote = "";          // transient editor note (for example, Top 8 full)
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -452,24 +884,24 @@ function initials(name) {
   var parts = name.split(" ");
   return (parts[0][0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
 }
-function hueOf(name) {
-  var h = 0;
-  for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
-  return h;
+function avatar(memberId, tappable) {
+  var m = MEMBERS[memberId], p = profileOf(state, memberId);
+  var attrs = tappable ? ' data-action="open-profile" data-id="' + memberId + '"' : "";
+  return '<div class="avatar' + (tappable ? " tap" : "") + '"' + attrs +
+    ' style="background:' + p.accent + ';color:' + p.accInk + '">' + initials(m.name) + "</div>";
 }
-function avatar(memberId) {
-  var m = MEMBERS[memberId];
-  var hue = hueOf(m.name);
-  return '<div class="avatar" style="background:hsl(' + hue + ',38%,72%)">' + initials(m.name) + "</div>";
+function nameLink(memberId, cls) {
+  var m = MEMBERS[memberId], p = profileOf(state, memberId);
+  return '<span class="' + (cls || "pName") + ' tap" data-action="open-profile" data-id="' + memberId +
+    '" style="color:' + p.accent + '">' + esc(m.name) + "</span>";
 }
 function threadHTML(post) {
   var reps = threadReplies(state, post.id);
   var html = "";
   if (!reps.length) html += '<div class="noReplies">No replies yet. Yours would be the first, and the only kind of response Porch has.</div>';
   reps.forEach(function (r) {
-    var m = MEMBERS[r.author];
-    html += '<div class="reply">' + avatar(r.author) + '<div>' +
-      '<span class="rName">' + esc(m.name) + '</span> <span class="rMeta">' + relTime(r.ts, Date.now()) + "</span>" +
+    html += '<div class="reply">' + avatar(r.author, true) + '<div>' +
+      nameLink(r.author, "rName") + ' <span class="rMeta">' + relTime(r.ts, Date.now()) + "</span>" +
       '<div class="rBody">' + esc(r.body) + "</div></div></div>";
   });
   html += '<div class="composeRow">' +
@@ -480,13 +912,14 @@ function threadHTML(post) {
 
 function postCard(post, opts) {
   opts = opts || {};
-  var m = MEMBERS[post.author], r = roomById(post.room), now = Date.now();
+  var r = roomById(post.room), now = Date.now();
   var isRead = state.read.indexOf(post.id) >= 0;
   var pinned = state.pins.indexOf(post.id) >= 0;
   var exp = expiryLabel(post, now);
-  var html = '<article class="card' + (opts.edition && isRead ? " read" : "") + '">';
-  html += '<div class="pHead">' + avatar(post.author) + "<div>" +
-    '<div class="pName">' + esc(m.name) + "</div>" +
+  var html = '<article class="card' + (opts.edition && isRead ? " read" : "") +
+    '" style="border-left:4px solid ' + r.color + '">';
+  html += '<div class="pHead">' + avatar(post.author, true) + "<div>" +
+    "<div>" + nameLink(post.author) + "</div>" +
     '<div class="pMeta">' + esc(r.name) + " · " + relTime(post.ts, now) + "</div></div></div>";
   html += '<div class="pBody">' + esc(post.body) + "</div>";
   html += '<div class="pFoot">';
@@ -538,7 +971,8 @@ function renderEdition() {
     if (p.room !== lastRoom) {
       lastRoom = p.room;
       var r = roomById(p.room);
-      html += '<div class="roomHead"><h2>' + esc(r.name) + '</h2><div class="purpose">' + esc(r.purpose) + "</div></div>";
+      html += '<div class="roomHead"><span class="roomTag" style="background:' + r.color + '">' + esc(r.cat) + "</span>" +
+        "<h2>" + esc(r.name) + '</h2><div class="purpose">' + esc(r.purpose) + "</div></div>";
     }
     html += postCard(p, { edition:true });
   });
@@ -562,7 +996,9 @@ function roomCardHTML(r, opts) {
       return p.room === r.id && state.read.indexOf(p.id) < 0;
     }).length;
   }
-  var html = '<article class="card roomCard" data-action="open-room" data-id="' + r.id + '">' +
+  var html = '<article class="card roomCard" data-action="open-room" data-id="' + r.id +
+    '" style="border-left:4px solid ' + r.color + '">' +
+    '<span class="roomTag" style="background:' + r.color + '">' + esc(r.cat) + "</span>" +
     "<h3>" + esc(r.name) + "</h3>" +
     '<div class="purpose">' + esc(r.purpose) + "</div>" +
     '<div class="meta">' + r.count + " of 40 members";
@@ -593,18 +1029,19 @@ function renderRoom() {
   if (!r) return renderRooms();
   var joined = isJoined(state, r);
   var html = '<button class="backBtn" data-action="tab" data-tab="rooms">&larr; Your rooms</button>';
-  html += '<div class="roomHead" style="margin-top:0"><h2 style="font-size:24px">' + esc(r.name) + "</h2>" +
+  html += '<div class="roomHead" style="margin-top:0"><span class="roomTag" style="background:' + r.color + '">' + esc(r.cat) + "</span>" +
+    '<h2 style="font-size:28px">' + esc(r.name) + "</h2>" +
     '<div class="purpose">' + esc(r.purpose) + "</div>" +
-    '<div class="purpose">' + r.count + " of 40 members · " + esc(r.cat) + "</div></div>";
-  html += '<div class="card"><div class="pName" style="margin-bottom:4px">Who is here</div>';
+    '<div class="purpose">' + r.count + " of 40 members</div></div>";
+  html += '<div class="card" style="border-left:4px solid ' + r.color + '"><div class="pName" style="margin-bottom:4px">Who is here</div>';
   r.members.forEach(function (mid) {
     var m = MEMBERS[mid];
-    html += '<div class="memberRow">' + avatar(mid) + "<div>" +
-      '<div class="pName" style="font-size:14px">' + esc(m.name) + "</div>" +
+    html += '<div class="memberRow">' + avatar(mid, true) + "<div>" +
+      "<div>" + nameLink(mid) + "</div>" +
       '<div class="bio">' + esc(m.bio) + "</div></div></div>";
   });
   var more = r.count - r.members.length;
-  if (more > 0) html += '<div class="bio" style="padding-top:8px">and ' + more + " more members</div>";
+  if (more > 0) html += '<div class="bio" style="padding-top:8px;font-size:12.5px;color:#b8a98f">and ' + more + " more members</div>";
   html += "</div>";
   var posts = roomPosts(state, r.id);
   posts.forEach(function (p) { html += postCard(p, {}); });
@@ -643,12 +1080,149 @@ function renderDirectory() {
   return html;
 }
 
-function renderShelf() {
-  var html = '<div class="profile">' + avatar("george") +
-    "<h2>George</h2>" +
-    '<div><span class="badge">Verified human</span></div>' +
-    '<div class="sub">Member since December 2026<br>Strider is connected to your account. Only you can see this.</div></div>';
-  html += '<hr class="rule">';
+/* ---------- profile pages ---------- */
+function profVars(p) {
+  var t = THEMES[p.theme] || THEMES.dusk;
+  return "--pbg:" + t.bg + ";--pink:" + t.ink + ";--psoft:" + t.soft +
+    ";--pacc:" + p.accent + ";--paccInk:" + p.accInk +
+    ";--pat:" + t.pat + ";--banner:" + t.banner;
+}
+function songCardHTML(song) {
+  return '<div class="songCard"><div class="disc"></div><div>' +
+    '<div class="onRepeat">On repeat</div>' +
+    '<div class="songTitle">' + esc(song.title) + "</div>" +
+    '<div class="songArtist">' + esc(song.artist) + "</div></div>" +
+    '<a class="yt" href="' + esc(songLink(song)) + '" target="_blank" rel="noopener">Listen on<br>YouTube</a></div>';
+}
+function top8HTML(p) {
+  var html = '<div><span class="secTag">Top 8</span></div><div class="top8">';
+  p.top8.forEach(function (mid) {
+    html += '<div class="tile" data-action="open-profile" data-id="' + mid + '">' +
+      avatar(mid, false) + '<div class="tName">' + esc(MEMBERS[mid].name) + "</div></div>";
+  });
+  return html + "</div>";
+}
+function profileHeaderHTML(id) {
+  var m = MEMBERS[id], p = profileOf(state, id);
+  var html = '<div class="profWrap" style="' + profVars(p) + '"><section class="prof">';
+  html += '<div class="banner"><div class="pat pat-' + p.pattern + '"></div></div>';
+  html += '<div class="profBody">';
+  html += '<div class="profAvatar" style="background:' + p.accent + ';color:' + p.accInk + '">' + initials(m.name) + "</div>";
+  html += '<div class="profName">' + esc(m.name) + "</div>";
+  html += '<span class="badge">Verified human</span>';
+  if (p.mood) html += '<span class="moodPill">mood: ' + esc(p.mood) + "</span>";
+  html += '<div class="profBio">' + esc(m.bio) + "</div>";
+  if (p.about) html += '<div class="profAbout">' + esc(p.about) + "</div>";
+  html += songCardHTML(p.song);
+  html += top8HTML(p);
+  html += "</div></section></div>";
+  return html;
+}
+function wallHTML(id) {
+  var p = profileOf(state, id), now = Date.now();
+  var notes = wallNotes(state, id);
+  var html = '<div class="profWrap" style="' + profVars(p) + '">';
+  html += '<div><span class="secTag">The wall</span></div>';
+  if (!notes.length) html += '<div class="emptyNote" style="color:var(--psoft)">Nothing on the wall yet. Notes expire after 7 days, same as posts.</div>';
+  notes.forEach(function (n) {
+    var exp = expiryLabel(n, now);
+    html += '<div class="note"><div class="nHead">' + avatar(n.author, true) +
+      nameLink(n.author, "nName") +
+      '<span class="nMeta">' + relTime(n.ts, now) + "</span>" +
+      '<span class="spacer"></span>' +
+      '<span class="chip' + (exp === "expires today" ? " soon" : "") + '">' + exp + "</span></div>" +
+      '<div class="nBody">' + esc(n.body) + "</div></div>";
+  });
+  var first = MEMBERS[id].name.split(" ")[0];
+  html += '<div class="composeRow wallCompose" style="margin-top:4px">' +
+    '<textarea id="wall-box" rows="2" placeholder="Write on ' + esc(first) + '\'s wall"></textarea>' +
+    '<button class="send" data-action="wall-send" data-id="' + id + '">Post to wall</button></div>';
+  html += "</div>";
+  return html;
+}
+function recentPostsHTML(id) {
+  var p = profileOf(state, id);
+  var posts = memberPosts(state, id).slice(0, 5);
+  var html = '<div class="profWrap" style="' + profVars(p) + '"><div><span class="secTag">Recent posts</span></div></div>';
+  if (!posts.length) {
+    html += '<div class="emptyNote">Nothing posted lately. Posts expire after 7 days, so quiet is normal here.</div>';
+  }
+  posts.forEach(function (post) { html += postCard(post, {}); });
+  return html;
+}
+function renderProfile() {
+  var id = openProfileId;
+  if (!id || !MEMBERS[id]) return renderEdition();
+  var html = '<button class="backBtn" data-action="back">&larr; Back</button>';
+  html += profileHeaderHTML(id);
+  html += wallHTML(id);
+  html += recentPostsHTML(id);
+  return html;
+}
+
+/* ---------- your porch (profile + editor + shelf) ---------- */
+function editorHTML() {
+  var p = profileOf(state, "george");
+  var html = '<div class="card editCard"><h3>Decorate your porch</h3>' +
+    '<div class="hint">This is your page as everyone else sees it. Changes save as you make them, and the preview above updates live.</div>';
+  html += '<div class="editLabel">Theme</div><div class="themeGrid">';
+  Object.keys(THEMES).forEach(function (tid) {
+    var t = THEMES[tid];
+    html += '<div class="themeSw' + (p.theme === tid ? " sel" : "") + '" data-action="set-theme" data-id="' + tid +
+      '" style="background:' + t.banner + ';color:' + t.ink + '"><div class="swName">' + esc(t.name) + "</div></div>";
+  });
+  html += "</div>";
+  html += '<div class="editLabel">Accent</div><div class="dotRow">';
+  ACCENTS.forEach(function (a, i) {
+    html += '<div class="dotSw' + (p.accent === a.c ? " sel" : "") + '" data-action="set-accent" data-id="' + i +
+      '" style="background:' + a.c + '"></div>';
+  });
+  html += "</div>";
+  html += '<div class="editLabel">Banner pattern</div><div class="patRow">';
+  PATTERNS.forEach(function (pat) {
+    html += '<button class="patChip' + (p.pattern === pat.id ? " sel" : "") +
+      '" data-action="set-pattern" data-id="' + pat.id + '">' + esc(pat.name) + "</button>";
+  });
+  html += "</div>";
+  html += '<div class="editLabel">Mood</div>' +
+    '<input type="text" data-field="mood" value="' + esc(p.mood) + '" placeholder="mood: ...">';
+  html += '<div class="editLabel">About me</div>' +
+    '<textarea data-field="about" rows="4" placeholder="Say it like yourself.">' + esc(p.about) + "</textarea>";
+  html += '<div class="editLabel">Song on repeat</div><div class="songPresets">';
+  SONG_PRESETS.forEach(function (s, i) {
+    var sel = p.song.title === s.title && p.song.artist === s.artist;
+    html += '<button class="songPreset' + (sel ? " sel" : "") + '" data-action="set-song" data-id="' + i + '">' +
+      '<span class="lane">' + esc(s.lane) + "</span>" + esc(s.artist) + " · " + esc(s.title) + "</button>";
+  });
+  html += "</div>";
+  html += '<div class="editLabel">Or your own pick</div>' +
+    '<input type="text" data-field="songTitle" value="' + esc(p.song.title) + '" placeholder="Song title" style="margin-bottom:8px">' +
+    '<input type="text" data-field="songArtist" value="' + esc(p.song.artist) + '" placeholder="Artist">';
+  html += '<div class="editLabel">Your Top 8 · ' + p.top8.length + " of 8 chosen</div>" +
+    '<div class="hint" style="margin-bottom:10px">Chosen by you, in your order. Porch never counts or ranks them.</div>' +
+    '<div class="pickGrid">';
+  Object.keys(MEMBERS).forEach(function (mid) {
+    if (mid === "george") return;
+    var sel = p.top8.indexOf(mid) >= 0;
+    html += '<div class="pickTile' + (sel ? " sel" : "") + '" data-action="toggle-top8" data-id="' + mid + '">' +
+      (sel ? '<span class="check">&#10003;</span>' : "") +
+      avatar(mid, false) + '<div class="tName">' + esc(MEMBERS[mid].name) + "</div></div>";
+  });
+  html += "</div>";
+  html += '<div class="editNote">' + esc(editNote) + "</div>";
+  html += "</div>";
+  return html;
+}
+function renderPorch() {
+  var html = '<div class="masthead"><div class="kicker">Your page, your rules</div>' +
+    "<h1>Your Porch</h1>" +
+    '<div class="dateline">Member since December 2026</div></div><hr class="rule">';
+  html += '<div id="porchPreview">' + profileHeaderHTML("george") + "</div>";
+  html += '<div class="privLine">Strider is connected to your account. Only you can see this.</div>';
+  html += '<div style="text-align:center;margin:12px 0 2px"><button class="act' + (editing ? " on" : "") +
+    '" data-action="edit-toggle">' + (editing ? "Done editing" : "Edit your porch") + "</button></div>";
+  if (editing) html += editorHTML();
+  html += wallHTML("george");
   html += '<div class="secHead">Pinned to your shelf</div>';
   var pinned = state.pins.map(function (id) { return postById(state, id); }).filter(Boolean);
   if (!pinned.length) html += '<div class="emptyNote">Nothing pinned yet. Posts expire after 7 days; pinning is how you keep one.</div>';
@@ -660,7 +1234,8 @@ function renderShelf() {
     "<p><b>A daily edition, not a feed.</b> Once a day, one finite edition from your rooms. When you finish it, you are caught up, and Porch says so. There is no infinite scroll and nothing to refresh.</p>" +
     "<p><b>No metrics exist.</b> No tallies of any kind, no counts, no scores, not even private ones. Replies are the only signal, and they are words from people.</p>" +
     "<p><b>Rooms with doors.</b> Everything happens in rooms capped at 40 people, each with a stated purpose. There is no global feed and nothing can go viral. Things spread only when a human carries them.</p>" +
-    "<p><b>Posts expire.</b> Seven days, then gone, unless you pin one to your shelf. Porch remembers like a person, not like a database.</p>" +
+    "<p><b>Your page looks like you.</b> A theme, a banner, a mood, a song on repeat, a Top 8 you choose yourself, a wall your friends write on. Decoration is identity here. The edition stays calm so people stay readable.</p>" +
+    "<p><b>Posts expire.</b> Seven days, then gone, wall notes too, unless you pin a post to your shelf. Porch remembers like a person, not like a database.</p>" +
     "<p><b>Agents are invisible here.</b> Connect your agent if you want. It reads for you and briefs you privately, and nobody else can tell it is there. It cannot post or reply. Every post here is a person writing. Porch cannot stop someone pasting words their agent drafted, and does not pretend to. The rooms are simply built for people.</p>" +
     "<p><b>No ads.</b> Members pay a small flat fee and own the place. Your attention is not the product.</p>" +
     "<p><b>Leave anytime.</b> Take your posts and go. A network that cannot hold you hostage has to earn you every edition.</p>" +
@@ -670,20 +1245,22 @@ function renderShelf() {
   return html;
 }
 
-function render() {
+function render(keepScroll) {
   var el = document.getElementById("view");
   if (!el) return;
+  var y = keepScroll ? el.scrollTop : 0;
   var html;
   if (view === "edition") html = renderEdition();
   else if (view === "rooms") html = renderRooms();
   else if (view === "room") html = renderRoom();
   else if (view === "directory") html = renderDirectory();
-  else html = renderShelf();
+  else if (view === "profile") html = renderProfile();
+  else html = renderPorch();
   el.innerHTML = html;
-  el.scrollTop = 0;
-  ["edition", "rooms", "directory", "shelf"].forEach(function (t) {
+  el.scrollTop = y;
+  ["edition", "rooms", "directory", "porch"].forEach(function (t) {
     var b = document.getElementById("tab-" + t);
-    if (b && b.classList) b.classList.toggle("on", view === t || (view === "room" && t === "rooms"));
+    if (b && b.classList) b.classList.toggle("on", activeTab === t);
   });
   var search = document.getElementById("dirSearch");
   if (search && search.addEventListener && view === "directory") {
@@ -696,39 +1273,80 @@ function render() {
     });
   }
 }
+function refreshPreview() {
+  var el = document.getElementById("porchPreview");
+  if (el) el.innerHTML = profileHeaderHTML("george");
+}
 
 /* ---------- interactions ---------- */
 function onAction(action, id, el) {
-  if (action === "tab") { view = el.getAttribute("data-tab"); joinedNote = ""; render(); }
-  else if (action === "open-room") { openRoomId = id; view = "room"; joinedNote = ""; render(); }
-  else if (action === "mark-read") { markRead(state, id); save(); render(); }
-  else if (action === "pin") { togglePin(state, id); save(); render(); }
-  else if (action === "toggle-thread") { openThreads[id] = !openThreads[id]; render(); }
+  if (action === "tab") {
+    view = el.getAttribute("data-tab"); activeTab = view;
+    navStack = []; joinedNote = ""; editing = false; editNote = "";
+    render();
+  }
+  else if (action === "open-room") { openRoomId = id; view = "room"; activeTab = "rooms"; joinedNote = ""; render(); }
+  else if (action === "open-profile") {
+    if (view === "profile" && openProfileId === id) return;
+    navStack.push({ view:view, roomId:openRoomId, profileId:openProfileId });
+    openProfileId = id; view = "profile"; render();
+  }
+  else if (action === "back") {
+    var prev = navStack.pop();
+    if (prev) { view = prev.view; openRoomId = prev.roomId; openProfileId = prev.profileId; }
+    else view = "edition";
+    render();
+  }
+  else if (action === "mark-read") { markRead(state, id); save(); render(true); }
+  else if (action === "pin") { togglePin(state, id); save(); render(true); }
+  else if (action === "toggle-thread") { openThreads[id] = !openThreads[id]; render(true); }
   else if (action === "send-reply") {
     var ta = document.getElementById("reply-" + id);
     var body = ta && ta.value ? ta.value.trim() : "";
-    if (body) { addReply(state, id, body, Date.now()); save(); render(); }
+    if (body) { addReply(state, id, body, Date.now()); save(); render(true); }
   }
   else if (action === "compose") {
     var box = document.getElementById("compose");
     var text = box && box.value ? box.value.trim() : "";
-    if (text) { addPost(state, id, text, Date.now()); save(); render(); }
+    if (text) { addPost(state, id, text, Date.now()); save(); render(true); }
+  }
+  else if (action === "wall-send") {
+    var wb = document.getElementById("wall-box");
+    var note = wb && wb.value ? wb.value.trim() : "";
+    if (note) { addWallNote(state, id, note, Date.now()); save(); render(true); }
   }
   else if (action === "join") {
     if (joinRoom(state, id)) {
       save();
       var r = roomById(id);
       joinedNote = "You joined " + r.name + ". Its first posts arrive in tomorrow's edition. Nothing to catch up on, on purpose.";
-      view = "rooms";
+      view = "rooms"; activeTab = "rooms";
       render();
     }
   }
   else if (action === "leave") {
-    leaveRoom(state, id); save(); view = "rooms"; render();
+    leaveRoom(state, id); save(); view = "rooms"; activeTab = "rooms"; render();
+  }
+  else if (action === "edit-toggle") { editing = !editing; editNote = ""; render(true); }
+  else if (action === "set-theme") { setProfileField(state, "theme", id); save(); render(true); }
+  else if (action === "set-accent") {
+    var a = ACCENTS[Number(id)];
+    if (a) { setProfileField(state, "accent", a.c); setProfileField(state, "accInk", a.ink); save(); render(true); }
+  }
+  else if (action === "set-pattern") { setProfileField(state, "pattern", id); save(); render(true); }
+  else if (action === "set-song") {
+    var s = SONG_PRESETS[Number(id)];
+    if (s) { setProfileField(state, "song", { title:s.title, artist:s.artist }); save(); render(true); }
+  }
+  else if (action === "toggle-top8") {
+    if (toggleTop8(state, id)) editNote = "";
+    else editNote = "Your Top 8 is full. Tap someone to take them off first.";
+    save(); render(true);
   }
   else if (action === "reset") {
     try { if (typeof localStorage !== "undefined") localStorage.removeItem(LS_KEY); } catch (e) {}
-    state = freshState(); openThreads = {}; joinedNote = ""; view = "edition";
+    state = freshState(); openThreads = {}; joinedNote = ""; editing = false; navStack = [];
+    view = "edition"; activeTab = "edition";
     if (typeof location !== "undefined" && location.reload) location.reload(); else render();
   }
 }
@@ -739,6 +1357,21 @@ if (typeof document !== "undefined" && document.addEventListener) {
     while (t && !(t.getAttribute && t.getAttribute("data-action"))) t = t.parentNode;
     if (!t) return;
     onAction(t.getAttribute("data-action"), t.getAttribute("data-id"), t);
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var field = t.getAttribute("data-field");
+    if (!field) return;
+    if (field === "mood" || field === "about") {
+      setProfileField(state, field, t.value);
+    } else if (field === "songTitle" || field === "songArtist") {
+      var song = profileOf(state, "george").song;
+      if (field === "songTitle") song.title = t.value; else song.artist = t.value;
+      setProfileField(state, "song", song);
+    } else return;
+    save();
+    refreshPreview();
   });
 }
 render();
