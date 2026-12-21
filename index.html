@@ -82,7 +82,7 @@
     border-radius:99px; padding:6px 14px; font-size:12.5px; font-weight:800; cursor:pointer;
     box-shadow:2px 2px 0 rgba(0,0,0,.35); font-family:inherit;
   }
-  button.act.on { background:#3dff9e; color:#10240f; border-color:#3dff9e; }
+  button.act.on { background:var(--selected); color:var(--selected-ink); border-color:var(--selected); }
   button.act.danger { border-color:rgba(255,120,100,.5); color:#ff9d8a; background:transparent; box-shadow:none; }
   button.act.quiet { border-color:transparent; box-shadow:none; color:#b8a98f; background:none; padding:6px 6px; }
   button.act:active { transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(0,0,0,.35); }
@@ -115,7 +115,7 @@
     flex:1; font-size:13px; font-weight:800; padding:9px 10px; border-radius:99px; cursor:pointer;
     border:1.5px solid rgba(243,233,215,.32); color:#f3e9d7; background:rgba(243,233,215,.06); font-family:inherit;
   }
-  .audBtn.sel { background:#3dff9e; color:#10240f; border-color:#3dff9e; box-shadow:2px 2px 0 rgba(0,0,0,.35); }
+  .audBtn.sel { background:var(--selected); color:var(--selected-ink); border-color:var(--selected); }
   .audExplain { font-size:12.5px; color:#b8a98f; line-height:1.5; margin-bottom:10px; }
 
   .endCard { text-align:center; padding:26px 18px 8px; }
@@ -254,23 +254,23 @@
   .themeGrid { display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; }
   .themeSw { border-radius:14px; padding:9px 6px 7px; text-align:center; cursor:pointer; border:2px solid transparent; }
   .themeSw .swName { font-size:10.5px; font-weight:800; line-height:1.2; margin-top:22px; }
-  .themeSw.sel { border-color:#f3e9d7; box-shadow:3px 3px 0 rgba(0,0,0,.4); }
+  .themeSw.sel { border-color:var(--selected); }
   .dotRow { display:flex; gap:10px; flex-wrap:wrap; }
   .dotSw { width:34px; height:34px; border-radius:50%; cursor:pointer; border:2px solid rgba(0,0,0,.4); }
-  .dotSw.sel { outline:2.5px solid #f3e9d7; outline-offset:2px; }
+  .dotSw.sel { outline:2.5px solid var(--selected); outline-offset:2px; }
   .patRow { display:flex; gap:8px; flex-wrap:wrap; }
   .patChip {
     font-size:12.5px; font-weight:800; padding:7px 14px; border-radius:99px; cursor:pointer;
     border:1.5px solid rgba(243,233,215,.32); color:#f3e9d7; background:rgba(243,233,215,.06); font-family:inherit;
   }
-  .patChip.sel { background:#3dff9e; color:#10240f; border-color:#3dff9e; }
+  .patChip.sel { background:var(--selected); color:var(--selected-ink); border-color:var(--selected); }
   .songPresets { display:flex; flex-direction:column; gap:7px; }
   .songPreset {
     text-align:left; font-size:13px; font-weight:700; padding:9px 13px; border-radius:12px; cursor:pointer;
     border:1.5px solid rgba(243,233,215,.24); color:#f3e9d7; background:rgba(243,233,215,.05); font-family:inherit;
   }
   .songPreset .lane { font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#b8a98f; display:block; margin-bottom:1px; }
-  .songPreset.sel { border-color:#3dff9e; background:rgba(61,255,158,.1); }
+  .songPreset.sel { border-color:var(--selected); background:var(--selected-soft); }
 
   .howto p { font-size:14px; line-height:1.62; margin-bottom:10px; }
   .howto b { color:#fff6e3; }
@@ -288,7 +288,7 @@
   .joinCard p { font-size:14px; line-height:1.62; margin-bottom:12px; }
   .stepDots { display:flex; gap:6px; justify-content:center; margin:14px 0 4px; }
   .stepDots span { width:7px; height:7px; border-radius:50%; background:rgba(243,233,215,.25); }
-  .stepDots span.on { background:#3dff9e; }
+  .stepDots span.on { background:var(--selected); }
   .joinNav { display:flex; gap:8px; justify-content:space-between; margin-top:14px; }
 
 
@@ -314,7 +314,7 @@
   .pollOpt .pollRow { position:relative; display:flex; gap:10px; align-items:baseline; }
   .pollOpt .pollText { flex:1; }
   .pollOpt .pollPct { font-weight:800; color:#3dff9e; }
-  .pollOpt.mine { border-color:#3dff9e; }
+  .pollOpt.mine { border-color:var(--selected); }
   .pollMeta { font-size:12.5px; color:#b8a98f; line-height:1.5; margin-top:2px; }
   .pollMeta b { color:#3dff9e; }
 
@@ -324,14 +324,14 @@
     flex:1; font-size:13px; font-weight:800; padding:9px 10px; border-radius:99px; cursor:pointer;
     border:1.5px solid rgba(243,233,215,.32); color:#f3e9d7; background:rgba(243,233,215,.06); font-family:inherit;
   }
-  .typeBtn.sel { background:#f3e9d7; color:#191c15; border-color:#f3e9d7; box-shadow:2px 2px 0 rgba(0,0,0,.35); }
+  .typeBtn.sel { background:var(--selected); color:var(--selected-ink); border-color:var(--selected); }
   .plateGrid { display:grid; grid-template-columns:repeat(3, 1fr); gap:9px; margin-bottom:10px; }
   .plateThumb {
     padding:0; border:2.5px solid transparent; border-radius:13px; overflow:hidden;
     background:none; cursor:pointer; line-height:0;
   }
   .plateThumb svg { width:100%; height:auto; display:block; }
-  .plateThumb.sel { border-color:#3dff9e; box-shadow:3px 3px 0 rgba(0,0,0,.4); }
+  .plateThumb.sel { border-color:var(--selected); }
   .plateName { font-size:11px; font-weight:800; color:#b8a98f; text-align:center; line-height:1.3; padding:5px 2px 2px; }
   .filePick {
     display:inline-block; font-size:13px; font-weight:800; padding:9px 16px; border-radius:99px;
@@ -365,7 +365,7 @@
   }
   #tabs button .dot { display:block; width:5px; height:5px; border-radius:50%; background:transparent; margin:0 auto 4px; }
   #tabs button.on { color:#f3e9d7; }
-  #tabs button.on .dot { background:#3dff9e; }
+  #tabs button.on .dot { background:var(--selected); }
   #stamp { position:absolute; top:10px; right:12px; font-size:10px; color:rgba(243,233,215,.35); letter-spacing:.12em; z-index:5; }
 
   /* P6: header buttons, activity, search, tags, mute, links, edit */
@@ -379,13 +379,13 @@
     position:absolute; top:-3px; right:-3px; width:11px; height:11px; border-radius:50%;
     background:#ffb340; border:2px solid #191c15;
   }
-  .tagChip { background:rgba(111,195,255,.14); color:#a8d8ff; border-color:rgba(111,195,255,.5); }
+  .tagChip { background:var(--surface); color:var(--ink-soft); border-color:var(--line-strong); }
   .tagFilterRow { display:flex; gap:7px; flex-wrap:wrap; margin:0 0 14px; }
   .tagFilter {
     font-size:12.5px; font-weight:800; padding:6px 13px; border-radius:99px; cursor:pointer;
     border:1.5px solid rgba(243,233,215,.32); color:#f3e9d7; background:rgba(243,233,215,.06); font-family:inherit;
   }
-  .tagFilter.sel { background:#6fc3ff; color:#0a2438; border-color:#6fc3ff; }
+  .tagFilter.sel { background:var(--selected); color:var(--selected-ink); border-color:var(--selected); }
   .mutedCard { text-align:center; padding:14px 16px; }
   .mutedCard p { font-size:13.5px; color:#b8a98f; line-height:1.5; margin-bottom:10px; }
   .helpedBadge {
@@ -525,7 +525,6 @@
   .tagFilter:active, .patChip:active, .linkBtn:active, .dangerBtn:active, .filePick:active,
   .pollOpt:active, .personCard:active, .actRow:active { transform:scale(.97); box-shadow:none; }
   button:disabled, input:disabled, textarea:disabled { opacity:.52; cursor:not-allowed; }
-  .audBtn.sel, .typeBtn.sel, .tagFilter.sel, .patChip.sel { box-shadow:var(--shadow-1); }
   .backBtn { padding:0 var(--s-3) 0 0; margin:0 0 var(--s-2) -4px; color:var(--jade); }
   .wallDel { padding:0 var(--s-2); margin:-8px -4px -8px 0; }
   .filePick { padding:0 var(--s-4); margin-bottom:var(--s-3); }
@@ -596,8 +595,8 @@
     transition:color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring); }
   #tabs button .icon { width:24px; height:24px; }
   #tabs button .dot { width:5px; height:5px; margin:0; order:3; }
-  #tabs button.on { color:var(--ink); background:rgba(61,255,158,.09); }
-  #tabs button.on .icon { color:var(--jade); }
+  #tabs button.on { color:var(--ink); background:var(--selected-soft); }
+  #tabs button.on .icon { color:var(--selected); }
   #tabs button:active { transform:scale(.97); }
   #stamp { top:calc(var(--s-2) + env(safe-area-inset-top)); right:var(--s-3); color:rgba(243,233,215,.42); }
 
@@ -626,7 +625,7 @@
   .onboardTop { display:flex; align-items:center; justify-content:space-between; gap:var(--s-3); margin-bottom:var(--s-4); }
   .onboardProgress { display:flex; gap:6px; flex:1; }
   .onboardProgress span { height:5px; flex:1; border-radius:var(--r-pill); background:rgba(243,233,215,.16); overflow:hidden; }
-  .onboardProgress span.on { background:var(--jade); }
+  .onboardProgress span.on { background:var(--selected); }
   .onboardHero { text-align:center; padding:var(--s-4) 0 var(--s-5); }
   .onboardArt { width:min(300px,86%); height:auto; margin:0 auto var(--s-4); display:block; }
   .onboard h1 { font-family:Georgia, "Times New Roman", serif; font-size:36px; line-height:1.08;
@@ -666,11 +665,148 @@
     #toast { transform:translateX(-50%); }
   }
 
+  /* ================= P7.1 consistency =================
+     P7 built the system; this layer makes it apply everywhere. One
+     selected token, one button hierarchy in one shape family, a tab
+     bar the content clears, and motion you can actually perceive. */
+  :root {
+    --selected:var(--jade); --selected-ink:var(--jade-ink);
+    --selected-soft:rgba(61,255,158,.12);
+    --danger:#ff9d8a; --danger-line:rgba(255,120,100,.55);
+    --danger-soft:rgba(255,120,100,.08);
+    --nav-pad-bottom:34px;
+    --nav-pad-bottom:max(34px, calc(var(--s-2) + env(safe-area-inset-bottom)));
+    --nav-h:calc(67px + var(--nav-pad-bottom));
+    --ease-view:cubic-bezier(.32,.72,.28,1);
+  }
+
+  /* Button hierarchy: primary, secondary, quiet, danger. Every action
+     is the same pill, carries a drawn icon beside its label, and keeps
+     a 44px target. Quiet is subtle, but it still reads as a button. */
+  .btn, button.act, button.send, .audBtn, .typeBtn, .headBtn, .tagFilter,
+  .patChip, .linkBtn, .dangerBtn, .filePick, .backBtn, .wallDel, .onboardSkip {
+    min-height:var(--touch); display:inline-flex; align-items:center;
+    justify-content:center; gap:var(--s-2); border-radius:var(--r-pill);
+    padding:0 var(--s-4); font-family:inherit; font-size:var(--t-small);
+    font-weight:var(--w-bold); line-height:1.15; cursor:pointer;
+    border:1px solid var(--line-strong); background:var(--surface);
+    color:var(--ink); box-shadow:none; text-decoration:none;
+  }
+  .btn .icon, button.act .icon, button.send .icon, .audBtn .icon, .typeBtn .icon,
+  .headBtn .icon, .tagFilter .icon, .patChip .icon, .linkBtn .icon,
+  .dangerBtn .icon, .backBtn .icon, .wallDel .icon, .chip .icon {
+    width:17px; height:17px; }
+  .btn-primary, button.send, button.act.on {
+    background:var(--selected); color:var(--selected-ink);
+    border-color:var(--selected); box-shadow:var(--shadow-1); }
+  .btn-secondary { background:var(--surface); color:var(--ink);
+    border-color:var(--line-strong); }
+  .btn-quiet, button.act.quiet, .backBtn, .wallDel, .onboardSkip {
+    background:rgba(243,233,215,.03); color:var(--muted);
+    border:1px solid var(--line); padding:0 var(--s-3); }
+  .btn-danger, button.act.danger, .dangerBtn {
+    background:var(--danger-soft); color:var(--danger);
+    border:1px solid var(--danger-line); }
+  .btn-primary:hover, button.send:hover { background:var(--selected); }
+  .btn-secondary:hover, .btn-quiet:hover, .backBtn:hover, .wallDel:hover,
+  .onboardSkip:hover { background:var(--surface-raised); color:var(--ink); }
+  .btn-danger:hover, button.act.danger:hover, .dangerBtn:hover {
+    background:rgba(255,120,100,.15); color:var(--danger); }
+  .btn:active, .backBtn:active, .wallDel:active, .onboardSkip:active {
+    transform:scale(.97); }
+  .backBtn { margin:0 0 var(--s-3); color:var(--jade); }
+  .backBtn:hover { color:var(--jade); }
+  .wallDel { margin:0; font-size:var(--t-caption); }
+  .filePick { border:1px dashed rgba(61,255,158,.65); color:var(--jade);
+    background:transparent; }
+  .onboardSkip { font-size:var(--t-small); }
+
+  /* One selected treatment, from one token. Pill choices fill; visual
+     and content choosers, which are their own imagery, take the ring. */
+  .audBtn.sel, .typeBtn.sel, .tagFilter.sel, .patChip.sel, button.act.on,
+  .audBtn.sel:hover, .typeBtn.sel:hover, .tagFilter.sel:hover,
+  .patChip.sel:hover {
+    background:var(--selected); color:var(--selected-ink);
+    border-color:var(--selected); box-shadow:var(--shadow-1); }
+  .themeSw.sel, .plateThumb.sel { border-color:var(--selected);
+    box-shadow:0 0 0 2px var(--selected), var(--shadow-1); }
+  .dotSw.sel { outline:2.5px solid var(--selected); outline-offset:2px; }
+  .songPreset.sel, .pollOpt.mine { border-color:var(--selected);
+    background:var(--selected-soft); }
+  .pollOpt.mine .pollCheck { color:var(--selected); display:inline-flex; }
+  .songPreset { display:flex; align-items:center; gap:var(--s-3); }
+  .songPreset .songPresetText { flex:1; min-width:0; }
+  .songPreset .pollCheck { color:var(--selected); display:inline-flex; }
+
+  /* Action rows: metadata on one line, actions on the next, nothing
+     dropped or orphaned at narrow widths. */
+  .pFoot { display:block; margin-top:var(--s-3); }
+  .metaRow, .actionRow { display:flex; align-items:center; gap:var(--s-2);
+    flex-wrap:wrap; }
+  .actionRow { margin-top:var(--s-2); }
+  .relRow { display:flex; gap:var(--s-2); flex-wrap:wrap; align-items:center;
+    margin:var(--s-3) 0 var(--s-1); }
+  .reasonRow { display:flex; gap:var(--s-2); flex-wrap:wrap; }
+  .headBtns { display:flex; gap:var(--s-2); justify-content:center;
+    margin:0 0 var(--s-4); flex-wrap:wrap; }
+  .tagChip { cursor:pointer; font-family:inherit; gap:var(--s-1); }
+  .tagChip:hover { background:var(--surface-raised); }
+  .wordChips { display:flex; gap:var(--s-2); flex-wrap:wrap; margin:var(--s-2) 0; }
+  .wordChip { display:inline-flex; align-items:center; gap:var(--s-1);
+    min-height:var(--touch); padding:0 var(--s-1) 0 var(--s-3);
+    border-radius:var(--r-pill); border:1px solid var(--line-strong);
+    background:var(--surface); font-size:var(--t-small); font-weight:var(--w-bold); }
+  .wordChip button { width:var(--touch); height:var(--touch);
+    min-height:var(--touch); display:grid; place-items:center; border:0;
+    border-radius:50%; background:transparent; color:var(--amber);
+    cursor:pointer; padding:0; }
+  .wordChip button:hover { background:var(--surface-raised); }
+  .songCard a.yt { gap:var(--s-2); }
+  .nHead { flex-wrap:wrap; }
+  .composeRow textarea, .composeRow input, .pollFieldRow input { min-width:0; }
+
+  /* The tab bar floats over the scroll, blurred, and the scroll keeps
+     guaranteed clearance under it: the last thing on any screen can
+     always come fully into view. */
+  #view { padding-bottom:125px;
+    padding-bottom:calc(var(--nav-h) + var(--s-5));
+    scrollbar-width:thin; scrollbar-color:rgba(243,233,215,.28) transparent; }
+  #view::-webkit-scrollbar { width:10px; }
+  #view::-webkit-scrollbar-track { background:transparent; }
+  #view::-webkit-scrollbar-thumb { background:rgba(243,233,215,.24);
+    border-radius:var(--r-pill); border:2px solid transparent;
+    background-clip:padding-box; }
+  #view::-webkit-scrollbar-thumb:hover { background:rgba(243,233,215,.38);
+    background-clip:padding-box; }
+  #tabs { position:absolute; left:0; right:0; bottom:0; z-index:20;
+    padding:var(--s-2) var(--s-3) 34px;
+    padding-bottom:var(--nav-pad-bottom);
+    background:rgba(16,18,13,.88);
+    backdrop-filter:blur(16px) saturate(1.15);
+    -webkit-backdrop-filter:blur(16px) saturate(1.15); }
+  #toast { bottom:calc(var(--nav-h) + var(--s-3)); }
+  #stamp { right:calc(var(--s-4) + 10px); }
+
+  /* Motion you can perceive. The P7 mechanism always ran; its easing
+     was the problem, reaching about 96% of the journey by halfway, so
+     a 260ms tab switch was effectively finished in 130ms. The curve
+     below spreads the travel across the whole duration. */
+  .viewInner.motion-tab-right { animation:porchTabRight 280ms var(--ease-view) both; }
+  .viewInner.motion-tab-left { animation:porchTabLeft 280ms var(--ease-view) both; }
+  .viewInner.motion-push { animation:porchPush 320ms var(--ease-view) both; }
+  .viewInner.motion-pop { animation:porchPop 320ms var(--ease-view) both; }
+  .viewInner.motion-fade { animation:porchFade 240ms var(--ease-view) both; }
+  @keyframes porchTabRight { from { opacity:.1; transform:translateX(14px); } to { opacity:1; transform:none; } }
+  @keyframes porchTabLeft { from { opacity:.1; transform:translateX(-14px); } to { opacity:1; transform:none; } }
+  @keyframes porchPush { from { opacity:.1; transform:translateX(16px); } to { opacity:1; transform:none; } }
+  @keyframes porchPop { from { opacity:.1; transform:translateX(-16px); } to { opacity:1; transform:none; } }
+  @keyframes porchFade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="stamp">P7</div>
+  <div id="stamp">P7.1</div>
   <div id="splash" aria-hidden="true"><div><img class="splashMark" src="icon.svg" alt=""><div class="splashWord">Porch</div></div></div>
   <main id="view"></main>
   <nav id="tabs">
@@ -1991,6 +2127,7 @@ var joinStep = -1;          // joining preview: -1 closed, 0..3 steps
 var deleteArmed = false;    // delete-account two-step confirm
 var onboardingStep = state.onboardingSeen ? -1 : 0;
 var pendingMotion = "";
+var onboardingOrigin = null; // where a replayed welcome returns to; null on a genuine first run
 var scrollMemory = {};
 var lastScrollKey = null;
 var scrollOverride = null;
@@ -2029,7 +2166,12 @@ var ICON_PATHS = {
   shield:'<path d="M12 3.5 18.5 6v5.2c0 4.4-2.7 7.5-6.5 9.3-3.8-1.8-6.5-4.9-6.5-9.3V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.6"/>',
   download:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/>',
   send:'<path d="M4 12h14M13.5 6.5 19 12l-5.5 5.5"/>',
-  question:'<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.2A2.5 2.5 0 1 1 12 12.2v1.3M12 17h.01"/>'
+  question:'<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.2A2.5 2.5 0 1 1 12 12.2v1.3M12 17h.01"/>',
+  tag:'<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  eye:'<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="3"/>',
+  music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/>'
 };
 function icon(name, size) {
   return '<svg class="icon' + (size ? " " + size : "") +
@@ -2066,11 +2208,11 @@ function emptyState(kind, title, body, actionHtml, compact) {
     '<div class="emptyBody emptyNote">' + body + '</div>' + (actionHtml || "") + '</div>';
 }
 function tabActionHTML(tab, label, iconName) {
-  return '<button class="act on" data-action="go-tab" data-id="' + tab + '">' +
+  return '<button class="act on btn btn-primary" data-action="go-tab" data-id="' + tab + '">' +
     iconButtonLabel(iconName || tab, label) + '</button>';
 }
 function focusActionHTML(id, label, iconName) {
-  return '<button class="act on" data-action="focus-field" data-id="' + id + '">' +
+  return '<button class="act on btn btn-primary" data-action="focus-field" data-id="' + id + '">' +
     iconButtonLabel(iconName || "edit", label) + '</button>';
 }
 
@@ -2135,11 +2277,11 @@ function reportPanelHTML(kind, id, author) {
     esc(MEMBERS[author].name) + " will not be told who reported.</div>" +
     '<div class="reasonRow">';
   REPORT_REASONS.forEach(function (reason) {
-    html += '<button class="act" data-action="report-submit" data-kind="' + kind +
+    html += '<button class="act btn btn-secondary" data-action="report-submit" data-kind="' + kind +
       '" data-id="' + id + '" data-author="' + author + '" data-reason="' + esc(reason) + '">' +
-      esc(reason) + "</button>";
+      iconButtonLabel("report", esc(reason)) + "</button>";
   });
-  html += '<button class="act quiet" data-action="report-cancel">Cancel</button></div></div>';
+  html += '<button class="act quiet btn btn-quiet" data-action="report-cancel">' + iconButtonLabel("close", "Cancel") + '</button></div></div>';
   return html;
 }
 /* The link button, Reddit style: tap it, give the link and a name
@@ -2151,11 +2293,11 @@ function linkFormHTML(key) {
     '<div class="lfHint">Add a link with a name. Readers see the name and the site it goes to.</div>' +
     '<input type="text" id="link-text-' + key + '" placeholder="Name for the link, like Hospital Records mix">' +
     '<input type="text" id="link-url-' + key + '" placeholder="Link address, https://...">' +
-    '<div class="composeRow"><button class="send" data-action="link-insert" data-id="' + key + '">Insert link</button>' +
-    '<button class="act quiet" data-action="link-cancel">Cancel</button></div></div>';
+    '<div class="composeRow"><button class="send btn btn-primary" data-action="link-insert" data-id="' + key + '">' + iconButtonLabel("link", "Insert link") + '</button>' +
+    '<button class="act quiet btn btn-quiet" data-action="link-cancel">' + iconButtonLabel("close", "Cancel") + '</button></div></div>';
 }
 function linkButtonHTML(key) {
-  return '<button class="linkBtn" data-action="link-toggle" data-id="' + key +
+  return '<button class="linkBtn btn btn-secondary" data-action="link-toggle" data-id="' + key +
     '" aria-label="Add a link">' + iconButtonLabel("link", "Link") + '</button>';
 }
 function threadHTML(post) {
@@ -2177,9 +2319,9 @@ function threadHTML(post) {
       (isHelped ? '<span class="helpedBadge">This helped</span>' : "") +
       '<div class="rBody">' + linkify(r.body) + "</div>";
     if (post.author === "george" && post.tag === "question" && r.author !== "george") {
-      html += '<button class="act quiet" data-action="mark-helped" data-id="' + post.id +
+      html += '<button class="act quiet btn btn-quiet" data-action="mark-helped" data-id="' + post.id +
         '" data-key="' + esc(replyKey(r)) + '">' +
-        (isHelped ? "Unmark helped" : "Mark as helped") + "</button>";
+        iconButtonLabel("check", isHelped ? "Unmark helped" : "Mark as helped") + "</button>";
     }
     html += "</div></div>";
   });
@@ -2187,7 +2329,7 @@ function threadHTML(post) {
   html += '<div class="composeRow">' +
     '<textarea id="reply-' + post.id + '" rows="2" placeholder="Reply to ' + esc(MEMBERS[post.author].name.split(" ")[0]) + '">' + esc(draftText("reply-" + post.id)) + '</textarea>' +
     linkButtonHTML("reply-" + post.id) +
-    '<button class="send" data-action="send-reply" data-id="' + post.id + '">Reply</button></div>';
+    '<button class="send btn btn-primary" data-action="send-reply" data-id="' + post.id + '">' + iconButtonLabel("reply", "Reply") + '</button></div>';
   return html;
 }
 function audienceChip(post) {
@@ -2215,7 +2357,9 @@ function pollHTML(post) {
     html += '<button class="pollOpt' + (res.mine === i ? " mine" : "") +
       '" data-action="vote-poll" data-id="' + post.id + '" data-option="' + i + '">';
     if (voted) html += '<span class="pollFill" style="width:' + o.pct + '%"></span>';
-    html += '<span class="pollRow"><span class="pollText">' + esc(o.text) + "</span>";
+    html += '<span class="pollRow">' +
+      (res.mine === i ? '<span class="pollCheck">' + icon("check", "sm") + "</span>" : "") +
+      '<span class="pollText">' + esc(o.text) + "</span>";
     if (voted) html += '<span class="pollPct">' + o.pct + "%</span>";
     html += "</span></button>";
   });
@@ -2233,7 +2377,7 @@ function postCard(post, opts) {
   var now = Date.now();
   if (isMutedPost(state, post) && !shownMuted[post.id]) {
     return '<article class="card mutedCard"><p>Hidden by your mute list.</p>' +
-      '<button class="act" data-action="show-muted" data-id="' + post.id + '">Show anyway</button></article>';
+      '<button class="act btn btn-secondary" data-action="show-muted" data-id="' + post.id + '">' + iconButtonLabel("eye", "Show anyway") + '</button></article>';
   }
   var authorProfile = profileOf(state, post.author);
   var pinned = state.pins.indexOf(post.id) >= 0;
@@ -2246,28 +2390,31 @@ function postCard(post, opts) {
   else if (post.type === "picture") html += pictureHTML(post);
   else if (post.type === "poll" && post.poll) html += pollHTML(post);
   else html += '<div class="pBody">' + linkify(post.body) + "</div>";
-  html += '<div class="pFoot">';
+  html += '<div class="pFoot"><div class="metaRow">';
   html += audienceChip(post);
   if (post.tag) {
     html += '<button class="chip tagChip" data-action="filter-tag" data-id="' + post.tag +
-      '" style="cursor:pointer;font-family:inherit">' + esc(post.tag) + "</button>";
+      '">' + iconButtonLabel(post.tag === "question" ? "question" : "tag", esc(post.tag)) + "</button>";
   }
   if (opts.pinned && exp === "expired") html += '<span class="chip">kept on your shelf</span>';
   else html += '<span class="chip' + (exp === "expires today" ? " soon" : "") + '">' + exp + "</span>";
+  html += '</div><div class="actionRow">';
+  html += '<button class="act btn btn-secondary" data-action="toggle-thread" data-id="' + post.id + '">' +
+    iconButtonLabel("reply", "Reply") + "</button>";
+  html += '<button class="act btn ' + (pinned ? "on btn-primary" : "btn-secondary") + '" data-action="pin" data-id="' + post.id + '">' +
+    iconButtonLabel("pin", pinned ? "Pinned" : "Pin") + "</button>";
   html += '<span class="spacer"></span>';
-  html += '<button class="act" data-action="toggle-thread" data-id="' + post.id + '">Reply</button>';
-  html += '<button class="act' + (pinned ? " on" : "") + '" data-action="pin" data-id="' + post.id + '">' +
-    icon("pin", "sm") + "<span>" + (pinned ? "Pinned" : "Pin") + "</span></button>";
   if (post.author !== "george") {
-    html += '<button class="act quiet" data-action="report-open" data-kind="post" data-id="' +
-      post.id + '" data-author="' + post.author + '">Report</button>';
+    html += '<button class="act quiet btn btn-quiet" data-action="report-open" data-kind="post" data-id="' +
+      post.id + '" data-author="' + post.author + '">' + iconButtonLabel("report", "Report") + "</button>";
   } else {
-    html += '<button class="act quiet" data-action="edit-post" data-id="' + post.id + '">Edit</button>';
+    html += '<button class="act quiet btn btn-quiet" data-action="edit-post" data-id="' + post.id + '">' +
+      iconButtonLabel("edit", "Edit") + "</button>";
     html += deleteArmedPostId === post.id
-      ? '<button class="act danger" data-action="delete-post-confirm" data-id="' + post.id + '">' + iconButtonLabel("trash", "Tap again to delete") + '</button>'
-      : '<button class="act quiet" data-action="delete-post" data-id="' + post.id + '">' + iconButtonLabel("trash", "Delete") + '</button>';
+      ? '<button class="act danger btn btn-danger" data-action="delete-post-confirm" data-id="' + post.id + '">' + iconButtonLabel("trash", "Tap again to delete") + '</button>'
+      : '<button class="act quiet btn btn-quiet" data-action="delete-post" data-id="' + post.id + '">' + iconButtonLabel("trash", "Delete") + '</button>';
   }
-  html += "</div>";
+  html += "</div></div>";
   if (reportFor && reportFor.kind === "post" && reportFor.id === post.id) {
     html += reportPanelHTML("post", post.id, post.author);
   }
@@ -2298,8 +2445,9 @@ function editFormHTML(post) {
   } else {
     html += '<textarea id="edit-body-' + post.id + '" rows="3">' + esc(post.body || "") + "</textarea>";
   }
-  html += '<div class="composeRow"><button class="send" data-action="edit-save" data-id="' + post.id +
-    '">Save edit</button><button class="act quiet" data-action="edit-cancel">Cancel</button></div>';
+  html += '<div class="composeRow"><button class="send btn btn-primary" data-action="edit-save" data-id="' + post.id +
+    '">' + iconButtonLabel("check", "Save edit") + '</button>' +
+    '<button class="act quiet btn btn-quiet" data-action="edit-cancel">' + iconButtonLabel("close", "Cancel") + '</button></div>';
   html += "</div>";
   return html;
 }
@@ -2313,8 +2461,8 @@ function composeHTML(context) {
   html += '<div class="typeRow">' +
     ["text", "picture", "poll"].map(function (t) {
       var label = t === "text" ? "Text" : (t === "picture" ? "Picture" : "Poll");
-      return '<button class="typeBtn' + (composeType === t ? " sel" : "") +
-        '" data-action="set-compose-type" data-id="' + t + '">' + label + "</button>";
+      return '<button class="typeBtn btn btn-secondary' + (composeType === t ? " sel" : "") +
+        '" data-action="set-compose-type" data-id="' + t + '">' + iconButtonLabel(t, label) + "</button>";
     }).join("") + "</div>";
   html += '<div class="composePanel" data-compose-panel="' + composeType + '">';
   if (composeError) html += '<div class="composeError">' + esc(composeError) + "</div>";
@@ -2336,7 +2484,7 @@ function composeHTML(context) {
         plateSVG(pl.id) + '</button><div class="plateName">' + esc(pl.name) + "</div></div>";
     });
     html += "</div>";
-    html += '<label class="filePick" for="compose-file">Choose a photo from your device</label>' +
+    html += '<label class="filePick btn btn-secondary" for="compose-file">' + iconButtonLabel("picture", "Choose a photo from your device") + '</label>' +
       '<input type="file" id="compose-file" accept="image/*" style="display:none">';
     html += '<textarea id="compose-caption" data-compose="caption" rows="2" placeholder="Caption, if you want one.">' +
       esc(composeDraft.caption) + "</textarea>";
@@ -2352,13 +2500,13 @@ function composeHTML(context) {
         '<input type="text" data-compose-option="' + i + '" placeholder="Option ' + (i + 1) +
         '" value="' + esc(opt) + '">';
       if (composeDraft.options.length > 2) {
-        html += '<button class="act quiet" data-action="poll-remove-option" data-id="' + i +
-          '" aria-label="Remove option ' + (i + 1) + '">Remove</button>';
+        html += '<button class="act quiet btn btn-quiet" data-action="poll-remove-option" data-id="' + i +
+          '" aria-label="Remove option ' + (i + 1) + '">' + iconButtonLabel("close", "Remove") + "</button>";
       }
       html += "</div>";
     });
     if (composeDraft.options.length < 4) {
-      html += '<button class="act" data-action="poll-add-option">' + iconButtonLabel("poll", "Add an option") + '</button>';
+      html += '<button class="act btn btn-secondary" data-action="poll-add-option">' + iconButtonLabel("plus", "Add an option") + '</button>';
     } else {
       html += '<div class="editNote">Four options is the limit. Remove one if you want a different choice.</div>';
     }
@@ -2368,24 +2516,24 @@ function composeHTML(context) {
   html += "</div>";
   html += '<div class="editLabel" style="margin-top:14px">Topic tag (optional)</div>' +
     '<div class="tagFilterRow" style="margin-bottom:4px">' +
-    '<button class="tagFilter' + (!composeTag ? " sel" : "") + '" data-action="set-compose-tag" data-id="">No tag</button>' +
+    '<button class="tagFilter btn btn-secondary' + (!composeTag ? " sel" : "") + '" data-action="set-compose-tag" data-id="">' + iconButtonLabel("close", "No tag") + "</button>" +
     TAGS.map(function (t) {
-      return '<button class="tagFilter' + (composeTag === t ? " sel" : "") +
-        '" data-action="set-compose-tag" data-id="' + t + '">' + t + "</button>";
+      return '<button class="tagFilter btn btn-secondary' + (composeTag === t ? " sel" : "") +
+        '" data-action="set-compose-tag" data-id="' + t + '">' + iconButtonLabel(t === "question" ? "question" : "tag", t) + "</button>";
     }).join("") + "</div>";
   if (composeTag === "question") {
     html += '<div class="audExplain">Tagged as a question. When a reply helps, you can mark it and it pins to the top of the thread.</div>';
   }
   html += '<div class="audRow">' +
-    '<button class="audBtn' + (everyone ? " sel" : "") + '" data-action="set-audience" data-id="everyone">Everyone</button>' +
-    '<button class="audBtn' + (!everyone ? " sel" : "") + '" data-action="set-audience" data-id="friends">Friends only</button>' +
+    '<button class="audBtn btn btn-secondary' + (everyone ? " sel" : "") + '" data-action="set-audience" data-id="everyone">' + iconButtonLabel("forum", "Everyone") + "</button>" +
+    '<button class="audBtn btn btn-secondary' + (!everyone ? " sel" : "") + '" data-action="set-audience" data-id="friends">' + iconButtonLabel("friends", "Friends only") + "</button>" +
     "</div>";
   html += '<div class="audExplain">' + (everyone
     ? "Everyone on Porch can see this in the Forum, in chronological order with everything else."
     : "Only your friends can see this, in the Friends view of their Forum and on your porch. It will not appear in the Everyone view.") +
     "</div>";
   html += '<div class="composeRow"><span class="spacer"></span>' +
-    '<button class="send" data-action="compose" data-id="' + context + '">Post</button></div>';
+    '<button class="send btn btn-primary" data-action="compose" data-id="' + context + '">' + iconButtonLabel("send", "Post") + '</button></div>';
   html += "</div>";
   return html;
 }
@@ -2407,14 +2555,14 @@ function renderForum() {
       : "Every public post, newest first. No ranking, no algorithm, nothing amplified.<br>Posts expire after 7 days, so the square stays current.") +
     '</div></div><hr class="rule">';
   html += '<div class="headBtns">' +
-    '<button class="headBtn" data-action="search-open">Search</button>' +
-    '<button class="headBtn" data-action="activity-open">Activity' +
+    '<button class="headBtn btn btn-secondary" data-action="search-open">' + iconButtonLabel("search", "Search") + "</button>" +
+    '<button class="headBtn btn btn-secondary" data-action="activity-open">' + iconButtonLabel("activity", "Activity") +
     (hasUnseenActivity(state) ? '<span class="unseenDot"></span>' : "") + "</button></div>";
   html += briefingHTML();
   html += noteHTML();
   html += '<div class="audRow viewToggle">' +
-    '<button class="audBtn' + (!friendsView ? " sel" : "") + '" data-action="set-forum-view" data-id="everyone">Everyone</button>' +
-    '<button class="audBtn' + (friendsView ? " sel" : "") + '" data-action="set-forum-view" data-id="friends">Friends</button>' +
+    '<button class="audBtn btn btn-secondary' + (!friendsView ? " sel" : "") + '" data-action="set-forum-view" data-id="everyone">' + iconButtonLabel("forum", "Everyone") + "</button>" +
+    '<button class="audBtn btn btn-secondary' + (friendsView ? " sel" : "") + '" data-action="set-forum-view" data-id="friends">' + iconButtonLabel("friends", "Friends") + "</button>" +
     "</div>";
   html += composeHTML("forum");
   var unfiltered = friendsView ? buildFriendsFeed(state) : buildForum(state);
@@ -2423,10 +2571,10 @@ function renderForum() {
   });
   if (presentTags.length) {
     html += '<div class="tagFilterRow">' +
-      '<button class="tagFilter' + (!forumTag ? " sel" : "") + '" data-action="filter-tag" data-id="">All</button>' +
+      '<button class="tagFilter btn btn-secondary' + (!forumTag ? " sel" : "") + '" data-action="filter-tag" data-id="">' + iconButtonLabel("forum", "All") + "</button>" +
       presentTags.map(function (t) {
-        return '<button class="tagFilter' + (forumTag === t ? " sel" : "") +
-          '" data-action="filter-tag" data-id="' + t + '">' + t + "</button>";
+        return '<button class="tagFilter btn btn-secondary' + (forumTag === t ? " sel" : "") +
+          '" data-action="filter-tag" data-id="' + t + '">' + iconButtonLabel(t === "question" ? "question" : "tag", t) + "</button>";
       }).join("") + "</div>";
   }
   var posts = friendsView ? buildFriendsFeed(state, Date.now(), forumTag)
@@ -2439,7 +2587,7 @@ function renderForum() {
         ? "Your friends have been quiet. Their posts, public and friends-only, will gather here."
         : "The square is quiet right now. Your post could be the one that starts the day.",
       forumTag
-        ? '<button class="act on" data-action="filter-tag" data-id="">' + iconButtonLabel("forum", "Show everything") + '</button>'
+        ? '<button class="act on btn btn-primary" data-action="filter-tag" data-id="">' + iconButtonLabel("forum", "Show everything") + '</button>'
         : focusActionHTML("compose-text", "Write a post", "edit"));
   }
   posts.forEach(function (p) { html += postCard(p, {}); });
@@ -2455,15 +2603,15 @@ function relButtonHTML(id) {
   var rel = relationship(state, id);
   if (rel === "friend") return '<span class="chip state">Friends</span>';
   if (rel === "request-out") {
-    return '<button class="act" data-action="cancel-request" data-id="' + id + '">Request sent</button>';
+    return '<button class="act btn btn-secondary" data-action="cancel-request" data-id="' + id + '">' + iconButtonLabel("check", "Request sent") + '</button>';
   }
   if (rel === "request-in") {
-    return '<button class="act on" data-action="accept-request" data-id="' + id + '">Accept</button>' +
-      '<button class="act" data-action="decline-request" data-id="' + id + '">Decline</button>';
+    return '<button class="act on btn btn-primary" data-action="accept-request" data-id="' + id + '">' + iconButtonLabel("check", "Accept") + "</button>" +
+      '<button class="act btn btn-secondary" data-action="decline-request" data-id="' + id + '">' + iconButtonLabel("close", "Decline") + "</button>";
   }
   if (rel === "blocked") return '<span class="chip">Blocked</span>';
   if (rel === "self") return "";
-  return '<button class="act" data-action="add-friend" data-id="' + id + '">Add friend</button>';
+  return '<button class="act btn btn-secondary" data-action="add-friend" data-id="' + id + '">' + iconButtonLabel("plus", "Add friend") + '</button>';
 }
 function personCardHTML(id, opts) {
   opts = opts || {};
@@ -2514,7 +2662,7 @@ function renderFriends() {
   if (!people.length) {
     html += emptyState("search", "Nobody matches that",
       "Porch is small on purpose; try a shorter word.",
-      '<button class="act on" data-action="clear-find">' + iconButtonLabel("close", "Clear search") + '</button>', true);
+      '<button class="act on btn btn-primary" data-action="clear-find">' + iconButtonLabel("close", "Clear search") + '</button>', true);
   }
   people.forEach(function (id) { html += personCardHTML(id, { action:true }); });
   html += '<div class="quietLine">Anyone can find Porch and join. Friendship is the door that matters.</div>';
@@ -2533,7 +2681,8 @@ function songCardHTML(song) {
     '<div class="onRepeat">On repeat</div>' +
     '<div class="songTitle">' + esc(song.title) + "</div>" +
     '<div class="songArtist">' + esc(song.artist) + "</div></div>" +
-    '<a class="yt" href="' + esc(songLink(song)) + '" target="_blank" rel="noopener">Listen on<br>YouTube</a></div>';
+    '<a class="yt" href="' + esc(songLink(song)) + '" target="_blank" rel="noopener">' +
+    iconButtonLabel("music", "Listen on YouTube") + "</a></div>";
 }
 function profileHeaderHTML(id, gated) {
   var m = MEMBERS[id], p = profileOf(state, id);
@@ -2571,7 +2720,7 @@ function wallHTML(id) {
       '<span class="spacer"></span>' +
       '<span class="chip' + (exp === "expires today" ? " soon" : "") + '">' + exp + "</span>";
     if (id === "george" || n.author === "george") {
-      html += '<button class="wallDel" data-action="wall-delete" data-id="' + n.id + '">' + iconButtonLabel("trash", "Delete") + '</button>';
+      html += '<button class="wallDel btn btn-quiet" data-action="wall-delete" data-id="' + n.id + '">' + iconButtonLabel("trash", "Delete") + '</button>';
     }
     html += '</div><div class="nBody">' + linkify(n.body) + "</div>";
     if (wallThreadVisibleTo("george", id, n)) {
@@ -2592,8 +2741,8 @@ function wallHTML(id) {
         '<textarea id="wall-reply-' + n.id + '" rows="1" placeholder="Reply to ' +
         esc(otherFirst) + '">' + esc(draftText("wall-reply-" + n.id)) + '</textarea>' +
         linkButtonHTML("wallreply-" + n.id) +
-        '<button class="send" data-action="wall-reply" data-id="' + n.id +
-        '" data-owner="' + id + '">Reply</button></div>';
+        '<button class="send btn btn-primary" data-action="wall-reply" data-id="' + n.id +
+        '" data-owner="' + id + '">' + iconButtonLabel("reply", "Reply") + "</button></div>";
       html += "</div>";
     } else {
       /* Everyone else sees the note, and one honest line. No count,
@@ -2611,7 +2760,7 @@ function wallHTML(id) {
     html += '<div class="composeRow wallCompose" style="margin-top:4px">' +
       '<textarea id="wall-box" rows="2" placeholder="Write on ' + esc(first) + '\'s wall">' + esc(draftText("wall-box-" + id)) + '</textarea>' +
       linkButtonHTML("wall") +
-      '<button class="send" data-action="wall-send" data-id="' + id + '">Post to wall</button></div>';
+      '<button class="send btn btn-primary" data-action="wall-send" data-id="' + id + '">' + iconButtonLabel("send", "Post to wall") + '</button></div>';
   }
   html += "</div>";
   return html;
@@ -2632,15 +2781,15 @@ function profileControlsHTML(id) {
   var rel = relationship(state, id);
   var html = '<div class="relRow">' + relButtonHTML(id);
   if (rel === "friend") {
-    html += '<button class="act quiet" data-action="remove-friend" data-id="' + id + '">Remove friend</button>';
+    html += '<button class="act quiet btn btn-quiet" data-action="remove-friend" data-id="' + id + '">' +
+      iconButtonLabel("close", "Remove friend") + "</button>";
   }
   html += isMutedPerson(state, id)
-    ? '<button class="act" data-action="unmute-person" data-id="' + id + '">' + iconButtonLabel("mute", "Muted. Unmute") + '</button>'
-    : '<button class="act quiet" data-action="mute-person" data-id="' + id + '">' + iconButtonLabel("mute", "Mute") + '</button>';
-  html += '<span class="spacer"></span>';
-  html += '<button class="act quiet" data-action="report-open" data-kind="person" data-id="' +
-    id + '" data-author="' + id + '">Report</button>';
-  html += '<button class="act danger" data-action="block" data-id="' + id + '">' + iconButtonLabel("block", "Block") + '</button>';
+    ? '<button class="act btn btn-secondary" data-action="unmute-person" data-id="' + id + '">' + iconButtonLabel("mute", "Muted. Unmute") + '</button>'
+    : '<button class="act quiet btn btn-quiet" data-action="mute-person" data-id="' + id + '">' + iconButtonLabel("mute", "Mute") + '</button>';
+  html += '<button class="act quiet btn btn-quiet" data-action="report-open" data-kind="person" data-id="' +
+    id + '" data-author="' + id + '">' + iconButtonLabel("report", "Report") + "</button>";
+  html += '<button class="act danger btn btn-danger" data-action="block" data-id="' + id + '">' + iconButtonLabel("block", "Block") + '</button>';
   html += "</div>";
   if (reportFor && reportFor.kind === "person" && reportFor.id === id) {
     html += '<div class="card">' + reportPanelHTML("person", id, id) + "</div>";
@@ -2650,13 +2799,13 @@ function profileControlsHTML(id) {
 function renderProfile() {
   var id = openProfileId;
   if (!id || !MEMBERS[id]) return renderForum();
-  var html = '<button class="backBtn" data-action="back">' + icon("back", "sm") + '<span>Back</span></button>';
+  var html = '<button class="backBtn btn btn-quiet" data-action="back">' + icon("back", "sm") + '<span>Back</span></button>';
   html += noteHTML();
   if (isBlocked(state, id)) {
     html += '<div class="card gateCard">' + porchArt("gate") + '<div class="big">You blocked ' + esc(MEMBERS[id].name) + ".</div>" +
       "<p>Block is absolute. They cannot see your porch or your posts, and you will not see theirs, " +
       "in the Forum, in the Friends view, or anywhere else. They are not told.</p>" +
-      '<button class="act" data-action="unblock" data-id="' + id + '">Unblock</button></div>';
+      '<button class="act btn btn-secondary" data-action="unblock" data-id="' + id + '">' + iconButtonLabel("shield", "Unblock") + '</button></div>';
     return html;
   }
   var gated = !canVisitPorch(state, id);
@@ -2693,8 +2842,8 @@ function editorHTML(quick) {
   html += "</div>";
   html += '<div class="editLabel">Banner pattern</div><div class="patRow">';
   PATTERNS.forEach(function (pat) {
-    html += '<button class="patChip' + (p.pattern === pat.id ? " sel" : "") +
-      '" data-action="set-pattern" data-id="' + pat.id + '">' + esc(pat.name) + "</button>";
+    html += '<button class="patChip btn btn-secondary' + (p.pattern === pat.id ? " sel" : "") +
+      '" data-action="set-pattern" data-id="' + pat.id + '">' + iconButtonLabel("picture", esc(pat.name)) + "</button>";
   });
   html += "</div>";
   html += '<div class="editLabel">Mood</div>' +
@@ -2705,7 +2854,9 @@ function editorHTML(quick) {
   SONG_PRESETS.forEach(function (s, i) {
     var sel = p.song.title === s.title && p.song.artist === s.artist;
     html += '<button class="songPreset' + (sel ? " sel" : "") + '" data-action="set-song" data-id="' + i + '">' +
-      '<span class="lane">' + esc(s.lane) + "</span>" + esc(s.artist) + " · " + esc(s.title) + "</button>";
+      '<span class="songPresetText"><span class="lane">' + esc(s.lane) + "</span>" +
+      esc(s.artist) + " · " + esc(s.title) + "</span>" +
+      (sel ? '<span class="pollCheck">' + icon("check", "sm") + "</span>" : "") + "</button>";
   });
   html += "</div>";
   if (!quick) html += '<div class="editLabel">Or your own pick</div>' +
@@ -2718,8 +2869,8 @@ function visibilityHTML() {
   var open = state.visibility !== "friends";
   var html = '<div class="card editCard"><h3>Who can visit your porch</h3>' +
     '<div class="audRow">' +
-    '<button class="audBtn' + (open ? " sel" : "") + '" data-action="set-visibility" data-id="open">Open to everyone</button>' +
-    '<button class="audBtn' + (!open ? " sel" : "") + '" data-action="set-visibility" data-id="friends">Friends only</button>' +
+    '<button class="audBtn btn btn-secondary' + (open ? " sel" : "") + '" data-action="set-visibility" data-id="open">' + iconButtonLabel("porch", "Open to everyone") + "</button>" +
+    '<button class="audBtn btn btn-secondary' + (!open ? " sel" : "") + '" data-action="set-visibility" data-id="friends">' + iconButtonLabel("friends", "Friends only") + "</button>" +
     "</div>" +
     '<div class="audExplain">' + (open
       ? "Anyone on Porch can visit your porch, read your wall, and see your Everyone posts. Friends-only posts stay friends-only either way."
@@ -2735,15 +2886,17 @@ function settingsHTML() {
   if (state.mutedWords.length) {
     html += '<div class="wordChips">' + state.mutedWords.map(function (w) {
       return '<span class="wordChip">' + esc(w) +
-        '<button data-action="mute-word-remove" data-id="' + esc(w) + '" aria-label="Unmute ' + esc(w) + '">x</button></span>';
+        '<button data-action="mute-word-remove" data-id="' + esc(w) + '" aria-label="Unmute ' + esc(w) + '">' + icon("close", "sm") + "</button></span>";
     }).join("") + "</div>";
   } else {
+    /* No button here: the input sits directly below, and a control
+       that only points at its neighbour reads as a dead end. */
     html += emptyState("settings", "No muted words",
-      "Posts containing a muted word collapse until you choose to look.",
-      focusActionHTML("mute-word-input", "Add a muted word", "mute"), true);
+      "Posts containing a muted word collapse until you choose to look. Add one below.",
+      "", true);
   }
   html += '<div class="composeRow"><input type="text" id="mute-word-input" placeholder="Word or phrase to mute">' +
-    '<button class="send" data-action="mute-word-add">Mute</button></div>';
+    '<button class="send btn btn-primary" data-action="mute-word-add">' + iconButtonLabel("mute", "Mute") + '</button></div>';
   html += '<div class="editLabel">Muted people</div>';
   if (!state.mutedPeople.length) {
     html += emptyState("friends", "Nobody muted",
@@ -2754,17 +2907,17 @@ function settingsHTML() {
       html += '<div class="memberRow">' + avatar(id, false) +
         '<div style="flex:1"><div class="pName">' + esc(MEMBERS[id].name) + "</div>" +
         '<div class="bio">Muted. Their posts and wall notes are hidden from you.</div></div>' +
-        '<button class="act" data-action="unmute-person" data-id="' + id + '">Unmute</button></div>';
+        '<button class="act btn btn-secondary" data-action="unmute-person" data-id="' + id + '">' + iconButtonLabel("eye", "Unmute") + '</button></div>';
     });
   }
   html += '<div class="editLabel">Post text size</div><div class="sizeRow">' +
     [["s", "Small"], ["m", "Medium"], ["l", "Large"]].map(function (pair) {
-      return '<button class="audBtn' + (state.textSize === pair[0] ? " sel" : "") +
-        '" data-action="set-text-size" data-id="' + pair[0] + '">' + pair[1] + "</button>";
+      return '<button class="audBtn btn btn-secondary' + (state.textSize === pair[0] ? " sel" : "") +
+        '" data-action="set-text-size" data-id="' + pair[0] + '">' + iconButtonLabel("text", pair[1]) + "</button>";
     }).join("") + "</div>";
   html += '<div class="editLabel">Welcome tour</div>' +
     '<p>Revisit the first-run welcome whenever you like. It will not change your porch unless you choose new decorations.</p>' +
-    '<button class="act" data-action="onboarding-replay">' + iconButtonLabel("porch", "Replay welcome") + '</button>';
+    '<button class="act btn btn-secondary" data-action="onboarding-replay">' + iconButtonLabel("porch", "Replay welcome") + '</button>';
   html += "</div>";
   return html;
 }
@@ -2794,8 +2947,10 @@ function renderPorch() {
   html += noteHTML();
   html += '<div id="porchPreview">' + profileHeaderHTML("george", false) + "</div>";
   html += '<div class="privLine">Strider is connected to your account. Only you can see this.</div>';
-  html += '<div style="text-align:center;margin:12px 0 2px"><button class="act' + (editing ? " on" : "") +
-    '" data-action="edit-toggle">' + (editing ? "Done editing" : "Edit your porch") + "</button></div>";
+  html += '<div style="text-align:center;margin:12px 0 2px"><button class="act btn ' +
+    (editing ? "on btn-primary" : "btn-secondary") +
+    '" data-action="edit-toggle">' +
+    iconButtonLabel(editing ? "check" : "edit", editing ? "Done editing" : "Edit your porch") + "</button></div>";
   if (editing) html += editorHTML();
   html += visibilityHTML();
   html += settingsHTML();
@@ -2815,9 +2970,9 @@ function renderPorch() {
   html += '<div class="card safetyCard"><h3>Accounts and safety</h3>' +
     "<p>How joining works, why there are no passwords to steal, what a phone number is for, " +
     "and the controls that are already yours: blocked people, export, delete.</p>" +
-    '<button class="send" data-action="safety-open">' + iconButtonLabel("shield", "Open accounts and safety") + '</button></div>';
+    '<button class="send btn btn-primary" data-action="safety-open">' + iconButtonLabel("shield", "Open accounts and safety") + '</button></div>';
   html += howPorchWorksHTML();
-  html += '<div style="text-align:center;margin-top:20px"><button class="dangerBtn" data-action="reset">Reset the demo</button></div>';
+  html += '<div style="text-align:center;margin-top:20px"><button class="dangerBtn btn btn-danger" data-action="reset">' + iconButtonLabel("refresh", "Reset the demo") + '</button></div>';
   html += '<div class="quietLine">Porch · social media that ends</div>';
   return html;
 }
@@ -2843,7 +2998,7 @@ function joinPreviewHTML() {
     return '<div class="card safetyCard"><h3>See how joining works</h3>' +
       "<p>A short preview of account creation, exactly as a new member would meet it. " +
       "Nothing here creates an account.</p>" +
-      '<button class="send" data-action="join-open">Preview joining</button></div>';
+      '<button class="send btn btn-primary" data-action="join-open">' + iconButtonLabel("shield", "Preview joining") + '</button></div>';
   }
   var step = JOIN_STEPS[joinStep];
   var html = '<div class="card joinCard"><div class="joinStepTag">' + esc(step.tag) + "</div>" +
@@ -2855,16 +3010,16 @@ function joinPreviewHTML() {
   html += "</div>";
   html += '<div class="joinNav">';
   html += joinStep > 0
-    ? '<button class="act" data-action="join-back">Back</button>'
-    : '<button class="act quiet" data-action="join-close">Close preview</button>';
+    ? '<button class="act btn btn-secondary" data-action="join-back">' + iconButtonLabel("back", "Back") + "</button>"
+    : '<button class="act quiet btn btn-quiet" data-action="join-close">' + iconButtonLabel("close", "Close preview") + "</button>";
   html += joinStep < JOIN_STEPS.length - 1
-    ? '<button class="send" data-action="join-next">Next</button>'
-    : '<button class="send" data-action="join-close">Done</button>';
+    ? '<button class="send btn btn-primary" data-action="join-next">' + iconButtonLabel("send", "Next") + "</button>"
+    : '<button class="send btn btn-primary" data-action="join-close">' + iconButtonLabel("check", "Done") + "</button>";
   html += "</div></div>";
   return html;
 }
 function renderSafety() {
-  var html = '<button class="backBtn" data-action="back">' + icon("back", "sm") + '<span>Your porch</span></button>';
+  var html = '<button class="backBtn btn btn-quiet" data-action="back">' + icon("back", "sm") + '<span>Your porch</span></button>';
   html += '<div class="masthead"><div class="kicker">Built to be safe</div>' +
     "<h1>Accounts and safety</h1>" +
     '<div class="dateline">How this works, in plain words.</div></div><hr class="rule">';
@@ -2914,19 +3069,19 @@ function renderSafety() {
       html += '<div class="memberRow">' + avatar(id, false) +
         '<div style="flex:1"><div class="pName">' + esc(MEMBERS[id].name) + "</div>" +
         '<div class="bio">Blocked. Invisible to each other, everywhere.</div></div>' +
-        '<button class="act" data-action="unblock" data-id="' + id + '">Unblock</button></div>';
+        '<button class="act btn btn-secondary" data-action="unblock" data-id="' + id + '">' + iconButtonLabel("shield", "Unblock") + '</button></div>';
     });
   }
   html += "</div>";
   html += '<div class="card safetyCard"><h3>Your data</h3>' +
     "<p>Export everything Porch holds about you in one file, whenever you want. " +
     "In this prototype that is the data stored on this device.</p>" +
-    '<button class="send" data-action="export-data">' + iconButtonLabel("download", "Export my data") + '</button></div>';
+    '<button class="send btn btn-primary" data-action="export-data">' + iconButtonLabel("download", "Export my data") + '</button></div>';
   html += '<div class="card safetyCard"><h3>Delete my account</h3>' +
     "<p>In real Porch, deleting means deleting: account, posts, wall, all of it, for good. " +
     "In this prototype, it clears everything stored on this device, the same as resetting the demo.</p>" +
-    '<button class="dangerBtn" data-action="delete-account">' +
-    (deleteArmed ? "Tap again to delete everything on this device" : "Delete my account (demo)") +
+    '<button class="dangerBtn btn btn-danger" data-action="delete-account">' +
+    iconButtonLabel("trash", deleteArmed ? "Tap again to delete everything on this device" : "Delete my account (demo)") +
     "</button></div>";
   html += '<div class="quietLine">Safe and great is the whole brief.<br>Neither one is optional.</div>';
   return html;
@@ -2935,7 +3090,7 @@ function renderSafety() {
 /* Activity: what is waiting for George, in plain words. A dot when
    something is new, never a number. Opening it clears the dot. */
 function renderActivity() {
-  var html = '<button class="backBtn" data-action="back">' + icon("back", "sm") + '<span>Back</span></button>';
+  var html = '<button class="backBtn btn btn-quiet" data-action="back">' + icon("back", "sm") + '<span>Back</span></button>';
   html += '<div class="masthead"><div class="kicker">Waiting for you</div>' +
     "<h1>Activity</h1>" +
     '<div class="dateline">Requests, replies, and wall conversations.<br>No badges, no numbers, just what happened.</div></div><hr class="rule">';
@@ -2960,7 +3115,7 @@ function renderActivity() {
 /* Search people, posts, and tags. Audience, block, and mute apply,
    so search never reveals what the square would not. */
 function renderSearch() {
-  var html = '<button class="backBtn" data-action="back">' + icon("back", "sm") + '<span>Back</span></button>';
+  var html = '<button class="backBtn btn btn-quiet" data-action="back">' + icon("back", "sm") + '<span>Back</span></button>';
   html += '<div class="masthead"><div class="kicker">Find it</div>' +
     "<h1>Search</h1>" +
     '<div class="dateline">People, posts, and topic tags.</div></div><hr class="rule">';
@@ -2968,22 +3123,23 @@ function renderSearch() {
     esc(searchQuery) + '" style="width:100%;margin-bottom:14px">';
   var q = searchQuery.trim();
   if (!q) {
+    /* No button here either: the search box is right above. */
     html += emptyState("search", "Search the whole porch",
-      "Try a name, a word from a post, or a tag like music, garden, or question.",
-      focusActionHTML("globalSearch", "Start searching", "search"));
+      "Try a name, a word from a post, or a tag like music, garden, or question.", "");
     return html;
   }
   var res = searchAll(state, q);
   if (!res.people.length && !res.posts.length && !res.tags.length) {
     html += emptyState("search", "Nothing matches",
       'Nothing matches "' + esc(q) + '". Porch is small and everything expires, so older things are gone on purpose.',
-      '<button class="act on" data-action="clear-search">' + iconButtonLabel("close", "Clear search") + '</button>');
+      '<button class="act on btn btn-primary" data-action="clear-search">' + iconButtonLabel("close", "Clear search") + '</button>');
     return html;
   }
   if (res.tags.length) {
     html += '<div class="catHead">Topic tags</div><div class="tagFilterRow">' +
       res.tags.map(function (t) {
-        return '<button class="tagFilter" data-action="filter-tag" data-id="' + t + '">' + t + "</button>";
+        return '<button class="tagFilter btn btn-secondary" data-action="filter-tag" data-id="' + t + '">' +
+          iconButtonLabel(t === "question" ? "question" : "tag", t) + "</button>";
       }).join("") + "</div>";
   }
   if (res.people.length) {
@@ -3002,16 +3158,16 @@ function renderSearch() {
 function onboardingNavHTML(primaryLabel) {
   return '<div class="onboardNav">' +
     (onboardingStep > 0
-      ? '<button class="act" data-action="onboarding-back">' + iconButtonLabel("back", "Back") + '</button>'
+      ? '<button class="act btn btn-secondary" data-action="onboarding-back">' + iconButtonLabel("back", "Back") + '</button>'
       : '') +
-    '<button class="send" data-action="onboarding-next">' + esc(primaryLabel) + icon("send", "sm") + '</button></div>' +
-    '<div style="text-align:center"><button class="onboardSkip" data-action="onboarding-skip">Skip for now</button></div>';
+    '<button class="send btn btn-primary" data-action="onboarding-next"><span>' + esc(primaryLabel) + "</span>" + icon("send", "sm") + '</button></div>' +
+    '<div style="text-align:center;margin-top:8px"><button class="onboardSkip btn btn-quiet" data-action="onboarding-skip">' + iconButtonLabel("close", "Skip for now") + "</button></div>";
 }
 function renderOnboarding() {
   var html = '<section class="onboard" aria-label="Welcome to Porch">';
   html += '<div class="onboardTop"><div class="onboardProgress" aria-hidden="true">';
   for (var i = 0; i < 4; i++) html += '<span class="' + (i <= onboardingStep ? "on" : "") + '"></span>';
-  html += '</div><button class="onboardSkip" data-action="onboarding-skip">Skip</button></div>';
+  html += '</div><button class="onboardSkip btn btn-quiet" data-action="onboarding-skip">' + iconButtonLabel("close", "Skip") + '</button></div>';
   if (onboardingStep === 0) {
     html += '<div class="onboardHero">' + porchArt("porch").replace('class="emptyArt"', 'class="onboardArt"') +
       '<div class="kicker">Social media that ends</div>' +
@@ -3048,7 +3204,7 @@ function renderOnboarding() {
       '<div class="promise"><span class="promiseIcon">' + icon("mute", "lg") + '</span><div><b>Mute stays gentle</b><span>Hide a word or a person from yourself only. Friendship does not change.</span></div></div>' +
       '<div class="promise"><span class="promiseIcon">' + icon("shield", "lg") + '</span><div><b>Honest about this prototype</b><span>This demo lives on your device and has no real account yet. The safety page explains the passkey design for the real Porch.</span></div></div>' +
       '</div>';
-    html += onboardingNavHTML("Enter the Forum");
+    html += onboardingNavHTML(onboardingOrigin ? "Done" : "Enter the Forum");
   }
   html += '</section>';
   return html;
@@ -3057,9 +3213,21 @@ function finishOnboarding() {
   state.onboardingSeen = true;
   save();
   onboardingStep = -1;
-  view = "forum"; activeTab = "forum"; navStack = [];
+  var origin = onboardingOrigin;
+  onboardingOrigin = null;
+  if (origin) {
+    /* A replay is a visit, not a move: put George back in the exact
+       view, at the exact scroll, he launched it from. */
+    view = origin.view; activeTab = origin.activeTab;
+    openProfileId = origin.openProfileId; navStack = origin.navStack;
+    forumView = origin.forumView; forumTag = origin.forumTag;
+    editing = origin.editing;
+    scrollOverride = origin.scroll;
+  } else {
+    view = "forum"; activeTab = "forum"; navStack = [];
+    scrollOverride = 0;
+  }
   pendingMotion = "fade";
-  scrollOverride = 0;
   render();
 }
 
@@ -3149,6 +3317,12 @@ function onAction(action, id, el) {
   }
   else if (action === "onboarding-skip") { finishOnboarding(); }
   else if (action === "onboarding-replay") {
+    var viewEl = document.getElementById("view");
+    onboardingOrigin = {
+      view:view, activeTab:activeTab, openProfileId:openProfileId,
+      navStack:navStack.slice(), forumView:forumView, forumTag:forumTag,
+      editing:editing, scroll:viewEl ? (viewEl.scrollTop || 0) : 0
+    };
     onboardingStep = 0; pendingMotion = "fade"; scrollOverride = 0;
     clearTransient(); render();
   }
@@ -3544,7 +3718,7 @@ function onAction(action, id, el) {
     composeDraft = { text:"", caption:"", question:"", options:["", ""], alt:"" };
     composeTag = null; forumTag = null; searchQuery = ""; shownMuted = {};
     editingPostId = null; deleteArmedPostId = null; linkFormFor = null;
-    forumView = "everyone"; onboardingStep = 0; scrollMemory = {};
+    forumView = "everyone"; onboardingStep = 0; onboardingOrigin = null; scrollMemory = {};
     transientDrafts = {}; settleKey = null; lastScrollKey = null;
     clearTransient();
     view = "forum"; activeTab = "forum";
