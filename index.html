@@ -812,11 +812,83 @@
     margin:var(--s-2) 0; }
   .tagSuggestions { margin-bottom:var(--s-3); }
 
+  /* P9: housekeeping moves Inside. The sheet uses the same dusk
+     surfaces, radii, icons, and view easing as the rest of Porch. */
+  .porchTop { display:flex; justify-content:flex-end; min-height:var(--touch);
+    margin-top:var(--s-3);
+    margin-bottom:calc(var(--s-2) * -1); }
+  .gearBtn { width:var(--touch); height:var(--touch); min-height:var(--touch);
+    display:grid; place-items:center; padding:0; border-radius:50%;
+    border:1px solid var(--line-strong); background:var(--surface);
+    color:var(--muted); cursor:pointer;
+    transition:transform var(--dur-fast) var(--ease-spring),
+      background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+  .gearBtn .icon { width:21px; height:21px; }
+  .gearBtn:hover { background:var(--surface-raised); color:var(--ink); }
+  .gearBtn:active { transform:scale(.95); }
+  .insideScrim { position:absolute; inset:0; z-index:40;
+    background:rgba(5,7,4,.64); backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+    animation:porchScrim 240ms var(--ease-view) both; }
+  .insideSheet { position:absolute; left:0; right:0; bottom:0; z-index:41;
+    max-height:88dvh; overflow-y:auto; overscroll-behavior:contain;
+    padding:var(--s-2) var(--s-4) 34px;
+    padding-bottom:max(34px, calc(var(--s-4) + env(safe-area-inset-bottom)));
+    background:#20241b; border-top:1px solid var(--line-strong);
+    border-radius:var(--r-xl) var(--r-xl) 0 0; box-shadow:var(--shadow-3);
+    animation:porchSheet 320ms var(--ease-view) both; }
+  @keyframes porchScrim { from { opacity:0; } to { opacity:1; } }
+  @keyframes porchSheet { from { opacity:.4; transform:translateY(36px); }
+    to { opacity:1; transform:none; } }
+  .insideHandle { width:44px; height:5px; margin:var(--s-1) auto var(--s-3);
+    border-radius:var(--r-pill); background:rgba(243,233,215,.28); }
+  .insideHead { display:flex; align-items:flex-start; gap:var(--s-3); }
+  .insideHeadText { flex:1; min-width:0; }
+  .insideHead h2 { font-family:Georgia, "Times New Roman", serif;
+    font-size:29px; line-height:1.12; letter-spacing:-.02em; margin:2px 0 var(--s-1); }
+  .insideHead p { color:var(--muted); font-size:var(--t-small);
+    line-height:1.55; margin:0; }
+  .insideClose { width:var(--touch); height:var(--touch); min-height:var(--touch);
+    flex:0 0 auto; display:grid; place-items:center; padding:0;
+    border:1px solid var(--line); border-radius:50%;
+    background:rgba(243,233,215,.03); color:var(--muted); cursor:pointer; }
+  .insideClose:hover { background:var(--surface-raised); color:var(--ink); }
+  .insideMenu { display:grid; gap:var(--s-2); margin-top:var(--s-4); }
+  .insideEntry { width:100%; min-height:68px; display:flex; align-items:center;
+    gap:var(--s-3); padding:var(--s-3); text-align:left;
+    border:1px solid var(--line); border-radius:var(--r-lg);
+    background:var(--surface); color:var(--ink); font:inherit; cursor:pointer;
+    transition:transform var(--dur-fast) var(--ease-spring),
+      background-color var(--dur-fast) ease; }
+  .insideEntry:hover { background:var(--surface-raised); }
+  .insideEntry:active { transform:scale(.985); }
+  .insideEntryIcon { width:44px; height:44px; flex:0 0 auto; display:grid;
+    place-items:center; border-radius:50%; color:var(--jade);
+    background:rgba(61,255,158,.11); }
+  .insideEntryText { flex:1; min-width:0; }
+  .insideEntryText b { display:block; font-size:var(--t-body); line-height:1.3; }
+  .insideEntryText span { display:block; color:var(--muted);
+    font-size:var(--t-small); line-height:1.45; margin-top:2px; }
+  .insideEntry > .icon { color:var(--quiet); }
+  .insideFoot { color:var(--quiet); font-size:var(--t-caption);
+    text-align:center; letter-spacing:.05em; margin-top:var(--s-4); }
+  .crossRef { color:var(--muted); font-size:var(--t-small); line-height:1.6;
+    border:1px dashed var(--line-strong); border-radius:var(--r-lg);
+    padding:var(--s-3) var(--s-4); margin:0 0 var(--s-3);
+    background:rgba(243,233,215,.035); }
+  .onboardGearLine { display:flex; gap:var(--s-2); align-items:flex-start;
+    color:var(--muted); font-size:var(--t-small); line-height:1.6;
+    margin:var(--s-3) 0 0; }
+  .onboardGearLine .icon { color:var(--jade); margin-top:1px; }
+  @media (prefers-reduced-motion: reduce) {
+    .insideScrim, .insideSheet { animation:none !important; transform:none; }
+  }
+
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="stamp">P8</div>
+  <div id="stamp">P9</div>
   <div id="splash" aria-hidden="true"><div><img class="splashMark" src="icon.svg" alt=""><div class="splashWord">Porch</div></div></div>
   <main id="view"></main>
   <nav id="tabs">
@@ -824,6 +896,7 @@
     <button id="tab-friends" data-action="tab" data-tab="friends" aria-label="Friends"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.7-3 2.7-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><path d="M15.5 5.4a3.2 3.2 0 0 1 0 5.8M17.2 14.8c1.8.6 3 2 3.5 4.2"/></svg><span>Friends</span><span class="dot"></span></button>
     <button id="tab-porch" data-action="tab" data-tab="porch" aria-label="Your Porch"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5.5 10v9M18.5 10v9M3.5 20h17M8.5 20v-5M12 20v-5M15.5 20v-5M6 15h12"/><circle cx="12" cy="10.8" r="1.4"/></svg><span>Your Porch</span><span class="dot"></span></button>
   </nav>
+  <div id="inside"></div>
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -2215,7 +2288,7 @@ function songLink(song) {
 }
 
 /* ---------- rendering ---------- */
-var view = "forum";         // forum | friends | porch | profile | safety
+var view = "forum";         // forum | friends | porch | profile | activity | search | inside-*
 var activeTab = "forum";
 var forumView = "everyone"; // everyone | friends
 var openProfileId = null;
@@ -2254,6 +2327,8 @@ var transientDrafts = {};
 var settleKey = null;
 var toastTimer = null;
 var toastText = "";
+var insideOpen = false;     // the Inside sheet over Your Porch
+var insideFocusPending = ""; // sheet | gear | back, applied after render
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -2290,7 +2365,8 @@ var ICON_PATHS = {
   plus:'<path d="M12 5v14M5 12h14"/>',
   eye:'<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="3"/>',
   music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
-  refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/>'
+  refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/>',
+  gear:'<circle cx="12" cy="12" r="6.1"/><circle cx="12" cy="12" r="2.8"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/>'
 };
 function icon(name, size) {
   return '<svg class="icon' + (size ? " " + size : "") +
@@ -3038,8 +3114,8 @@ function visibilityHTML() {
     "</div></div>";
   return html;
 }
-function settingsHTML() {
-  var html = '<div class="card settingsCard"><h3 style="display:flex;align-items:center;gap:8px">' + icon("settings") + 'Your quiet settings</h3>' +
+function quietHTML() {
+  var html = '<div class="card settingsCard"><h3 style="display:flex;align-items:center;gap:8px">' + icon("settings") + 'Mute</h3>' +
     "<p>Mute is private and gentle. Muting a person or a word hides things from you only. " +
     "They are not told, and friendship stays exactly as it is.</p>";
   html += '<div class="editLabel">Muted words</div>';
@@ -3070,19 +3146,37 @@ function settingsHTML() {
         '<button class="act btn btn-secondary" data-action="unmute-person" data-id="' + id + '">' + iconButtonLabel("eye", "Unmute") + '</button></div>';
     });
   }
-  html += '<div class="editLabel">Post text size</div><div class="sizeRow">' +
-    [["s", "Small"], ["m", "Medium"], ["l", "Large"]].map(function (pair) {
-      return '<button class="audBtn btn btn-secondary' + (state.textSize === pair[0] ? " sel" : "") +
-        '" data-action="set-text-size" data-id="' + pair[0] + '">' + iconButtonLabel("text", pair[1]) + "</button>";
-    }).join("") + "</div>";
-  html += '<div class="editLabel">Welcome tour</div>' +
-    '<p>Revisit the first-run welcome whenever you like. It will not change your porch unless you choose new decorations.</p>' +
-    '<button class="act btn btn-secondary" data-action="onboarding-replay">' + iconButtonLabel("porch", "Replay welcome") + '</button>';
   html += "</div>";
   return html;
 }
+function blockedHTML() {
+  var html = '<div class="card safetyCard"><h3>Blocked people</h3>';
+  if (!state.blocked.length) {
+    html += emptyState("gate", "You have not blocked anyone",
+      "If you ever need to, it is one tap on their porch, and it is total.",
+      tabActionHTML("friends", "Return to Friends", "friends"), true);
+  } else {
+    state.blocked.forEach(function (id) {
+      html += '<div class="memberRow">' + avatar(id, false) +
+        '<div style="flex:1"><div class="pName">' + esc(MEMBERS[id].name) + "</div>" +
+        '<div class="bio">Blocked. Invisible to each other, everywhere.</div></div>' +
+        '<button class="act btn btn-secondary" data-action="unblock" data-id="' + id + '">' + iconButtonLabel("shield", "Unblock") + '</button></div>';
+    });
+  }
+  return html + "</div>";
+}
+function readingHTML() {
+  return '<div class="card settingsCard"><h3>Post text size</h3>' +
+    "<p>This changes the size of post and caption text everywhere you read. " +
+    "Names, buttons, and headings stay as they are.</p>" +
+    '<div class="sizeRow">' +
+    [["s", "Small"], ["m", "Medium"], ["l", "Large"]].map(function (pair) {
+      return '<button class="audBtn btn btn-secondary' + (state.textSize === pair[0] ? " sel" : "") +
+        '" data-action="set-text-size" data-id="' + pair[0] + '">' + iconButtonLabel("text", pair[1]) + "</button>";
+    }).join("") + "</div></div>";
+}
 function howPorchWorksHTML() {
-  return '<div class="secHead">How Porch works</div><div class="card howto">' +
+  return '<div class="card howto">' +
     "<p><b>Your porch is home base.</b> Everyone has one, decorated their way: theme, banner, mood, song on repeat, a wall friends write on. Identity lives here, not in a tally.</p>" +
     "<p><b>Friends are mutual.</b> Request and accept, both ways or not at all. Porch does not count your friends, show the number to anyone, or rank people against each other.</p>" +
     "<p><b>The Forum is the town square.</b> Every public post, strictly chronological, newest first. No ranking and no algorithm, so a post can be seen by everyone but cannot be amplified. It scrolls away and expires like everything else.</p>" +
@@ -3095,25 +3189,28 @@ function howPorchWorksHTML() {
     "<p><b>Mute is gentle, block is absolute.</b> Mute a word or a person and things quietly hide from you only. They are not told and friendship does not change. Block someone and you vanish from each other completely. And there is no location: Porch collects none, ever, so there is nothing to stalk with.</p>" +
     "<p><b>Posts expire.</b> Seven days, then gone, wall notes too, unless you pin a post to your shelf. Porch remembers like a person, not like a database.</p>" +
     "<p><b>Agents are invisible here.</b> Connect your agent if you want. It reads for you and briefs you privately, and nobody else can tell it is there. It cannot post or reply. Every post here is a person writing. Porch cannot stop someone pasting words their agent drafted, and does not pretend to. The porch is simply built for people.</p>" +
-    "<p><b>Accounts are built to be hard to steal.</b> Email and a passkey to join, no password anywhere. A phone number is used for vouching, so a vouch means something. The safety page explains the whole design.</p>" +
+    "<p><b>Accounts are built to be hard to steal.</b> Email and a passkey to join, no password anywhere. A phone number is used for vouching, so a vouch means something. Accounts and safety, below, explains the whole design.</p>" +
     "<p><b>No ads.</b> Members pay a small flat fee and own the place. Your attention is not the product.</p>" +
-    "<p><b>Leave anytime.</b> Export everything, delete your account, take your posts and go. A network that cannot hold you hostage has to earn you every day.</p>" +
+    "<p><b>Leave anytime.</b> Export everything, delete your account, take your posts and go. Both controls live in Your data, back in Inside. A network that cannot hold you hostage has to earn you every day.</p>" +
     "</div>";
 }
 function renderPorch() {
-  var html = '<div class="masthead"><div class="kicker">Your page, your rules</div>' +
+  /* Just the porch: what a friend sees, the shelf George keeps, and
+     two owner controls. Housekeeping lives Inside, behind the gear. */
+  var html = '<div class="porchTop"><button class="gearBtn" id="inside-gear" ' +
+    'data-action="inside-open" aria-label="Inside: privacy, quiet, reading, and your data" ' +
+    'aria-haspopup="dialog" aria-expanded="' + (insideOpen ? "true" : "false") + '">' +
+    icon("gear") + "</button></div>";
+  html += '<div class="masthead"><div class="kicker">Your page, your rules</div>' +
     "<h1>Your Porch</h1>" +
     '<div class="dateline">Member since December 2026</div></div><hr class="rule">';
   html += noteHTML();
   html += '<div id="porchPreview">' + profileHeaderHTML("george", false) + "</div>";
-  html += '<div class="privLine">Strider is connected to your account. Only you can see this.</div>';
   html += '<div style="text-align:center;margin:12px 0 2px"><button class="act btn ' +
     (editing ? "on btn-primary" : "btn-secondary") +
     '" data-action="edit-toggle">' +
     iconButtonLabel(editing ? "check" : "edit", editing ? "Done editing" : "Edit your porch") + "</button></div>";
   if (editing) html += editorHTML();
-  html += visibilityHTML();
-  html += settingsHTML();
   html += wallHTML("george");
   html += '<div class="secHead">Pinned to your shelf</div>';
   var pinned = state.pins.map(function (id) { return postById(state, id); })
@@ -3122,22 +3219,110 @@ function renderPorch() {
     "Nothing pinned yet. Posts expire after 7 days; pinning is how you keep one.",
     tabActionHTML("forum", "Find something to keep", "pin"));
   pinned.forEach(function (p) { html += postCard(p, { pinned:true }); });
-  html += '<div class="secHead">Your posts</div>';
-  if (!state.posts.length) html += emptyState("forum", "Nothing written yet",
-    "The Forum takes text, pictures, and polls, each with an audience choice.",
-    tabActionHTML("forum", "Write your first post", "edit"));
-  state.posts.slice().reverse().forEach(function (p) { html += postCard(p, {}); });
-  html += '<div class="card safetyCard"><h3>Accounts and safety</h3>' +
-    "<p>How joining works, why there are no passwords to steal, what a phone number is for, " +
-    "and the controls that are already yours: blocked people, export, delete.</p>" +
-    '<button class="send btn btn-primary" data-action="safety-open">' + iconButtonLabel("shield", "Open accounts and safety") + '</button></div>';
-  html += howPorchWorksHTML();
-  html += '<div style="text-align:center;margin-top:20px"><button class="dangerBtn btn btn-danger" data-action="reset">' + iconButtonLabel("refresh", "Reset the demo") + '</button></div>';
+  html += recentPostsHTML("george");
   html += '<div class="quietLine">Porch · social media that ends</div>';
   return html;
 }
 
-/* ---------- accounts and safety ---------- */
+/* ---------- Inside: the housekeeping, behind one gear ----------
+   The porch faces the street. Privacy, quiet, reading, explanation,
+   and data live in here, each in exactly one place. The list stays
+   short on purpose, so it never becomes a junk drawer. */
+var INSIDE_ENTRIES = [
+  { id:"privacy", icon:"shield", title:"Privacy and quiet",
+    body:"Who can visit, blocked people, and mutes." },
+  { id:"reading", icon:"text", title:"Reading",
+    body:"Post text size." },
+  { id:"how", icon:"porch", title:"How Porch works",
+    body:"The promises, accounts, and the safety design." },
+  { id:"data", icon:"download", title:"Your data",
+    body:"Export everything, or delete the demo." }
+];
+function insideSheetHTML() {
+  var html = '<div class="insideScrim" data-action="inside-close"></div>';
+  html += '<section class="insideSheet" id="insideSheet" role="dialog" aria-modal="true" aria-labelledby="insideTitle">';
+  html += '<div data-inside-drag="true"><div class="insideHandle" aria-hidden="true"></div>';
+  html += '<div class="insideHead"><div class="insideHeadText">' +
+    '<div class="kicker">Housekeeping</div>' +
+    '<h2 id="insideTitle">Inside</h2>' +
+    "<p>The porch faces the street. This is inside the house, where the controls live.</p></div>" +
+    '<button class="insideClose" id="inside-close" data-action="inside-close" aria-label="Close Inside">' +
+    icon("close") + "</button></div></div>";
+  html += '<div class="insideMenu">';
+  INSIDE_ENTRIES.forEach(function (entry) {
+    html += '<button class="insideEntry" data-action="inside-go" data-id="' + entry.id + '">' +
+      '<span class="insideEntryIcon">' + icon(entry.icon) + "</span>" +
+      '<span class="insideEntryText"><b>' + esc(entry.title) + "</b><span>" +
+      esc(entry.body) + "</span></span>" + icon("send", "sm") + "</button>";
+  });
+  html += '<button class="insideEntry" data-action="onboarding-replay">' +
+    '<span class="insideEntryIcon">' + icon("refresh") + "</span>" +
+    '<span class="insideEntryText"><b>Replay welcome</b><span>See the first-run tour again. It will not change your porch unless you choose new decorations.</span></span>' +
+    icon("send", "sm") + "</button>";
+  html += "</div>";
+  html += '<div class="insideFoot">Porch P9 · social media that ends</div>';
+  return html + "</section>";
+}
+function renderInsideSheet() {
+  var el = document.getElementById("inside");
+  if (!el) return;
+  el.innerHTML = insideOpen && onboardingStep < 0 ? insideSheetHTML() : "";
+  if (!insideFocusPending) return;
+  var wanted = insideFocusPending;
+  insideFocusPending = "";
+  var target = document.getElementById(wanted === "sheet" ? "inside-close"
+    : (wanted === "back" ? "inside-back" : "inside-gear"));
+  /* preventScroll matters: focusing the gear or Back must never
+     yank a remembered scroll position to the top. */
+  if (target && target.focus) {
+    try { target.focus({ preventScroll:true }); } catch (e) { target.focus(); }
+  }
+}
+function insideHeaderHTML(kicker, title, dateline) {
+  return '<button class="backBtn btn btn-quiet" id="inside-back" data-action="back">' +
+    icon("back", "sm") + "<span>Inside</span></button>" +
+    '<div class="masthead"><div class="kicker">' + esc(kicker) + "</div>" +
+    "<h1>" + esc(title) + "</h1>" +
+    '<div class="dateline">' + esc(dateline) + "</div></div>" +
+    '<hr class="rule">';
+}
+function renderInsidePrivacy() {
+  var html = insideHeaderHTML("You hold the gate", "Privacy and quiet",
+    "The controls themselves, all in one place.");
+  html += noteHTML();
+  html += visibilityHTML();
+  html += blockedHTML();
+  html += quietHTML();
+  html += '<div class="privLine">Strider is connected to your account. Only you can see this, and nobody else can tell.</div>';
+  html += '<div class="crossRef">Looking for why block is absolute, or how passkeys and vouching work? That explanation lives in How Porch works, back in Inside. This page is only the controls.</div>';
+  return html;
+}
+function renderInsideReading() {
+  var html = insideHeaderHTML("Easy on the eyes", "Reading",
+    "How posts look when you read them.");
+  html += noteHTML();
+  html += readingHTML();
+  return html;
+}
+function renderInsideData() {
+  var html = insideHeaderHTML("Yours, not ours", "Your data",
+    "Leave with everything, whenever you want.");
+  html += noteHTML();
+  html += '<div class="card safetyCard"><h3>Export</h3>' +
+    "<p>Export everything Porch holds about you in one file, whenever you want. " +
+    "In this prototype that is the data stored on this device.</p>" +
+    '<button class="send btn btn-primary" data-action="export-data">' + iconButtonLabel("download", "Export my data") + '</button></div>';
+  html += '<div class="card safetyCard"><h3>Delete my account</h3>' +
+    "<p>In real Porch, deleting means deleting: account, posts, wall, all of it, for good. " +
+    "In this prototype, it clears everything stored on this device, the same as resetting the demo.</p>" +
+    '<button class="dangerBtn btn btn-danger" data-action="delete-account">' +
+    iconButtonLabel("trash", deleteArmed ? "Tap again to delete everything on this device" : "Delete my account (demo)") +
+    "</button></div>";
+  html += '<div class="crossRef">Why Porch holds so little about you in the first place is explained in How Porch works, back in Inside.</div>';
+  return html;
+}
+
+
 var JOIN_STEPS = [
   { tag:"Step one · your email", title:"Start with an email",
     body:"<p>Anyone can find Porch and join. No invite needed, no gatekeeper. Your email is how Porch reaches you about your account, and that is all it is for. It is never shown to other members and never sold.</p>" +
@@ -3178,16 +3363,19 @@ function joinPreviewHTML() {
   html += "</div></div>";
   return html;
 }
-function renderSafety() {
-  var html = '<button class="backBtn btn btn-quiet" data-action="back">' + icon("back", "sm") + '<span>Your porch</span></button>';
-  html += '<div class="masthead"><div class="kicker">Built to be safe</div>' +
-    "<h1>Accounts and safety</h1>" +
-    '<div class="dateline">How this works, in plain words.</div></div><hr class="rule">';
+function renderInsideHow() {
+  /* Explanation only. Every control this page describes lives in
+     Privacy and quiet or Your data, and the page says so plainly. */
+  var html = insideHeaderHTML("Built to be safe", "How Porch works",
+    "The promises and the safety design, in plain words.");
   html += noteHTML();
+  html += '<div class="crossRef">This page explains the controls. The controls themselves live in Privacy and quiet and Your data, back in Inside.</div>';
+  html += howPorchWorksHTML();
+  html += '<div class="secHead">Accounts and safety</div>';
   html += '<div class="card safetyCard"><h3>First, honesty about this prototype</h3>' +
     "<p>This demo runs entirely on your phone. There is no server and no real account yet, " +
     "so nothing on this page is protecting a real account today. What follows is the design " +
-    "Porch will run on, and the controls at the bottom already work on your demo data.</p></div>";
+    "Porch will run on. The controls in Privacy and quiet and Your data already work on your demo data.</p></div>";
   html += joinPreviewHTML();
   html += '<div class="card safetyCard"><h3>No passwords, so nothing to steal</h3>' +
     "<p><b>Email plus passkey.</b> Joining takes an email and a passkey created on your device. " +
@@ -3218,31 +3406,6 @@ function renderSafety() {
     "Humans make the final call on that short queue, decisions are logged, and there is an appeals path.</p>" +
     "<p>The rule through every layer: intervene on harm, harassment, threats, spam, illegal content. " +
     "Never on opinion. Reporting goes to a person, every time.</p></div>";
-  html += '<div class="secHead">Your controls</div>';
-  html += '<div class="card safetyCard"><h3>Blocked people</h3>';
-  if (!state.blocked.length) {
-    html += emptyState("gate", "You have not blocked anyone",
-      "If you ever need to, it is one tap on their porch, and it is total.",
-      tabActionHTML("friends", "Return to Friends", "friends"), true);
-  } else {
-    state.blocked.forEach(function (id) {
-      html += '<div class="memberRow">' + avatar(id, false) +
-        '<div style="flex:1"><div class="pName">' + esc(MEMBERS[id].name) + "</div>" +
-        '<div class="bio">Blocked. Invisible to each other, everywhere.</div></div>' +
-        '<button class="act btn btn-secondary" data-action="unblock" data-id="' + id + '">' + iconButtonLabel("shield", "Unblock") + '</button></div>';
-    });
-  }
-  html += "</div>";
-  html += '<div class="card safetyCard"><h3>Your data</h3>' +
-    "<p>Export everything Porch holds about you in one file, whenever you want. " +
-    "In this prototype that is the data stored on this device.</p>" +
-    '<button class="send btn btn-primary" data-action="export-data">' + iconButtonLabel("download", "Export my data") + '</button></div>';
-  html += '<div class="card safetyCard"><h3>Delete my account</h3>' +
-    "<p>In real Porch, deleting means deleting: account, posts, wall, all of it, for good. " +
-    "In this prototype, it clears everything stored on this device, the same as resetting the demo.</p>" +
-    '<button class="dangerBtn btn btn-danger" data-action="delete-account">' +
-    iconButtonLabel("trash", deleteArmed ? "Tap again to delete everything on this device" : "Delete my account (demo)") +
-    "</button></div>";
   html += '<div class="quietLine">Safe and great is the whole brief.<br>Neither one is optional.</div>';
   return html;
 }
@@ -3359,6 +3522,8 @@ function renderOnboarding() {
     html += '<div class="kicker">Safe by default</div><h2>You hold the gate</h2>' +
       '<p class="onboardLead left">Choose who can visit your porch. There are no private messages and no location here. A wall note starts in the open, while the replies beneath it stay between you and its writer.</p>';
     html += visibilityHTML();
+    html += '<p class="onboardGearLine">' + icon("gear", "sm") +
+      "<span>Later, the gear at the top of your porch opens Inside, where privacy, quiet, and reading settings live.</span></p>";
     html += '<div class="promiseGrid">' +
       '<div class="promise"><span class="promiseIcon">' + icon("block", "lg") + '</span><div><b>Block is absolute</b><span>One tap removes someone from every part of your Porch, without telling them.</span></div></div>' +
       '<div class="promise"><span class="promiseIcon">' + icon("mute", "lg") + '</span><div><b>Mute stays gentle</b><span>Hide a word or a person from yourself only. Friendship does not change.</span></div></div>' +
@@ -3381,10 +3546,11 @@ function finishOnboarding() {
     view = origin.view; activeTab = origin.activeTab;
     openProfileId = origin.openProfileId; navStack = origin.navStack;
     forumView = origin.forumView; forumTag = origin.forumTag;
-    editing = origin.editing;
+    editing = origin.editing; insideOpen = !!origin.insideOpen;
+    if (insideOpen) insideFocusPending = "sheet";
     scrollOverride = origin.scroll;
   } else {
-    view = "forum"; activeTab = "forum"; navStack = [];
+    view = "forum"; activeTab = "forum"; navStack = []; insideOpen = false;
     scrollOverride = 0;
   }
   pendingMotion = "fade";
@@ -3404,7 +3570,10 @@ function render(keepScroll) {
   else if (view === "forum") html = renderForum();
   else if (view === "friends") html = renderFriends();
   else if (view === "profile") html = renderProfile();
-  else if (view === "safety") html = renderSafety();
+  else if (view === "inside-privacy") html = renderInsidePrivacy();
+  else if (view === "inside-reading") html = renderInsideReading();
+  else if (view === "inside-how") html = renderInsideHow();
+  else if (view === "inside-data") html = renderInsideData();
   else if (view === "activity") html = renderActivity();
   else if (view === "search") html = renderSearch();
   else html = renderPorch();
@@ -3416,6 +3585,7 @@ function render(keepScroll) {
   var tabs = document.getElementById("tabs");
   if (tabs && tabs.style) tabs.style.display = onboardingStep >= 0 ? "none" : "";
   renderToast();
+  renderInsideSheet();
   if (el.style && el.style.setProperty) {
     el.style.setProperty("--postSize",
       state.textSize === "s" ? "13.5px" : (state.textSize === "l" ? "17px" : "15px"));
@@ -3461,7 +3631,7 @@ function onAction(action, id, el) {
     pendingMotion = nextTab === activeTab ? "fade"
       : (order.indexOf(nextTab) > order.indexOf(activeTab) ? "tab-right" : "tab-left");
     view = nextTab; activeTab = view;
-    navStack = []; editing = false; clearTransient();
+    navStack = []; editing = false; insideOpen = false; clearTransient();
     render();
   }
   else if (action === "onboarding-next") {
@@ -3481,7 +3651,8 @@ function onAction(action, id, el) {
     onboardingOrigin = {
       view:view, activeTab:activeTab, openProfileId:openProfileId,
       navStack:navStack.slice(), forumView:forumView, forumTag:forumTag,
-      editing:editing, scroll:viewEl ? (viewEl.scrollTop || 0) : 0
+      editing:editing, insideOpen:insideOpen,
+      scroll:viewEl ? (viewEl.scrollTop || 0) : 0
     };
     onboardingStep = 0; pendingMotion = "fade"; scrollOverride = 0;
     clearTransient(); render();
@@ -3505,6 +3676,10 @@ function onAction(action, id, el) {
     var prev = navStack.pop();
     if (prev) { view = prev.view; openProfileId = prev.profileId; }
     else view = "forum";
+    /* Leaving an Inside screen lands back on Your Porch with the
+       sheet open again, the way a settings list behaves. */
+    insideOpen = !!(prev && prev.inside);
+    if (insideOpen) insideFocusPending = "sheet";
     clearTransient();
     pendingMotion = "pop";
     render();
@@ -3522,7 +3697,7 @@ function onAction(action, id, el) {
     var item = null;
     activityItems(state).forEach(function (it) { if (it.id === id) item = it; });
     if (!item) { render(true); return; }
-    clearTransient();
+    clearTransient(); insideOpen = false;
     if (item.target.post) {
       var target = postById(state, item.target.post);
       if (target) {
@@ -3716,10 +3891,17 @@ function onAction(action, id, el) {
     tagFormText = ""; tagFormError = "";
     render(true);
   }
-  else if (action === "safety-open") {
-    navStack.push({ view:view, profileId:openProfileId });
-    view = "safety"; activeTab = "porch"; clearTransient();
-    pendingMotion = "push";
+  else if (action === "inside-open") {
+    insideOpen = true; insideFocusPending = "sheet"; render(true);
+  }
+  else if (action === "inside-close") {
+    insideOpen = false; insideFocusPending = "gear"; render(true);
+  }
+  else if (action === "inside-go") {
+    if (["privacy","reading","how","data"].indexOf(id) < 0) return;
+    navStack.push({ view:"porch", profileId:openProfileId, inside:true });
+    insideOpen = false; view = "inside-" + id; activeTab = "porch";
+    clearTransient(); pendingMotion = "push"; insideFocusPending = "back";
     render();
   }
   else if (action === "pin") { togglePin(state, id); save(); render(true); }
@@ -3924,7 +4106,7 @@ function onAction(action, id, el) {
       return;
     }
     try { if (typeof localStorage !== "undefined") localStorage.removeItem(LS_KEY); } catch (e) {}
-    state = freshState(); openThreads = {}; editing = false; navStack = [];
+    state = freshState(); openThreads = {}; editing = false; navStack = []; insideOpen = false;
     joinStep = -1; findQuery = ""; composeAudience = "everyone";
     composeType = "text"; composePlate = null; composeImage = null; composeError = "";
     composeDraft = { text:"", caption:"", question:"", options:["", ""], alt:"" };
@@ -3994,6 +4176,23 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
   document.addEventListener("keydown", function (e) {
     var t = e.target;
+    if (insideOpen && onboardingStep < 0) {
+      if (e.key === "Escape") { e.preventDefault(); onAction("inside-close", null, null); return; }
+      if (e.key === "Tab") {
+        var sheet = document.getElementById("insideSheet");
+        var focusable = sheet && sheet.querySelectorAll
+          ? sheet.querySelectorAll("button") : [];
+        if (focusable.length) {
+          var first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault(); last.focus(); return;
+          }
+          if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault(); first.focus(); return;
+          }
+        }
+      }
+    }
     if (e.key === "Enter" && t && t.getAttribute && t.getAttribute("data-tag-form")) {
       e.preventDefault();
       onAction("tag-add", t.getAttribute("data-tag-form"), t);
@@ -4009,15 +4208,30 @@ if (typeof document !== "undefined" && document.addEventListener) {
     var t = e.target;
     if (t && t.id === "compose-file" && t.files && t.files[0]) handlePhotoFile(t.files[0]);
   });
-  var edgeTouch = null;
+  var edgeTouch = null, insideTouch = null;
   document.addEventListener("touchstart", function (e) {
     var t = e.touches && e.touches[0];
     edgeTouch = t && t.clientX <= 24 && canGoBack()
       ? { x:t.clientX, y:t.clientY, at:Date.now() } : null;
+    var node = e.target, dragging = false;
+    while (node) {
+      if (node.getAttribute && node.getAttribute("data-inside-drag")) { dragging = true; break; }
+      node = node.parentNode;
+    }
+    insideTouch = t && insideOpen && dragging
+      ? { x:t.clientX, y:t.clientY } : null;
   }, { passive:true });
   document.addEventListener("touchend", function (e) {
     var t = e.changedTouches && e.changedTouches[0];
-    if (!edgeTouch || !t) return;
+    if (!t) { edgeTouch = null; insideTouch = null; return; }
+    if (insideTouch) {
+      var sdy = t.clientY - insideTouch.y;
+      var sdx = Math.abs(t.clientX - insideTouch.x);
+      insideTouch = null; edgeTouch = null;
+      if (sdy > 64 && sdx < 80 && insideOpen) onAction("inside-close", null, null);
+      return;
+    }
+    if (!edgeTouch) return;
     var dx = t.clientX - edgeTouch.x, dy = Math.abs(t.clientY - edgeTouch.y);
     edgeTouch = null;
     if (dx > 72 && dy < 64 && canGoBack()) onAction("back", null, null);
