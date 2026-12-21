@@ -225,6 +225,16 @@
     background:none; border:none; color:var(--psoft); font-size:11.5px; font-weight:800;
     cursor:pointer; padding:2px 4px; font-family:inherit; text-decoration:underline;
   }
+  .wallThread { margin-top:10px; border-top:1px solid color-mix(in srgb, var(--pink) 16%, transparent); padding-top:9px; }
+  .wallReply { display:flex; gap:8px; margin-bottom:8px; }
+  .wallReply .avatar { width:24px; height:24px; font-size:10px; }
+  .wallReply .rBody { font-size:13.5px; line-height:1.5; white-space:pre-wrap; }
+  .wallReply .rName { font-weight:800; font-size:12.5px; }
+  .wallReply .rMeta { font-size:11px; color:var(--psoft); }
+  .wallPriv { font-size:11.5px; color:var(--psoft); margin-top:8px; line-height:1.45; }
+  .wallReplyCompose { margin-top:8px; }
+  .wallReplyCompose textarea { background:color-mix(in srgb, var(--pink) 6%, transparent); border-color:color-mix(in srgb, var(--pink) 26%, transparent); color:var(--pink); }
+  .wallReplyCompose button.send { background:var(--pacc); color:var(--paccInk); }
   .wallCompose textarea { background:color-mix(in srgb, var(--pink) 6%, transparent); border-color:color-mix(in srgb, var(--pink) 26%, transparent); color:var(--pink); }
   .wallCompose button.send { background:var(--pacc); color:var(--paccInk); }
   .gateCard { text-align:center; padding:22px 18px; }
@@ -357,7 +367,7 @@
 </head>
 <body>
 <div id="app">
-  <div id="stamp">P4</div>
+  <div id="stamp">P5</div>
   <main id="view"></main>
   <nav id="tabs">
     <button id="tab-forum" data-action="tab" data-tab="forum"><span class="dot"></span>Forum</button>
@@ -376,7 +386,10 @@
    its kind: text, a picture, or a poll. Your porch is home base,
    decorated your way. Constitution: no metrics anywhere, posts and
    wall notes expire in 7 days, no ads, no private messages, block
-   is absolute, no location. A connected agent is invisible to
+   is absolute, no location. A wall note is public to anyone who can
+   visit the porch, but the replies under it are private between the
+   porch owner and the note's writer; everyone else sees the note
+   and nothing of the conversation. A connected agent is invisible to
    everyone else: it reads for its owner and briefs them privately
    at the top of their Forum, and it cannot post or reply. */
 
@@ -654,7 +667,11 @@ var MEMBERS = {
     about:"I make small apps and games and put them on the internet for free. I like finite things, small circles, and music with space in it. This page is exactly as decorated as I want it to be, which is the whole point.",
     song:{ title:"Together", artist:"Logistics" },
     wall:[
-      { author:"devon", ts:hoursAgo(30), body:"Your page finally looks like your music taste. Took long enough." },
+      { author:"devon", ts:hoursAgo(30), body:"Your page finally looks like your music taste. Took long enough.",
+        replies:[
+          { author:"george", ts:hoursAgo(28), body:"Space in the music, space in the page. That is the whole brand." },
+          { author:"devon", ts:hoursAgo(26), body:"Then the song on repeat had better stay Logistics. No pressure." }
+        ] },
       { author:"pete", ts:hoursAgo(52), body:"Sunday loop, wheels up 6:30. You said maybe. Maybe means yes, I checked." },
       { author:"rosa", ts:hoursAgo(90), body:"The cuttings you took are still alive, I can tell. Good hands." }
     ] },
@@ -695,7 +712,10 @@ var MEMBERS = {
     wall:[
       { author:"lila", ts:hoursAgo(14), body:"Play the 2022 sketch for everyone already. We have waited years. Years, Devon." },
       { author:"marcus", ts:hoursAgo(58), body:"Your restraint lecture was correct and I hate that." },
-      { author:"george", ts:hoursAgo(100), body:"Studio door closed means genius or nap. Both respected here." }
+      { author:"george", ts:hoursAgo(100), body:"Studio door closed means genius or nap. Both respected here.",
+        replies:[
+          { author:"devon", ts:hoursAgo(96), body:"Nap, mostly. The genius is scheduled for Thursday." }
+        ] }
     ] },
   priya:   { name:"Priya Nair", bio:"Software engineer. Ships small tools on weekends.",
     theme:"jade", accent:"#2ee6a8", accInk:"#06301f", pattern:"confetti",
@@ -722,7 +742,11 @@ var MEMBERS = {
     about:"My yard is a small farm that refuses to stay small. Cuttings by the mailbox, seeds in envelopes, advice whether you asked or not. Everything I grow, I give away. That is the entire business model.",
     song:{ title:"Dos Gardenias", artist:"Buena Vista Social Club" },
     wall:[
-      { author:"june", ts:hoursAgo(44), body:"Both monstera cuttings rooted. You are a plant grandmother now." },
+      { author:"june", ts:hoursAgo(44), body:"Both monstera cuttings rooted. You are a plant grandmother now.",
+        replies:[
+          { author:"rosa", ts:hoursAgo(40), body:"Plant grandmother is going on my porch, I have decided." },
+          { author:"june", ts:hoursAgo(38), body:"It should. The cuttings have a waiting list now." }
+        ] },
       { author:"carol", ts:hoursAgo(110), body:"Seed swap Saturday. I am bringing the good envelopes this time." },
       { author:"marisol", ts:hoursAgo(150), body:"Your oregano owns my side yard and we have reached an understanding." }
     ] },
@@ -741,7 +765,10 @@ var MEMBERS = {
     about:"Illustrator. I draw people on the Metrorail who will never know. Liquid drum and bass for the night drive, strong opinions about both. If your track pick is weak I will tell you with love.",
     song:{ title:"Begin by Letting Go", artist:"Etherwood" },
     wall:[
-      { author:"faith", ts:hoursAgo(11), body:"Blurred Memories made the list and I feel extremely validated." },
+      { author:"faith", ts:hoursAgo(11), body:"Blurred Memories made the list and I feel extremely validated.",
+        replies:[
+          { author:"lila", ts:hoursAgo(9), body:"It earned its place. The closer is still contested though." }
+        ] },
       { author:"yusuf", ts:hoursAgo(54), body:"Saw the Metrorail sketches. The sleeping man with the newspaper is a masterpiece." },
       { author:"devon", ts:hoursAgo(118), body:"Judging playlists is a public service and you are employee of the month." }
     ] },
@@ -808,7 +835,10 @@ var MEMBERS = {
     about:"I ride a Guerrilla 450 down Card Sound Road before the heat wakes up. Coffee at the Last Chance, home by nine. The heron in the road and I have an understanding. Early loops are the whole religion.",
     song:{ title:"Ramblin' Man", artist:"The Allman Brothers Band" },
     wall:[
-      { author:"ingrid", ts:hoursAgo(32), body:"Thermos packed. See you at the Shell, do not be late this time." },
+      { author:"ingrid", ts:hoursAgo(32), body:"Thermos packed. See you at the Shell, do not be late this time.",
+        replies:[
+          { author:"pete", ts:hoursAgo(30), body:"I was late once. Once. The thermos had better be the big one." }
+        ] },
       { author:"sam", ts:hoursAgo(98), body:"The heron asked about you. I told him Sunday." },
       { author:"henry", ts:hoursAgo(148), body:"Chain. Driveway. Tonight. This is a wall post and a warning." }
     ] },
@@ -1040,7 +1070,7 @@ var BRIEFING = "Morning, George. Lila's night drive list is the thread to read, 
 var LS_KEY = "porch-v1";
 function freshState() {
   return {
-    pins:[], replies:{}, posts:[], profile:null, wall:{}, pollVotes:{},
+    pins:[], replies:{}, posts:[], profile:null, wall:{}, wallReplies:{}, pollVotes:{},
     friends:SEED_FRIENDS.slice(), requestsIn:SEED_REQUESTS_IN.slice(), requestsOut:[],
     blocked:[], reports:[], visibility:"open", wallDeleted:[]
   };
@@ -1332,14 +1362,48 @@ function setProfileField(st, key, value) {
   st.profile[key] = value;
   return profileOf(st, "george")[key];
 }
+/* A wall note is public to anyone who can visit the porch. The
+   conversation under it belongs to exactly two people: the porch
+   owner and the note's writer. Nobody else sees a word of it, or
+   any sign of how much of it there is. */
+function wallThreadVisibleTo(viewerId, ownerId, note) {
+  return viewerId === ownerId || viewerId === note.author;
+}
 function wallNotes(st, memberId) {
   var seeded = (MEMBERS[memberId].wall || []).map(function (n, i) {
-    return { id:"seed-" + memberId + "-" + i, author:n.author, ts:n.ts, body:n.body };
+    return { id:"seed-" + memberId + "-" + i, author:n.author, ts:n.ts, body:n.body,
+             replies:(n.replies || []).slice() };
   });
-  var mine = (st.wall && st.wall[memberId]) || [];
+  var mine = ((st.wall && st.wall[memberId]) || []).map(function (n) {
+    return { id:n.id, author:n.author, ts:n.ts, body:n.body, replies:[] };
+  });
   return seeded.concat(mine).filter(function (n) {
     return st.wallDeleted.indexOf(n.id) < 0 && !isBlocked(st, n.author);
+  }).map(function (n) {
+    var extra = (st.wallReplies && st.wallReplies[n.id]) || [];
+    n.replies = n.replies.concat(extra)
+      .filter(function (r) { return !isBlocked(st, r.author); })
+      .sort(function (a, b) { return a.ts - b.ts; });
+    return n;
   }).sort(function (a, b) { return b.ts - a.ts; });
+}
+function findWallNote(st, ownerId, noteId) {
+  var found = null;
+  wallNotes(st, ownerId).forEach(function (n) { if (n.id === noteId) found = n; });
+  return found;
+}
+/* Only the porch owner and the note's writer may reply, and in this
+   demo the signed-in person is George, so he replies on his own
+   wall and under his own notes on other porches. Nowhere else. */
+function addWallReply(st, ownerId, noteId, body, now) {
+  var note = findWallNote(st, ownerId, noteId);
+  if (!note || !body) return null;
+  if (!wallThreadVisibleTo("george", ownerId, note)) return null;
+  if (!st.wallReplies) st.wallReplies = {};
+  if (!st.wallReplies[noteId]) st.wallReplies[noteId] = [];
+  var r = { author:"george", ts:now, body:body };
+  st.wallReplies[noteId].push(r);
+  return r;
 }
 function addWallNote(st, memberId, body, now) {
   if (!st.wall) st.wall = {};
@@ -1348,12 +1412,18 @@ function addWallNote(st, memberId, body, now) {
   st.wall[memberId].push(n);
   return n;
 }
-/* Porch-owner moderation: on your own wall, you can delete any note.
-   Nowhere else. */
+/* Porch-owner moderation: on your own wall, you can delete any note,
+   and the conversation under it goes with it. A writer can also
+   delete their own note from someone else's wall. Nothing else. */
 function deleteWallNote(st, noteId) {
-  var onMine = wallNotes(st, "george").some(function (n) { return n.id === noteId; });
-  if (!onMine) return false;
+  var allowed = false;
+  Object.keys(MEMBERS).forEach(function (ownerId) {
+    var n = findWallNote(st, ownerId, noteId);
+    if (n && (ownerId === "george" || n.author === "george")) allowed = true;
+  });
+  if (!allowed) return false;
   st.wallDeleted.push(noteId);
+  if (st.wallReplies) delete st.wallReplies[noteId];
   return true;
 }
 function songLink(song) {
@@ -1712,18 +1782,46 @@ function wallHTML(id) {
   if (!notes.length) html += '<div class="emptyNote" style="color:var(--psoft)">Nothing on the wall yet. Notes expire after 7 days, same as posts.</div>';
   notes.forEach(function (n) {
     var exp = expiryLabel(n, now);
+    var ownerFirst = MEMBERS[id].name.split(" ")[0];
+    var writerFirst = MEMBERS[n.author].name.split(" ")[0];
     html += '<div class="note"><div class="nHead">' + avatar(n.author, true) +
       nameLink(n.author, "nName") +
       '<span class="nMeta">' + relTime(n.ts, now) + "</span>" +
       '<span class="spacer"></span>' +
       '<span class="chip' + (exp === "expires today" ? " soon" : "") + '">' + exp + "</span>";
-    if (id === "george") {
+    if (id === "george" || n.author === "george") {
       html += '<button class="wallDel" data-action="wall-delete" data-id="' + n.id + '">Delete</button>';
     }
-    html += '</div><div class="nBody">' + esc(n.body) + "</div></div>";
+    html += '</div><div class="nBody">' + esc(n.body) + "</div>";
+    if (wallThreadVisibleTo("george", id, n)) {
+      /* George is one of the two people in this conversation. */
+      var otherFirst = id === "george" ? writerFirst : ownerFirst;
+      html += '<div class="wallThread">';
+      n.replies.forEach(function (r) {
+        var rexp = expiryLabel(r, now);
+        html += '<div class="wallReply">' + avatar(r.author, true) + '<div>' +
+          nameLink(r.author, "rName") +
+          ' <span class="rMeta">' + relTime(r.ts, now) + " · " + rexp + "</span>" +
+          '<div class="rBody">' + esc(r.body) + "</div></div></div>";
+      });
+      html += '<div class="wallPriv">Only you and ' + esc(otherFirst) +
+        " can see these replies.</div>";
+      html += '<div class="composeRow wallReplyCompose">' +
+        '<textarea id="wall-reply-' + n.id + '" rows="1" placeholder="Reply to ' +
+        esc(otherFirst) + '"></textarea>' +
+        '<button class="send" data-action="wall-reply" data-id="' + n.id +
+        '" data-owner="' + id + '">Reply</button></div>';
+      html += "</div>";
+    } else {
+      /* Everyone else sees the note, and one honest line. No count,
+         no preview, no sign of whether a conversation exists. */
+      html += '<div class="wallPriv">Replies are private between ' +
+        esc(ownerFirst) + " and " + esc(writerFirst) + ".</div>";
+    }
+    html += "</div>";
   });
   if (id === "george") {
-    html += '<div class="emptyNote" style="color:var(--psoft)">Your wall, your rules: you can delete any note here.</div>';
+    html += '<div class="emptyNote" style="color:var(--psoft)">Your wall, your rules: you can delete any note here, and replies under a note are private between you and its writer.</div>';
   } else {
     var first = MEMBERS[id].name.split(" ")[0];
     html += '<div class="composeRow wallCompose" style="margin-top:4px">' +
@@ -1847,7 +1945,8 @@ function howPorchWorksHTML() {
     "<p><b>Every post chooses its audience.</b> Everyone puts it in the Forum for the whole square. Friends only keeps it between you and your friends, in the Friends view of their Forum and on your porch. Two choices, plain words, made when you write. Text, a picture, or a poll, same choice either way.</p>" +
     "<p><b>The Forum ends.</b> Chronological, newest first, no infinite scroll and nothing to refresh. Scroll to the bottom and Porch tells you that is everything. Then you go live your day.</p>" +
     "<p><b>No metrics exist.</b> No tallies of any kind, no counts, no scores, not even private ones. Replies are the only signal, and they are words from people.</p>" +
-    "<p><b>No private messages.</b> Talk happens on walls, in threads, and in friends-only posts, where it is visible to the people it concerns. Harassment has nowhere private to hide.</p>" +
+    "<p><b>Wall notes have a public doorstep.</b> Anyone who can visit a porch can read the notes on its wall. The replies under a note are private between the porch owner and the note's writer, and only those two can reply. Everyone else sees the note and nothing of the conversation.</p>" +
+    "<p><b>No private messages.</b> There is no inbox and no way to message someone out of nowhere. Talk starts in the open, on a wall, in a thread, or in a friends-only post, and a wall conversation stays anchored to the note that started it.</p>" +
     "<p><b>Block is absolute, and there is no location.</b> Block someone and you vanish from each other completely. Porch collects no location, ever, so there is nothing to stalk with.</p>" +
     "<p><b>Posts expire.</b> Seven days, then gone, wall notes too, unless you pin a post to your shelf. Porch remembers like a person, not like a database.</p>" +
     "<p><b>Agents are invisible here.</b> Connect your agent if you want. It reads for you and briefs you privately, and nobody else can tell it is there. It cannot post or reply. Every post here is a person writing. Porch cannot stop someone pasting words their agent drafted, and does not pretend to. The porch is simply built for people.</p>" +
@@ -1951,8 +2050,10 @@ function renderSafety() {
   html += '<div class="card safetyCard"><h3>Safety by design</h3>' +
     "<p><b>Block is absolute.</b> Block someone and you vanish from each other everywhere: the Forum, " +
     "the Friends view, porches, walls. No loopholes, and they are not told.</p>" +
-    "<p><b>No private messages.</b> Talk happens on walls, in threads, and in friends-only posts. " +
-    "Harassment has nowhere private to hide, and what is said can be reported with context.</p>" +
+    "<p><b>No private messages.</b> There is no inbox. Talk starts in the open, in threads and " +
+    "friends-only posts. A wall note is public to porch visitors, and the replies under it are " +
+    "private between the porch owner and the writer, anchored to that note. Nobody can message " +
+    "you out of nowhere, and anything said can be reported with context.</p>" +
     "<p><b>Your porch, your gate.</b> Open to everyone, or friends only. Your choice, one tap, " +
     "explained before you choose it.</p>" +
     "<p><b>Gentle limits.</b> New accounts settle in with generous limits that stop spam and flooding " +
@@ -2119,8 +2220,15 @@ function onAction(action, id, el) {
     var note = wb && wb.value ? wb.value.trim() : "";
     if (note) { addWallNote(state, id, note, Date.now()); save(); render(true); }
   }
+  else if (action === "wall-reply") {
+    var owner = el.getAttribute("data-owner");
+    var rb = document.getElementById("wall-reply-" + id);
+    var reply = rb && rb.value ? rb.value.trim() : "";
+    if (reply && addWallReply(state, owner, id, reply, Date.now())) save();
+    render(true);
+  }
   else if (action === "wall-delete") {
-    if (deleteWallNote(state, id)) { save(); postNote = "Note deleted from your wall. Your porch, your rules."; }
+    if (deleteWallNote(state, id)) { save(); postNote = "Note deleted, conversation and all."; }
     render(true);
   }
   else if (action === "add-friend") {
