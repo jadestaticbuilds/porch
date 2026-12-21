@@ -3,7 +3,7 @@
    masked by a stale cache while online. Cache-first for the icon
    and manifest, which rarely change. Everything else goes to the
    network untouched. */
-var CACHE = "porch-p71";
+var CACHE = "porch-p8";
 var SHELL = ["./icon.svg", "./manifest.json"];
 
 self.addEventListener("install", function (event) {

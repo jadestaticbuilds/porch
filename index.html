@@ -802,11 +802,21 @@
   @keyframes porchPop { from { opacity:.1; transform:translateX(-16px); } to { opacity:1; transform:none; } }
   @keyframes porchFade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 
+  /* P8: custom tags live in the picker, never as hashtags in text. */
+  .tagForm { margin:var(--s-2) 0 var(--s-3); }
+  .tagFormError { color:var(--danger); font-size:var(--t-small);
+    line-height:1.5; margin:0 0 var(--s-2); }
+  .tagFormError:empty { display:none; }
+  .tagSuggestionLabel { color:var(--muted); font-size:var(--t-caption);
+    font-weight:var(--w-heavy); letter-spacing:.12em; text-transform:uppercase;
+    margin:var(--s-2) 0; }
+  .tagSuggestions { margin-bottom:var(--s-3); }
+
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="stamp">P7.1</div>
+  <div id="stamp">P8</div>
   <div id="splash" aria-hidden="true"><div><img class="splashMark" src="icon.svg" alt=""><div class="splashWord">Porch</div></div></div>
   <main id="view"></main>
   <nav id="tabs">
@@ -833,7 +843,8 @@
    and nothing of the conversation. A connected agent is invisible to
    everyone else: it reads for its owner and briefs them privately
    at the top of their Forum, and it cannot post or reply. Topic
-   tags organize without ranking, question posts can mark the reply
+   tags organize without ranking, including one custom tag chosen in
+   the picker rather than hashtags typed into text, question posts can mark the reply
    that helped, mute hides gently and privately, links always show
    where they go, and activity is a list with a dot, never a number. */
 
@@ -1349,7 +1360,7 @@ var POSTS = [
   /* the Forum: everyone's public posts, chronological */
   { id:"p-henry-chain", tag:"rides", author:"henry", audience:"everyone", ts:hoursAgo(5),
     body:"PSA from the shop: check your chain tension before the weekend, not during it. Two bikes came in Monday with chains like guitar strings. Ten minutes in the driveway beats an hour on the shoulder of the Palmetto." },
-  { id:"p-june-starter", tag:"food", author:"june", audience:"everyone", ts:hoursAgo(6),
+  { id:"p-june-starter", tag:"sourdough", author:"june", audience:"everyone", ts:hoursAgo(6),
     body:"Starter update, since people keep asking: she doubled in four hours and the cafe loaves came out singing. 4am is a terrible hour and also my favorite one. Both things are true before coffee." },
   { id:"p-sam-canal", tag:"neighbors", author:"sam", audience:"everyone", ts:hoursAgo(16),
     body:"Manatees were thick around the Matheson Hammock canal this morning. Slow down in there, give them room, enjoy the company." },
@@ -1394,7 +1405,7 @@ var POSTS = [
                { text:"Calibre, Grow", votes:2 }, { text:"Bop, Blurred Memories", votes:1 }] } },
   { id:"p-marisol-sunset", tag:"neighbors", author:"marisol", audience:"friends", type:"picture", plate:"sunset", ts:hoursAgo(13),
     body:"Took this from the dock behind my sister's place. Nineteen years of hosting and I still stop for this. Friends get the good light first." },
-  { id:"p-rosa-tomatoes", tag:"garden", author:"rosa", audience:"friends", type:"picture", plate:"tomatoes", ts:hoursAgo(15),
+  { id:"p-rosa-tomatoes", tag:"tomato report", author:"rosa", audience:"friends", type:"picture", plate:"tomatoes", ts:hoursAgo(15),
     body:"First real harvest off the vines by the fence. The orange ones are not ready and they know it. Friends, come by this week and I will send you home with a bag." },
   { id:"p-marisol-poll", tag:"food", author:"marisol", audience:"everyone", type:"poll", ts:hoursAgo(17),
     body:"Mango overflow, official vote. What does the street actually want?",
@@ -1522,6 +1533,95 @@ var REPLIES = {
 /* Topic tags: one plain label per post, chosen by the writer.
    Organization without ranking; the stream stays chronological. */
 var TAGS = ["neighbors", "music", "question", "food", "rides", "making", "garden", "help"];
+/* Custom tags are filing choices in the picker, never hashtags in
+   post text. One tag per post keeps the square browsable without
+   stuffing, spam, or a contest over labels. */
+function normalizeTagInput(raw) {
+  var tag = String(raw || "").trim().toLowerCase();
+  tag = tag.replace(/^(#+\s*)+/, "");
+  tag = tag.replace(/\s+/g, " ").replace(/\s*-\s*/g, "-")
+    .replace(/-{2,}/g, "-").replace(/^-+|-+$/g, "").trim();
+  if (!tag) return { tag:"", error:"Give the tag a name first." };
+  if (!/^[\p{L}\p{N}]+(?:[ -][\p{L}\p{N}]+)*$/u.test(tag)) {
+    return { tag:"", error:"Use letters, numbers, spaces, or hyphens. No # needed; tags live in the picker." };
+  }
+  if (tag.length < 2 || tag.length > 24) {
+    return { tag:"", error:"Tags run 2 to 24 characters. Your draft is still here." };
+  }
+  return { tag:tag, error:"" };
+}
+function isCuratedTag(tag) { return TAGS.indexOf(tag) >= 0; }
+function orderedCustomTags(tags) {
+  var out = [];
+  (tags || []).forEach(function (tag) {
+    if (tag && !isCuratedTag(tag) && out.indexOf(tag) < 0) out.push(tag);
+  });
+  return out.sort(function (a, b) { return a < b ? -1 : (a > b ? 1 : 0); });
+}
+function visibleCustomTags(st, now) {
+  now = now || Date.now();
+  return orderedCustomTags(allPosts(st).filter(function (p) {
+    return p.tag && canSeePost(st, p) && !isExpired(p, now) && !isMutedPost(st, p);
+  }).map(function (p) { return p.tag; }));
+}
+function availableTags(st, now) {
+  /* Curated tags keep their established order. Custom tags follow
+     alphabetically, never by use, so the picker cannot become a
+     popularity chart. George's remembered tags remain available
+     even when the post that introduced one is gone. */
+  return TAGS.concat(orderedCustomTags((st.customTags || [])
+    .concat(visibleCustomTags(st, now))));
+}
+function tagsPresentOnPosts(st, posts) {
+  var present = {};
+  posts.forEach(function (p) {
+    if (p.tag && !isMutedPost(st, p)) present[p.tag] = true;
+  });
+  return TAGS.filter(function (t) { return present[t]; })
+    .concat(orderedCustomTags(Object.keys(present)));
+}
+function searchableTags(st, now) {
+  return TAGS.concat(visibleCustomTags(st, now));
+}
+function rememberCustomTag(st, tag) {
+  if (!tag || isCuratedTag(tag)) return false;
+  if (!st.customTags) st.customTags = [];
+  if (st.customTags.indexOf(tag) >= 0) return false;
+  st.customTags.push(tag);
+  return true;
+}
+function createCustomTag(st, raw) {
+  var n = normalizeTagInput(raw);
+  if (n.error) return n;
+  var existing = availableTags(st).indexOf(n.tag) >= 0;
+  if (!isCuratedTag(n.tag)) rememberCustomTag(st, n.tag);
+  return { tag:n.tag, error:"", existing:existing, created:!existing };
+}
+function tagSuggestions(st, raw, now) {
+  var q = String(raw || "").trim().toLowerCase()
+    .replace(/^(#+\s*)+/, "").replace(/\s+/g, " ");
+  if (!q) return [];
+  function prefixLength(a, b) {
+    var i = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    return i;
+  }
+  function score(tag) {
+    if (tag === q) return 0;
+    if (tag.indexOf(q) === 0) return 1;
+    if (tag.indexOf(q) >= 0) return 2;
+    var close = tag.split(/[ -]/).concat([tag]).some(function (word) {
+      var shared = prefixLength(word, q);
+      return shared >= 3 && (shared >= 4 || Math.abs(word.length - q.length) <= 2);
+    });
+    return close ? 3 : -1;
+  }
+  return availableTags(st, now).map(function (tag, i) {
+    return { tag:tag, score:score(tag), order:i };
+  }).filter(function (x) { return x.score >= 0; })
+    .sort(function (a, b) { return a.score - b.score || a.order - b.order; })
+    .slice(0, 6).map(function (x) { return x.tag; });
+}
 
 /* Seeded activity: things waiting for George, and things already seen.
    A dot when something is new, never a number. Friend requests are
@@ -1554,7 +1654,8 @@ function freshState() {
     friends:SEED_FRIENDS.slice(), requestsIn:SEED_REQUESTS_IN.slice(), requestsOut:[],
     blocked:[], reports:[], visibility:"open", wallDeleted:[],
     mutedWords:[], mutedPeople:[], postEdits:{}, deletedPosts:[],
-    helped:{}, activitySeenAt:0, textSize:"m", onboardingSeen:false
+    helped:{}, activitySeenAt:0, textSize:"m", onboardingSeen:false,
+    customTags:[]
   };
 }
 /* Older saves (rooms era) migrate gracefully: missing fields are
@@ -1573,6 +1674,14 @@ function normalizeState(s) {
   if (!Array.isArray(s.mutedWords)) s.mutedWords = [];
   if (!Array.isArray(s.mutedPeople)) s.mutedPeople = [];
   if (!Array.isArray(s.deletedPosts)) s.deletedPosts = [];
+  if (!Array.isArray(s.customTags)) s.customTags = [];
+  s.customTags = orderedCustomTags(s.customTags.map(function (tag) {
+    return normalizeTagInput(tag).tag;
+  }));
+  s.posts.forEach(function (p) { rememberCustomTag(s, p.tag); });
+  Object.keys(s.postEdits || {}).forEach(function (id) {
+    rememberCustomTag(s, s.postEdits[id] && s.postEdits[id].tag);
+  });
   return s;
 }
 function loadState() {
@@ -1614,6 +1723,7 @@ function allPosts(st) {
     for (var k in p) merged[k] = p[k];
     if (e.body !== undefined) merged.body = e.body;
     if (e.alt !== undefined) merged.alt = e.alt;
+    if (e.tag !== undefined) merged.tag = e.tag || null;
     if (e.poll && merged.poll) {
       merged.poll = { question:e.poll.question,
         options:merged.poll.options.map(function (o, i) {
@@ -1654,7 +1764,7 @@ function mutedWordIn(st, text) {
 function isMutedPost(st, post) {
   if (post.author === "george") return false;
   if (isMutedPerson(st, post.author)) return true;
-  var text = post.body || "";
+  var text = (post.body || "") + " " + (post.tag || "");
   if (post.poll) text += " " + post.poll.question;
   return !!mutedWordIn(st, text);
 }
@@ -1716,6 +1826,7 @@ function linkify(text) {
    A human judgment, pinned to the top of the thread. No counts. */
 function replyKey(r) { return r.author + "|" + r.ts; }
 function helpedKeyFor(st, post) {
+  if (!post || post.tag !== "question") return null;
   if (st.helped && st.helped[post.id]) return st.helped[post.id];
   if (post.helpedKey) {
     var reps = threadReplies(st, post.id);
@@ -1741,6 +1852,7 @@ function editPost(st, postId, fields) {
   var e = st.postEdits[postId] || {};
   if (fields.body !== undefined) e.body = fields.body;
   if (fields.alt !== undefined) e.alt = fields.alt;
+  if (fields.tag !== undefined) e.tag = fields.tag || null;
   if (fields.poll) {
     var res = pollResults(st, post);
     e.poll = { question:fields.poll.question,
@@ -1775,7 +1887,10 @@ function searchAll(st, query, now) {
       p.poll.options.map(function (o) { return o.text; }).join(" ");
     return text.toLowerCase().indexOf(q) >= 0;
   }).sort(function (a, b) { return b.ts - a.ts; });
-  out.tags = TAGS.filter(function (t) { return t.indexOf(q) >= 0; });
+  var tagQuery = q.replace(/^(#+\s*)+/, "");
+  out.tags = tagQuery ? searchableTags(st, now).filter(function (t) {
+    return t.indexOf(tagQuery) >= 0;
+  }) : [];
   return out;
 }
 /* Activity: seeded items plus live friend requests. */
@@ -2119,6 +2234,10 @@ var forumTag = null;        // active tag filter in the Forum
 var searchQuery = "";       // global search text
 var shownMuted = {};        // postId -> true, mute overridden once
 var editingPostId = null;   // post being edited inline
+var editDraft = null;       // inline edit fields, so tag choices never eat typed words
+var tagFormFor = null;      // compose, or edit-<post id>
+var tagFormText = "";
+var tagFormError = "";
 var deleteArmedPostId = null;
 var linkFormFor = null;     // which compose box has the link form open
 var editing = false;        // Your Porch edit mode
@@ -2300,6 +2419,55 @@ function linkButtonHTML(key) {
   return '<button class="linkBtn btn btn-secondary" data-action="link-toggle" data-id="' + key +
     '" aria-label="Add a link">' + iconButtonLabel("link", "Link") + '</button>';
 }
+function tagSuggestionsHTML(key) {
+  var matches = tagSuggestions(state, tagFormText);
+  if (!matches.length) return "";
+  return '<div class="tagSuggestionLabel">Already here</div>' +
+    '<div class="tagFilterRow tagSuggestions">' + matches.map(function (t) {
+      return '<button class="tagFilter btn btn-secondary" data-action="tag-suggestion" data-id="' +
+        esc(t) + '" data-key="' + esc(key) + '">' +
+        iconButtonLabel(t === "question" ? "question" : "tag", esc(t)) + "</button>";
+    }).join("") + "</div>";
+}
+function tagFormHTML(key) {
+  if (tagFormFor !== key) return "";
+  return '<div class="linkForm tagForm">' +
+    '<div class="lfHint">Name one tag for this post. No # needed; tags live here in the picker, not in your words.</div>' +
+    '<input type="text" id="new-tag-' + esc(key) + '" data-tag-form="' + esc(key) +
+      '" value="' + esc(tagFormText) + '" placeholder="Like sourdough or night drives" autocomplete="off">' +
+    '<div class="tagFormError" id="tag-error-' + esc(key) + '" role="alert">' + esc(tagFormError) + "</div>" +
+    '<div id="tag-suggestions-' + esc(key) + '">' + tagSuggestionsHTML(key) + "</div>" +
+    '<div class="composeRow"><button class="send btn btn-primary" data-action="tag-add" data-id="' + esc(key) + '">' +
+      iconButtonLabel("plus", "Add tag") + "</button>" +
+    '<button class="act quiet btn btn-quiet" data-action="tag-form-cancel">' +
+      iconButtonLabel("close", "Cancel") + "</button></div></div>";
+}
+function tagPickerHTML(key, selected, action) {
+  var html = '<div class="editLabel" style="margin-top:14px">Topic tag (optional)</div>' +
+    '<div class="tagFilterRow" style="margin-bottom:4px">' +
+    '<button class="tagFilter btn btn-secondary' + (!selected ? " sel" : "") +
+      '" data-action="' + action + '" data-id="">' + iconButtonLabel("close", "No tag") + "</button>" +
+    availableTags(state).map(function (t) {
+      return '<button class="tagFilter btn btn-secondary' + (selected === t ? " sel" : "") +
+        '" data-action="' + action + '" data-id="' + esc(t) + '">' +
+        iconButtonLabel(t === "question" ? "question" : "tag", esc(t)) + "</button>";
+    }).join("") +
+    '<button class="tagFilter btn btn-secondary" data-action="tag-form-toggle" data-id="' + esc(key) +
+      '" aria-expanded="' + (tagFormFor === key ? "true" : "false") + '">' +
+      iconButtonLabel("plus", "New tag") + "</button></div>";
+  html += tagFormHTML(key);
+  if (selected === "question") {
+    html += '<div class="audExplain">Tagged as a question. When a reply helps, you can mark it and it pins to the top of the thread.</div>';
+  }
+  return html;
+}
+function makeEditDraft(post) {
+  if (!post) return null;
+  return { postId:post.id, body:post.body || "", alt:post.alt || "",
+    question:post.poll ? post.poll.question : "",
+    options:post.poll ? post.poll.options.map(function (o) { return o.text; }) : [],
+    tag:post.tag || null };
+}
 function threadHTML(post) {
   var reps = threadReplies(state, post.id);
   var helped = helpedKeyFor(state, post);
@@ -2393,7 +2561,7 @@ function postCard(post, opts) {
   html += '<div class="pFoot"><div class="metaRow">';
   html += audienceChip(post);
   if (post.tag) {
-    html += '<button class="chip tagChip" data-action="filter-tag" data-id="' + post.tag +
+    html += '<button class="chip tagChip" data-action="filter-tag" data-id="' + esc(post.tag) +
       '">' + iconButtonLabel(post.tag === "question" ? "question" : "tag", esc(post.tag)) + "</button>";
   }
   if (opts.pinned && exp === "expired") html += '<span class="chip">kept on your shelf</span>';
@@ -2425,26 +2593,29 @@ function postCard(post, opts) {
 }
 
 function editFormHTML(post) {
+  if (!editDraft || editDraft.postId !== post.id) editDraft = makeEditDraft(post);
+  var draft = editDraft;
   var html = '<div class="editForm">';
   if (post.type === "poll" && post.poll) {
     var res = pollResults(state, post);
-    html += '<input type="text" id="edit-question-' + post.id + '" value="' + esc(post.poll.question) + '">';
+    html += '<input type="text" id="edit-question-' + post.id + '" data-edit-field="question" value="' + esc(draft.question) + '">';
     post.poll.options.forEach(function (o, i) {
-      html += '<input type="text" id="edit-option-' + post.id + "-" + i + '" value="' +
-        esc(o.text) + '"' + (res.total > 0 ? " disabled" : "") + ">";
+      html += '<input type="text" id="edit-option-' + post.id + "-" + i + '" data-edit-option="' + i + '" value="' +
+        esc(draft.options[i] !== undefined ? draft.options[i] : o.text) + '"' + (res.total > 0 ? " disabled" : "") + ">";
     });
     if (res.total > 0) {
       html += '<div class="editNote">Options are locked because people have voted. The question can still change.</div>';
     }
   } else if (post.type === "picture") {
     html += pictureHTML(post);
-    html += '<textarea id="edit-body-' + post.id + '" rows="2" placeholder="Caption">' +
-      esc(post.body || "") + "</textarea>";
-    html += '<input type="text" id="edit-alt-' + post.id + '" value="' + esc(post.alt || "") +
+    html += '<textarea id="edit-body-' + post.id + '" data-edit-field="body" rows="2" placeholder="Caption">' +
+      esc(draft.body) + "</textarea>";
+    html += '<input type="text" id="edit-alt-' + post.id + '" data-edit-field="alt" value="' + esc(draft.alt) +
       '" placeholder="Describe the picture for people who cannot see it">';
   } else {
-    html += '<textarea id="edit-body-' + post.id + '" rows="3">' + esc(post.body || "") + "</textarea>";
+    html += '<textarea id="edit-body-' + post.id + '" data-edit-field="body" rows="3">' + esc(draft.body) + "</textarea>";
   }
+  html += tagPickerHTML("edit-" + post.id, draft.tag, "set-edit-tag");
   html += '<div class="composeRow"><button class="send btn btn-primary" data-action="edit-save" data-id="' + post.id +
     '">' + iconButtonLabel("check", "Save edit") + '</button>' +
     '<button class="act quiet btn btn-quiet" data-action="edit-cancel">' + iconButtonLabel("close", "Cancel") + '</button></div>';
@@ -2514,16 +2685,7 @@ function composeHTML(context) {
       "see the results, and can change their vote. The poll expires in 7 days like every post.</div>";
   }
   html += "</div>";
-  html += '<div class="editLabel" style="margin-top:14px">Topic tag (optional)</div>' +
-    '<div class="tagFilterRow" style="margin-bottom:4px">' +
-    '<button class="tagFilter btn btn-secondary' + (!composeTag ? " sel" : "") + '" data-action="set-compose-tag" data-id="">' + iconButtonLabel("close", "No tag") + "</button>" +
-    TAGS.map(function (t) {
-      return '<button class="tagFilter btn btn-secondary' + (composeTag === t ? " sel" : "") +
-        '" data-action="set-compose-tag" data-id="' + t + '">' + iconButtonLabel(t === "question" ? "question" : "tag", t) + "</button>";
-    }).join("") + "</div>";
-  if (composeTag === "question") {
-    html += '<div class="audExplain">Tagged as a question. When a reply helps, you can mark it and it pins to the top of the thread.</div>';
-  }
+  html += tagPickerHTML("compose", composeTag, "set-compose-tag");
   html += '<div class="audRow">' +
     '<button class="audBtn btn btn-secondary' + (everyone ? " sel" : "") + '" data-action="set-audience" data-id="everyone">' + iconButtonLabel("forum", "Everyone") + "</button>" +
     '<button class="audBtn btn btn-secondary' + (!everyone ? " sel" : "") + '" data-action="set-audience" data-id="friends">' + iconButtonLabel("friends", "Friends only") + "</button>" +
@@ -2566,15 +2728,13 @@ function renderForum() {
     "</div>";
   html += composeHTML("forum");
   var unfiltered = friendsView ? buildFriendsFeed(state) : buildForum(state);
-  var presentTags = TAGS.filter(function (t) {
-    return unfiltered.some(function (p) { return p.tag === t; });
-  });
+  var presentTags = tagsPresentOnPosts(state, unfiltered);
   if (presentTags.length) {
     html += '<div class="tagFilterRow">' +
       '<button class="tagFilter btn btn-secondary' + (!forumTag ? " sel" : "") + '" data-action="filter-tag" data-id="">' + iconButtonLabel("forum", "All") + "</button>" +
       presentTags.map(function (t) {
         return '<button class="tagFilter btn btn-secondary' + (forumTag === t ? " sel" : "") +
-          '" data-action="filter-tag" data-id="' + t + '">' + iconButtonLabel(t === "question" ? "question" : "tag", t) + "</button>";
+          '" data-action="filter-tag" data-id="' + esc(t) + '">' + iconButtonLabel(t === "question" ? "question" : "tag", esc(t)) + "</button>";
       }).join("") + "</div>";
   }
   var posts = friendsView ? buildFriendsFeed(state, Date.now(), forumTag)
@@ -2931,7 +3091,7 @@ function howPorchWorksHTML() {
     "<p><b>No metrics exist.</b> No tallies of any kind, no counts, no scores, not even private ones. Replies are the only signal, and they are words from people.</p>" +
     "<p><b>Wall notes have a public doorstep.</b> Anyone who can visit a porch can read the notes on its wall. The replies under a note are private between the porch owner and the note's writer, and only those two can reply. Everyone else sees the note and nothing of the conversation.</p>" +
     "<p><b>No private messages.</b> There is no inbox and no way to message someone out of nowhere. Talk starts in the open, on a wall, in a thread, or in a friends-only post, and a wall conversation stays anchored to the note that started it.</p>" +
-    "<p><b>Tags, questions, and links.</b> A post can carry one topic tag so the square stays browsable in chronological order. Tag a post as a question and you can mark the reply that helped. Links get a name you choose, and the site they go to always shows beside the name, so a link never pretends.</p>" +
+    "<p><b>Tags, questions, and links.</b> A post can carry one topic tag so the square stays browsable in chronological order. Pick from the list or name a new tag in the picker; Porch has no hashtags, because your words should not have to do the filing. Tag a post as a question and you can mark the reply that helped. Links get a name you choose, and the site they go to always shows beside the name, so a link never pretends.</p>" +
     "<p><b>Mute is gentle, block is absolute.</b> Mute a word or a person and things quietly hide from you only. They are not told and friendship does not change. Block someone and you vanish from each other completely. And there is no location: Porch collects none, ever, so there is nothing to stalk with.</p>" +
     "<p><b>Posts expire.</b> Seven days, then gone, wall notes too, unless you pin a post to your shelf. Porch remembers like a person, not like a database.</p>" +
     "<p><b>Agents are invisible here.</b> Connect your agent if you want. It reads for you and briefs you privately, and nobody else can tell it is there. It cannot post or reply. Every post here is a person writing. Porch cannot stop someone pasting words their agent drafted, and does not pretend to. The porch is simply built for people.</p>" +
@@ -3138,8 +3298,8 @@ function renderSearch() {
   if (res.tags.length) {
     html += '<div class="catHead">Topic tags</div><div class="tagFilterRow">' +
       res.tags.map(function (t) {
-        return '<button class="tagFilter btn btn-secondary" data-action="filter-tag" data-id="' + t + '">' +
-          iconButtonLabel(t === "question" ? "question" : "tag", t) + "</button>";
+        return '<button class="tagFilter btn btn-secondary" data-action="filter-tag" data-id="' + esc(t) + '">' +
+          iconButtonLabel(t === "question" ? "question" : "tag", esc(t)) + "</button>";
       }).join("") + "</div>";
   }
   if (res.people.length) {
@@ -3388,12 +3548,57 @@ function onAction(action, id, el) {
   }
   else if (action === "filter-tag") {
     forumTag = id ? id : null;
+    if (forumTag) {
+      /* Land where the tag can actually be read. A friends-only
+         custom tag found in search should not open an empty
+         Everyone stream, and the reverse holds too. */
+      var readable = function (p) { return !isMutedPost(state, p); };
+      var inEveryone = buildForum(state, Date.now(), forumTag).some(readable);
+      var inFriends = buildFriendsFeed(state, Date.now(), forumTag).some(readable);
+      if (forumView === "everyone" && !inEveryone && inFriends) forumView = "friends";
+      else if (forumView === "friends" && !inFriends && inEveryone) forumView = "everyone";
+    }
     view = "forum"; activeTab = "forum"; navStack = [];
     clearTransient(); pendingMotion = "fade"; scrollOverride = 0;
     render();
   }
-  else if (action === "set-compose-tag") {
-    composeTag = id ? id : null;
+  else if (action === "set-compose-tag" || action === "set-edit-tag") {
+    if (action === "set-compose-tag") composeTag = id ? id : null;
+    else if (editDraft) editDraft.tag = id ? id : null;
+    tagFormFor = null; tagFormText = ""; tagFormError = "";
+    render(true);
+  }
+  else if (action === "tag-form-toggle") {
+    tagFormFor = tagFormFor === id ? null : id;
+    tagFormText = ""; tagFormError = "";
+    render(true);
+    var tagInput = tagFormFor && document.getElementById("new-tag-" + id);
+    if (tagInput && tagInput.focus) tagInput.focus();
+  }
+  else if (action === "tag-form-cancel") {
+    tagFormFor = null; tagFormText = ""; tagFormError = "";
+    render(true);
+  }
+  else if (action === "tag-suggestion" || action === "tag-add") {
+    var tagKey = action === "tag-suggestion" ? el.getAttribute("data-key") : id;
+    var chosenTag = id;
+    if (action === "tag-add") {
+      var newTagInput = document.getElementById("new-tag-" + tagKey);
+      var rawTag = newTagInput && newTagInput.value ? newTagInput.value : tagFormText;
+      var madeTag = createCustomTag(state, rawTag);
+      if (madeTag.error) {
+        tagFormFor = tagKey; tagFormText = rawTag; tagFormError = madeTag.error;
+        render(true);
+        var refusedInput = document.getElementById("new-tag-" + tagKey);
+        if (refusedInput && refusedInput.focus) refusedInput.focus();
+        return;
+      }
+      chosenTag = madeTag.tag;
+      save();
+    } else if (rememberCustomTag(state, chosenTag)) save();
+    if (tagKey === "compose") composeTag = chosenTag;
+    else if (editDraft) editDraft.tag = chosenTag;
+    tagFormFor = null; tagFormText = ""; tagFormError = "";
     render(true);
   }
   else if (action === "link-toggle") {
@@ -3469,30 +3674,35 @@ function onAction(action, id, el) {
     save();
     render(true);
   }
-  else if (action === "edit-post") { editingPostId = id; deleteArmedPostId = null; render(true); }
-  else if (action === "edit-cancel") { editingPostId = null; render(true); }
+  else if (action === "edit-post") {
+    editingPostId = id; editDraft = makeEditDraft(postById(state, id));
+    deleteArmedPostId = null; tagFormFor = null; tagFormText = ""; tagFormError = "";
+    render(true);
+  }
+  else if (action === "edit-cancel") {
+    editingPostId = null; editDraft = null; tagFormFor = null;
+    tagFormText = ""; tagFormError = ""; render(true);
+  }
   else if (action === "edit-save") {
     var epost = postById(state, id);
     if (epost) {
+      var draft = editDraft && editDraft.postId === id ? editDraft : makeEditDraft(epost);
       if (epost.type === "poll" && epost.poll) {
-        var qEl = document.getElementById("edit-question-" + id);
         var opts = epost.poll.options.map(function (o, i) {
-          var oEl = document.getElementById("edit-option-" + id + "-" + i);
-          return oEl && oEl.value ? oEl.value.trim() : o.text;
+          return draft.options[i] && draft.options[i].trim() ? draft.options[i].trim() : o.text;
         });
-        editPost(state, id, { poll:{ question:qEl && qEl.value ? qEl.value.trim() : epost.poll.question,
-          options:opts } });
+        editPost(state, id, { tag:draft.tag,
+          poll:{ question:draft.question.trim() || epost.poll.question, options:opts } });
       } else {
-        var bEl = document.getElementById("edit-body-" + id);
-        var fields = { body:bEl && bEl.value !== undefined ? bEl.value.trim() : epost.body };
-        var aEl = document.getElementById("edit-alt-" + id);
-        if (aEl) fields.alt = aEl.value.trim();
+        var fields = { body:draft.body.trim(), tag:draft.tag };
+        if (epost.type === "picture") fields.alt = draft.alt.trim();
         editPost(state, id, fields);
       }
       save();
       postNote = "Edit saved. The post carries an edited mark, because honesty is the house style.";
     }
-    editingPostId = null;
+    editingPostId = null; editDraft = null; tagFormFor = null;
+    tagFormText = ""; tagFormError = "";
     render(true);
   }
   else if (action === "delete-post") { deleteArmedPostId = id; render(true); }
@@ -3502,7 +3712,8 @@ function onAction(action, id, el) {
       postNote = "Post deleted, replies and all.";
     }
     deleteArmedPostId = null;
-    editingPostId = null;
+    editingPostId = null; editDraft = null; tagFormFor = null;
+    tagFormText = ""; tagFormError = "";
     render(true);
   }
   else if (action === "safety-open") {
@@ -3578,6 +3789,7 @@ function onAction(action, id, el) {
         composeError = "";
         composeDraft = { text:"", caption:"", question:"", options:["", ""], alt:"" };
         composePlate = null; composeImage = null; composeTag = null;
+        tagFormFor = null; tagFormText = ""; tagFormError = "";
         forumView = composeAudience === "friends" ? "friends" : "everyone";
         settleKey = "post-" + posted.id; confirmHaptic();
         postNote = composeAudience === "everyone"
@@ -3717,7 +3929,8 @@ function onAction(action, id, el) {
     composeType = "text"; composePlate = null; composeImage = null; composeError = "";
     composeDraft = { text:"", caption:"", question:"", options:["", ""], alt:"" };
     composeTag = null; forumTag = null; searchQuery = ""; shownMuted = {};
-    editingPostId = null; deleteArmedPostId = null; linkFormFor = null;
+    editingPostId = null; editDraft = null; tagFormFor = null;
+    tagFormText = ""; tagFormError = ""; deleteArmedPostId = null; linkFormFor = null;
     forumView = "everyone"; onboardingStep = 0; onboardingOrigin = null; scrollMemory = {};
     transientDrafts = {}; settleKey = null; lastScrollKey = null;
     clearTransient();
@@ -3781,6 +3994,11 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
   document.addEventListener("keydown", function (e) {
     var t = e.target;
+    if (e.key === "Enter" && t && t.getAttribute && t.getAttribute("data-tag-form")) {
+      e.preventDefault();
+      onAction("tag-add", t.getAttribute("data-tag-form"), t);
+      return;
+    }
     if ((e.key === "Enter" || e.key === " ") && t && t.getAttribute &&
         t.getAttribute("role") === "button" && t.getAttribute("data-action")) {
       e.preventDefault();
@@ -3811,6 +4029,22 @@ if (typeof document !== "undefined" && document.addEventListener) {
       transientDrafts[t.id] = t.value;
     } else if (t.id === "wall-box") {
       transientDrafts["wall-box-" + openProfileId] = t.value;
+    }
+    var tagKey = t.getAttribute("data-tag-form");
+    if (tagKey) {
+      tagFormText = t.value; tagFormError = "";
+      var tagError = document.getElementById("tag-error-" + tagKey);
+      if (tagError) tagError.innerHTML = "";
+      var tagBox = document.getElementById("tag-suggestions-" + tagKey);
+      if (tagBox) tagBox.innerHTML = tagSuggestionsHTML(tagKey);
+      return;
+    }
+    var editField = t.getAttribute("data-edit-field");
+    if (editDraft && editField) { editDraft[editField] = t.value; return; }
+    var editOption = t.getAttribute("data-edit-option");
+    if (editDraft && editOption !== null && editOption !== undefined) {
+      editDraft.options[Number(editOption)] = t.value;
+      return;
     }
     var draftField = t.getAttribute("data-compose");
     if (draftField) { composeDraft[draftField] = t.value; return; }
