@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Porch · Social media that ends</title>
-<meta name="description" content="A daily edition from your friends and an open forum in chronological order. No metrics, no ads, no endless feed.">
+<meta name="description" content="An open forum in chronological order, mutual friends, and a porch that looks like you. No metrics, no ads, no endless feed.">
 <script data-goatcounter="https://georgestriderbuilds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -50,17 +50,10 @@
     padding:11px 14px; margin-bottom:14px; font-size:13.5px; line-height:1.5;
   }
 
-  /* progress */
-  .progressWrap { margin: 2px 0 16px; }
-  .progressTrack { height:6px; border-radius:99px; background:rgba(243,233,215,.14); overflow:hidden; }
-  .progressFill { height:100%; background:#3dff9e; border-radius:99px; transition:width .35s ease; }
-  .progressText { font-size:11.5px; color:#b8a98f; margin-top:6px; letter-spacing:.06em; text-align:center; font-weight:700; }
-
   .card {
     background: rgba(243,233,215,.05); border:1.5px solid rgba(243,233,215,.13);
     border-radius:18px; padding:14px 16px; margin-bottom:12px;
   }
-  .card.read { opacity:.62; }
   .pHead { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
   .avatar {
     width:38px; height:38px; border-radius:50%; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
@@ -284,6 +277,66 @@
   .stepDots span.on { background:#3dff9e; }
   .joinNav { display:flex; gap:8px; justify-content:space-between; margin-top:14px; }
 
+
+  /* picture and poll posts */
+  .postPicture { margin:2px 0 4px; }
+  .postPicture svg, .postPicture img.postImg {
+    display:block; width:100%; height:auto; border-radius:14px;
+    border:1.5px solid rgba(243,233,215,.18);
+  }
+  .postPicture img.postImg { max-height:520px; object-fit:cover; }
+  .picCaption { font-size:15px; line-height:1.58; white-space:pre-wrap; margin-top:10px; }
+  .pollQ { font-family:Georgia, "Times New Roman", serif; font-size:19px; font-weight:800; line-height:1.35; margin-bottom:12px; }
+  .pollOpt {
+    position:relative; display:block; width:100%; text-align:left; overflow:hidden;
+    border:1.5px solid rgba(243,233,215,.32); background:rgba(243,233,215,.05);
+    color:#f3e9d7; border-radius:12px; padding:11px 13px; margin-bottom:8px;
+    font-size:14.5px; font-weight:700; cursor:pointer; font-family:inherit;
+  }
+  .pollOpt .pollFill {
+    position:absolute; left:0; top:0; bottom:0; background:rgba(61,255,158,.22);
+    border-right:2px solid rgba(61,255,158,.65);
+  }
+  .pollOpt .pollRow { position:relative; display:flex; gap:10px; align-items:baseline; }
+  .pollOpt .pollText { flex:1; }
+  .pollOpt .pollPct { font-weight:800; color:#3dff9e; }
+  .pollOpt.mine { border-color:#3dff9e; }
+  .pollMeta { font-size:12.5px; color:#b8a98f; line-height:1.5; margin-top:2px; }
+  .pollMeta b { color:#3dff9e; }
+
+  /* compose: type picker, plates, poll fields */
+  .typeRow { display:flex; gap:8px; margin-bottom:10px; }
+  .typeBtn {
+    flex:1; font-size:13px; font-weight:800; padding:9px 10px; border-radius:99px; cursor:pointer;
+    border:1.5px solid rgba(243,233,215,.32); color:#f3e9d7; background:rgba(243,233,215,.06); font-family:inherit;
+  }
+  .typeBtn.sel { background:#f3e9d7; color:#191c15; border-color:#f3e9d7; box-shadow:2px 2px 0 rgba(0,0,0,.35); }
+  .plateGrid { display:grid; grid-template-columns:repeat(3, 1fr); gap:9px; margin-bottom:10px; }
+  .plateThumb {
+    padding:0; border:2.5px solid transparent; border-radius:13px; overflow:hidden;
+    background:none; cursor:pointer; line-height:0;
+  }
+  .plateThumb svg { width:100%; height:auto; display:block; }
+  .plateThumb.sel { border-color:#3dff9e; box-shadow:3px 3px 0 rgba(0,0,0,.4); }
+  .plateName { font-size:11px; font-weight:800; color:#b8a98f; text-align:center; line-height:1.3; padding:5px 2px 2px; }
+  .filePick {
+    display:inline-block; font-size:13px; font-weight:800; padding:9px 16px; border-radius:99px;
+    border:1.5px dashed rgba(61,255,158,.65); color:#3dff9e; cursor:pointer; margin-bottom:10px;
+  }
+  .composePreview { margin-bottom:10px; }
+  .composePreview svg, .composePreview img {
+    display:block; width:100%; height:auto; border-radius:14px;
+    border:1.5px solid rgba(243,233,215,.2);
+  }
+  .composePreview img { max-height:420px; object-fit:cover; }
+  .composeError {
+    background:rgba(255,120,100,.12); border:1.5px solid rgba(255,120,100,.55); color:#ffc9bd;
+    border-radius:12px; padding:10px 13px; font-size:13.5px; line-height:1.5; margin-bottom:10px;
+  }
+  .pollFieldRow { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+  .pollFieldRow input { flex:1; }
+  .viewToggle { margin:0 0 14px; }
+
   /* tab bar */
   #tabs {
     display:flex; border-top:1px solid rgba(243,233,215,.14);
@@ -304,10 +357,9 @@
 </head>
 <body>
 <div id="app">
-  <div id="stamp">P3</div>
+  <div id="stamp">P4</div>
   <main id="view"></main>
   <nav id="tabs">
-    <button id="tab-edition" data-action="tab" data-tab="edition"><span class="dot"></span>Edition</button>
     <button id="tab-forum" data-action="tab" data-tab="forum"><span class="dot"></span>Forum</button>
     <button id="tab-friends" data-action="tab" data-tab="friends"><span class="dot"></span>Friends</button>
     <button id="tab-porch" data-action="tab" data-tab="porch"><span class="dot"></span>Your Porch</button>
@@ -317,15 +369,16 @@
 <script>
 'use strict';
 /* ================= Porch =================
-   Social media that ends. Your porch is home base, decorated your
-   way. Friends are mutual. The Forum is everyone's public posts in
-   chronological order, and every post you write chooses its
-   audience: Everyone, or Friends only. The edition is your
-   friends' morning paper, finite, and it ends. Constitution: no
-   metrics anywhere, posts and wall notes expire in 7 days, no
-   ads, no private messages, block is absolute, no location. A
-   connected agent is invisible to everyone else: it reads for its
-   owner and briefs them privately, and it cannot post or reply. */
+   Social media that ends. Three places: the Forum, Friends, and
+   Your Porch. The Forum is everyone's public posts in chronological
+   order, with a Friends view for your friends' posts. Every post
+   you write chooses its audience, Everyone or Friends only, and
+   its kind: text, a picture, or a poll. Your porch is home base,
+   decorated your way. Constitution: no metrics anywhere, posts and
+   wall notes expire in 7 days, no ads, no private messages, block
+   is absolute, no location. A connected agent is invisible to
+   everyone else: it reads for its owner and briefs them privately
+   at the top of their Forum, and it cannot post or reply. */
 
 var HOUR = 3600000, DAY = 86400000;
 var NOW0 = Date.now();
@@ -371,6 +424,227 @@ var SONG_PRESETS = [
   { lane:"Minimal", title:"Gravity", artist:"Boris Brejcha" },
   { lane:"Minimal", title:"Purple Noise", artist:"Boris Brejcha" }
 ];
+
+
+/* ---------- built-in art plates for picture posts ---------- */
+/* Six crafted scenes drawn as inline SVG. No external images, ever. */
+var PLATES = [
+  { id:"sunset", name:"Bay sunset", alt:"Sun setting over Biscayne Bay, light on the water" },
+  { id:"tomatoes", name:"Garden tomatoes", alt:"Tomatoes ripening on the vine in a backyard garden" },
+  { id:"skyline", name:"Skyline dusk", alt:"Miami skyline at dusk with lit windows over the water" },
+  { id:"porch-rain", name:"Rain on the porch", alt:"Afternoon rain falling past a warm porch light" },
+  { id:"beach", name:"Beach morning", alt:"Early morning beach with an umbrella and calm water" },
+  { id:"night-ride", name:"Night ride", alt:"A motorcycle riding a dark road under the moon" }
+];
+function plateById(id) {
+  for (var i = 0; i < PLATES.length; i++) if (PLATES[i].id === id) return PLATES[i];
+  return null;
+}
+function plateSVG(id) {
+  var p = plateById(id) || PLATES[0];
+  var g = "pl-" + p.id + "-";
+  var open = '<svg viewBox="0 0 800 520" role="img" aria-label="' + esc(p.alt) + '" xmlns="http://www.w3.org/2000/svg">';
+  var i, x, y, s = "";
+  if (p.id === "sunset") {
+    s += '<defs><linearGradient id="' + g + 'sky" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#2e1a47"/><stop offset=".45" stop-color="#8a2a5b"/>' +
+      '<stop offset=".78" stop-color="#e85d3d"/><stop offset="1" stop-color="#ffb340"/></linearGradient>' +
+      '<linearGradient id="' + g + 'sea" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#c94f4f"/><stop offset=".35" stop-color="#5b2a52"/>' +
+      '<stop offset="1" stop-color="#1d1430"/></linearGradient></defs>';
+    s += '<rect width="800" height="330" fill="url(#' + g + 'sky)"/>';
+    s += '<circle cx="400" cy="322" r="74" fill="#ffd166"/><circle cx="400" cy="322" r="96" fill="#ffb340" opacity=".28"/>';
+    s += '<g fill="#3a1c4d" opacity=".75"><ellipse cx="150" cy="110" rx="130" ry="20"/><ellipse cx="620" cy="80" rx="160" ry="24"/>' +
+      '<ellipse cx="540" cy="170" rx="110" ry="15"/><ellipse cx="210" cy="205" rx="90" ry="13"/></g>';
+    s += '<g stroke="#241232" stroke-width="4" fill="none" stroke-linecap="round">' +
+      '<path d="M250 130 q14 -12 28 0 q14 -12 28 0"/><path d="M470 100 q11 -10 22 0 q11 -10 22 0"/>' +
+      '<path d="M560 150 q9 -8 18 0 q9 -8 18 0"/></g>';
+    s += '<path d="M0 330 L120 330 L150 306 L300 306 L330 330 L800 330 L800 352 L0 352 Z" fill="#241232"/>';
+    s += '<rect y="330" width="800" height="190" fill="url(#' + g + 'sea)"/>';
+    for (i = 0; i < 26; i++) {
+      y = 344 + i * 7; x = 400 + ((i * 67) % 90) - 45;
+      s += '<rect x="' + (x - 26 - i * 2) + '" y="' + y + '" width="' + (52 + i * 4) + '" height="3.5" rx="2" fill="#ffd166" opacity="' + (0.75 - i * 0.024).toFixed(2) + '"/>';
+    }
+    for (i = 0; i < 30; i++) {
+      x = (i * 173) % 780 + 10; y = 350 + ((i * 89) % 155);
+      s += '<rect x="' + x + '" y="' + y + '" width="' + (16 + (i % 4) * 9) + '" height="2.6" rx="1.3" fill="#f3e9d7" opacity=".22"/>';
+    }
+    s += '<path d="M96 430 q10 -34 34 -40 l6 12 q-18 8 -24 30 Z" fill="#160b24"/>' +
+      '<path d="M104 396 q26 -20 52 -12 q-26 4 -40 20 Z" fill="#160b24"/>';
+  } else if (p.id === "tomatoes") {
+    s += '<defs><linearGradient id="' + g + 'sky" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#bfe3ff"/><stop offset=".6" stop-color="#e8f3d8"/>' +
+      '<stop offset="1" stop-color="#f7ead2"/></linearGradient></defs>';
+    s += '<rect width="800" height="520" fill="url(#' + g + 'sky)"/>';
+    s += '<circle cx="692" cy="82" r="44" fill="#ffd166"/><circle cx="692" cy="82" r="64" fill="#ffd166" opacity=".3"/>';
+    s += '<g fill="#a9744f">';
+    for (i = 0; i < 9; i++) s += '<rect x="' + (28 + i * 88) + '" y="196" width="52" height="210" rx="5"/>';
+    s += '</g><rect x="0" y="248" width="800" height="16" fill="#8a5a3c"/><rect x="0" y="348" width="800" height="16" fill="#8a5a3c"/>';
+    s += '<path d="M0 430 Q200 398 420 424 T800 418 L800 520 L0 520 Z" fill="#5b3a24"/>';
+    s += '<path d="M0 452 Q240 428 480 448 T800 444 L800 520 L0 520 Z" fill="#472c1a"/>';
+    var vines = [150, 330, 520, 680];
+    vines.forEach(function (vx, vi) {
+      s += '<path d="M' + vx + ' 452 C ' + (vx - 42) + ' 360, ' + (vx + 46) + ' 300, ' + (vx - 8) + ' 176" stroke="#2e6b34" stroke-width="9" fill="none" stroke-linecap="round"/>';
+      for (var j = 0; j < 7; j++) {
+        var lx = vx + ((j * 53 + vi * 31) % 130) - 65, ly = 190 + j * 38;
+        s += '<ellipse cx="' + lx + '" cy="' + ly + '" rx="42" ry="17" fill="' + (j % 2 ? "#3d8a44" : "#2e6b34") +
+          '" transform="rotate(' + ((j * 37 + vi * 20) % 70 - 35) + ' ' + lx + ' ' + ly + ')"/>';
+      }
+      var fruits = [[-34, 252, 30], [30, 308, 36], [-16, 372, 27]];
+      fruits.forEach(function (f, fi) {
+        var fx = vx + f[0], fy = f[1] + vi * 9, r = f[2];
+        s += '<circle cx="' + fx + '" cy="' + fy + '" r="' + r + '" fill="' + (fi === 2 && vi % 2 ? "#e8a13d" : "#d63a2a") + '"/>' +
+          '<ellipse cx="' + (fx - r * 0.34) + '" cy="' + (fy - r * 0.38) + '" rx="' + (r * 0.3) + '" ry="' + (r * 0.18) + '" fill="#ffffff" opacity=".5"/>' +
+          '<path d="M' + fx + ' ' + (fy - r) + ' q4 -14 16 -18 M' + fx + ' ' + (fy - r) + ' q-12 -8 -22 -4 M' + fx + ' ' + (fy - r) + ' q10 -6 20 2" stroke="#2e6b34" stroke-width="5" fill="none" stroke-linecap="round"/>';
+      });
+    });
+    s += '<g fill="#ffffff" opacity=".85"><ellipse cx="150" cy="76" rx="86" ry="22"/><ellipse cx="420" cy="52" rx="110" ry="25"/></g>';
+  } else if (p.id === "skyline") {
+    s += '<defs><linearGradient id="' + g + 'sky" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#101736"/><stop offset=".55" stop-color="#3a2a63"/>' +
+      '<stop offset=".85" stop-color="#a03d63"/><stop offset="1" stop-color="#e0704a"/></linearGradient>' +
+      '<linearGradient id="' + g + 'sea" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#4a2a55"/><stop offset="1" stop-color="#0d1026"/></linearGradient></defs>';
+    s += '<rect width="800" height="400" fill="url(#' + g + 'sky)"/>';
+    for (i = 0; i < 46; i++) {
+      x = (i * 137) % 790 + 5; y = (i * 61) % 190 + 14;
+      s += '<circle cx="' + x + '" cy="' + y + '" r="' + (i % 3 === 0 ? 2.2 : 1.3) + '" fill="#ffffff" opacity="' + (0.35 + (i % 5) * 0.13).toFixed(2) + '"/>';
+    }
+    s += '<circle cx="668" cy="84" r="34" fill="#f7ead2"/><circle cx="652" cy="74" r="30" fill="#1c1e42"/>';
+    var towers = [[8,210,64],[78,150,58],[142,250,72],[220,120,54],[280,190,66],[352,96,58],[416,168,76],[498,132,56],[560,222,70],[636,158,60],[702,196,88]];
+    towers.forEach(function (t, ti) {
+      s += '<rect x="' + t[0] + '" y="' + t[1] + '" width="' + t[2] + '" height="' + (400 - t[1]) + '" fill="' + (ti % 3 ? "#141233" : "#1d1845") + '"/>';
+      if (ti === 5) s += '<path d="M' + t[0] + ' ' + t[1] + ' L' + (t[0] + t[2] / 2) + ' ' + (t[1] - 42) + ' L' + (t[0] + t[2]) + ' ' + t[1] + ' Z" fill="#1d1845"/>' +
+        '<circle cx="' + (t[0] + t[2] / 2) + '" cy="' + (t[1] - 46) + '" r="4" fill="#ff6b4a"/>';
+      for (var wy = t[1] + 16; wy < 386; wy += 22) {
+        for (var wx = t[0] + 9; wx < t[0] + t[2] - 9; wx += 17) {
+          if (((wx * 7 + wy * 13 + ti * 29) % 10) < 4) {
+            s += '<rect x="' + wx + '" y="' + wy + '" width="8" height="11" fill="' + ((wx + wy) % 3 ? "#ffd166" : "#bfe3ff") + '" opacity=".92"/>';
+          }
+        }
+      }
+    });
+    s += '<rect y="400" width="800" height="120" fill="url(#' + g + 'sea)"/>';
+    for (i = 0; i < 42; i++) {
+      x = (i * 149) % 780 + 8; y = 410 + ((i * 47) % 96);
+      s += '<rect x="' + x + '" y="' + y + '" width="' + (12 + (i % 4) * 10) + '" height="3" rx="1.5" fill="' +
+        (i % 3 ? "#ffd166" : "#6fc3ff") + '" opacity="' + (0.18 + (i % 5) * 0.09).toFixed(2) + '"/>';
+    }
+  } else if (p.id === "porch-rain") {
+    s += '<defs><linearGradient id="' + g + 'bg" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#33424a"/><stop offset=".6" stop-color="#24333b"/>' +
+      '<stop offset="1" stop-color="#16222a"/></linearGradient>' +
+      '<radialGradient id="' + g + 'lamp" cx=".5" cy=".5" r=".5">' +
+      '<stop offset="0" stop-color="#ffd166" stop-opacity=".95"/><stop offset=".45" stop-color="#ffb340" stop-opacity=".38"/>' +
+      '<stop offset="1" stop-color="#ffb340" stop-opacity="0"/></radialGradient></defs>';
+    s += '<rect width="800" height="520" fill="url(#' + g + 'bg)"/>';
+    s += '<g fill="#1d2b26" opacity=".8"><ellipse cx="90" cy="330" rx="150" ry="120"/><ellipse cx="730" cy="310" rx="160" ry="140"/>' +
+      '<ellipse cx="400" cy="270" rx="190" ry="90"/></g>';
+    s += '<path d="M0 96 L800 58 L800 0 L0 0 Z" fill="#2a1c12"/>';
+    s += '<path d="M0 96 L800 58 L800 84 L0 124 Z" fill="#3d2817"/>';
+    s += '<rect x="66" y="104" width="26" height="330" fill="#4a3319"/><rect x="706" y="84" width="26" height="350" fill="#4a3319"/>';
+    s += '<rect x="66" y="104" width="7" height="330" fill="#6b4a26"/><rect x="706" y="84" width="7" height="350" fill="#6b4a26"/>';
+    s += '<path d="M0 434 L800 434 L800 520 L0 520 Z" fill="#33241a"/>';
+    for (i = 0; i < 7; i++) s += '<path d="M0 ' + (446 + i * 12) + ' L800 ' + (446 + i * 12) + '" stroke="#241811" stroke-width="3"/>';
+    s += '<ellipse cx="400" cy="486" rx="280" ry="22" fill="#ffb340" opacity=".14"/>';
+    s += '<line x1="400" y1="76" x2="400" y2="140" stroke="#14100b" stroke-width="5"/>';
+    s += '<circle cx="400" cy="176" r="118" fill="url(#' + g + 'lamp)"/>';
+    s += '<path d="M362 140 L438 140 L452 176 L348 176 Z" fill="#1c1c1c"/>';
+    s += '<circle cx="400" cy="186" r="19" fill="#ffe3a3"/>';
+    s += '<g><path d="M150 434 L162 388 L214 388 L226 434 Z" fill="#a34a2e"/>' +
+      '<path d="M188 388 q-38 -44 -64 -40 q30 26 44 44 M188 388 q2 -56 30 -76 q6 38 -8 76 M188 388 q40 -34 66 -26 q-30 22 -48 34" stroke="#3d8a44" stroke-width="10" fill="none" stroke-linecap="round"/></g>';
+    s += '<g><path d="M566 434 L578 396 L622 396 L634 434 Z" fill="#7a4a8a"/>' +
+      '<path d="M600 396 q-30 -38 -52 -34 q24 22 36 38 M600 396 q4 -48 26 -64 q4 32 -6 64 M600 396 q34 -28 56 -20 q-26 18 -42 28" stroke="#2e7a5b" stroke-width="9" fill="none" stroke-linecap="round"/></g>';
+    s += '<g stroke="#bfe3ff" stroke-width="3" stroke-linecap="round" opacity=".55">';
+    for (i = 0; i < 90; i++) {
+      x = (i * 89) % 800; y = (i * 57) % 430 + 60;
+      s += '<line x1="' + x + '" y1="' + y + '" x2="' + (x - 9) + '" y2="' + (y + 30) + '"/>';
+    }
+    s += '</g>';
+    for (i = 0; i < 16; i++) {
+      x = (i * 113) % 760 + 20; y = 448 + ((i * 31) % 56);
+      s += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (10 + (i % 3) * 6) + '" ry="3" fill="none" stroke="#bfe3ff" stroke-width="2" opacity=".4"/>';
+    }
+  } else if (p.id === "beach") {
+    s += '<defs><linearGradient id="' + g + 'sky" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#8fd0f2"/><stop offset=".7" stop-color="#d9f0e8"/>' +
+      '<stop offset="1" stop-color="#fdf3d8"/></linearGradient>' +
+      '<linearGradient id="' + g + 'sea" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#2e9db8"/><stop offset=".55" stop-color="#57c4c9"/>' +
+      '<stop offset="1" stop-color="#bfe8d8"/></linearGradient></defs>';
+    s += '<rect width="800" height="250" fill="url(#' + g + 'sky)"/>';
+    s += '<circle cx="128" cy="92" r="46" fill="#fff3b0"/><circle cx="128" cy="92" r="72" fill="#fff3b0" opacity=".35"/>';
+    s += '<g fill="#ffffff" opacity=".9"><ellipse cx="430" cy="80" rx="110" ry="24"/><ellipse cx="650" cy="128" rx="88" ry="19"/></g>';
+    s += '<rect y="238" width="800" height="150" fill="url(#' + g + 'sea)"/>';
+    for (i = 0; i < 24; i++) {
+      x = (i * 167) % 770 + 8; y = 256 + ((i * 43) % 112);
+      s += '<path d="M' + x + ' ' + y + ' q18 -8 36 0" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="' + (0.35 + (i % 4) * 0.14).toFixed(2) + '"/>';
+    }
+    s += '<path d="M0 388 Q260 356 520 380 T800 372 L800 520 L0 520 Z" fill="#f2ddae"/>';
+    s += '<path d="M0 388 Q260 356 520 380 T800 372 L800 398 Q520 408 260 386 T0 412 Z" fill="#ffffff" opacity=".75"/>';
+    s += '<g><line x1="566" y1="322" x2="596" y2="452" stroke="#7a4a26" stroke-width="8" stroke-linecap="round"/>' +
+      '<path d="M448 338 Q566 238 688 330 Q626 306 566 330 Q506 306 448 338 Z" fill="#e93d82"/>' +
+      '<path d="M506 316 Q566 262 628 310 Q596 300 566 318 Q536 300 506 316 Z" fill="#ffffff" opacity=".85"/></g>';
+    s += '<g transform="rotate(-8 470 462)"><rect x="392" y="442" width="168" height="44" rx="8" fill="#3d8ac9"/>' +
+      '<rect x="392" y="454" width="168" height="9" fill="#ffffff"/><rect x="392" y="470" width="168" height="9" fill="#ffd166"/></g>';
+    s += '<path d="M96 520 q6 -120 -18 -196" stroke="#7a4a26" stroke-width="17" fill="none" stroke-linecap="round"/>';
+    s += '<g stroke="#2e8a4a" stroke-width="11" fill="none" stroke-linecap="round">' +
+      '<path d="M80 326 q-70 -52 -128 -34"/><path d="M80 326 q-34 -78 -96 -96"/>' +
+      '<path d="M80 326 q22 -84 84 -104"/><path d="M80 326 q74 -48 132 -24"/>' +
+      '<path d="M80 326 q-6 -88 -52 -128"/></g>';
+    s += '<circle cx="66" cy="338" r="13" fill="#6b4a26"/><circle cx="94" cy="340" r="12" fill="#7a5630"/>';
+    s += '<g fill="#d9bd85"><ellipse cx="250" cy="452" rx="13" ry="6" transform="rotate(24 250 452)"/>' +
+      '<ellipse cx="286" cy="474" rx="13" ry="6" transform="rotate(24 286 474)"/>' +
+      '<ellipse cx="322" cy="452" rx="13" ry="6" transform="rotate(24 322 452)"/></g>';
+  } else { /* night-ride */
+    s += '<defs><linearGradient id="' + g + 'sky" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#070b1e"/><stop offset=".7" stop-color="#14204a"/>' +
+      '<stop offset="1" stop-color="#27356b"/></linearGradient>' +
+      '<linearGradient id="' + g + 'beam" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#ffe3a3" stop-opacity=".85"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></linearGradient></defs>';
+    s += '<rect width="800" height="520" fill="url(#' + g + 'sky)"/>';
+    for (i = 0; i < 70; i++) {
+      x = (i * 113) % 795 + 3; y = (i * 53) % 250 + 8;
+      s += '<circle cx="' + x + '" cy="' + y + '" r="' + (i % 4 === 0 ? 2.1 : 1.2) + '" fill="#ffffff" opacity="' + (0.3 + (i % 6) * 0.11).toFixed(2) + '"/>';
+    }
+    s += '<circle cx="118" cy="92" r="40" fill="#f7ead2"/><circle cx="100" cy="80" r="36" fill="#0a1130"/>';
+    s += '<path d="M0 330 Q200 292 420 318 T800 306 L800 520 L0 520 Z" fill="#0c1428"/>';
+    s += '<g fill="#ffd166" opacity=".8">';
+    for (i = 0; i < 18; i++) s += '<rect x="' + (520 + (i * 37) % 260) + '" y="' + (292 + (i * 23) % 34) + '" width="5" height="7"/>';
+    s += '</g>';
+    s += '<path d="M258 520 L386 336 L452 336 L612 520 Z" fill="#1a1d26"/>';
+    s += '<path d="M258 520 L386 336" stroke="#f3e9d7" stroke-width="5" opacity=".65"/>';
+    s += '<path d="M612 520 L452 336" stroke="#f3e9d7" stroke-width="5" opacity=".65"/>';
+    var dashes = [[412, 356, 5, 12], [416, 384, 7, 18], [421, 422, 9, 26], [427, 472, 12, 38]];
+    dashes.forEach(function (d) {
+      s += '<path d="M' + d[0] + ' ' + d[1] + ' l' + d[2] + ' 0 l' + (d[2] + 3) + ' ' + d[3] + ' l-' + (d[2] + 6) + ' 0 Z" fill="#ffd166"/>';
+    });
+    for (i = 0; i < 5; i++) {
+      var px = 330 - i * 26, py = 352 + i * 38, ph = 26 + i * 13;
+      s += '<rect x="' + px + '" y="' + (py - ph) + '" width="6" height="' + ph + '" fill="#0a0f22"/>' +
+        '<circle cx="' + (px + 3) + '" cy="' + (py - ph - 4) + '" r="' + (3 + i) + '" fill="#ffb340" opacity=".9"/>';
+      var qx = 500 + i * 34;
+      s += '<rect x="' + qx + '" y="' + (py - ph) + '" width="6" height="' + ph + '" fill="#0a0f22"/>' +
+        '<circle cx="' + (qx + 3) + '" cy="' + (py - ph - 4) + '" r="' + (3 + i) + '" fill="#ffb340" opacity=".9"/>';
+    }
+    /* the bike, silhouetted in the headlight glow */
+    s += '<path d="M470 408 L800 372 L800 470 L486 448 Z" fill="url(#' + g + 'beam)" opacity=".5"/>';
+    s += '<g stroke="#05070f" fill="none" stroke-linecap="round">' +
+      '<circle cx="338" cy="452" r="42" stroke-width="13"/>' +
+      '<circle cx="486" cy="452" r="42" stroke-width="13"/>' +
+      '<path d="M338 452 L404 392 L452 392 L486 452 M404 392 L428 452 L338 452" stroke-width="12"/>' +
+      '<path d="M452 392 L472 356 L496 362" stroke-width="11"/>' +
+      '<path d="M366 388 L430 384" stroke-width="13"/></g>';
+    s += '<path d="M386 384 q44 -16 74 -4 l-8 18 q-36 -8 -62 2 Z" fill="#05070f"/>';
+    s += '<g stroke="#05070f" stroke-width="17" fill="none" stroke-linecap="round">' +
+      '<path d="M398 376 L376 306"/><path d="M382 318 L448 356"/><path d="M398 376 L438 424 L420 452"/></g>';
+    s += '<circle cx="372" cy="282" r="27" fill="#05070f"/>';
+    s += '<path d="M346 282 a27 27 0 0 1 52 -8 l-52 8 Z" fill="#1d2b4a"/>';
+    s += '<circle cx="492" cy="392" r="13" fill="#ffe3a3"/>';
+    s += '<path d="M300 496 L540 496" stroke="#05070f" stroke-width="9" stroke-linecap="round" opacity=".55"/>';
+  }
+  return open + s + "</svg>";
+}
 
 /* ---------- seeded members (fictional people, real pages) ---------- */
 var MEMBERS = {
@@ -566,10 +840,11 @@ var SEED_REQUESTS_IN = ["ingrid"];
 var PORCH_VISIBILITY = { ana:"friends" };
 
 /* ---------- seeded posts (every author is a person) ---------- */
-/* audience: "everyone" goes to the Forum; "friends" is seen only by
-   the author's friends. The edition is friends' recent posts. */
+/* audience: "everyone" is public in the Forum; "friends" is seen
+   only by the author's friends, in their Friends view and on the
+   author's porch. type: text, picture (plate art), or poll. */
 var POSTS = [
-  /* friends, recent: today's edition */
+  /* friends, recent */
   { id:"p-lila-drive", author:"lila", audience:"everyone", ts:hoursAgo(8),
     body:"Building the definitive night drive list. US-1 south, windows down, 11pm. One track each, no repeats, liquid only. I will start: Etherwood, Begin by Letting Go. Your turn, and yes, I am judging." },
   { id:"p-faith-inbox", author:"faith", audience:"everyone", ts:hoursAgo(12),
@@ -592,8 +867,8 @@ var POSTS = [
     body:"That new Keeno tune does the thing where the piano carries the whole track and the bass just agrees with it. Played it three times in a row in the studio last night instead of finishing my own mix. No regrets. Hospital keeps signing people who understand restraint." },
   { id:"p-pete-cardsound", author:"pete", audience:"everyone", ts:hoursAgo(33),
     body:"Card Sound Road at sunrise yesterday. Empty, cool for once, one heron standing in the road like he owned it, which, fair. Coffee at the Last Chance, home before the heat. If anyone wants the early loop next Sunday, wheels up at 6:30 from the Shell on US-1." },
-  /* Ingrid has asked to be friends; her posts join the edition if George accepts */
-  { id:"p-ingrid-rain", author:"ingrid", audience:"everyone", ts:hoursAgo(10),
+  /* Ingrid has asked to be friends; her posts join the Friends view if George accepts */
+  { id:"p-ingrid-rain", author:"ingrid", audience:"everyone", type:"picture", plate:"porch-rain", ts:hoursAgo(10),
     body:"Florida rain gear truth: nothing keeps you dry in a 4pm August downpour, the goal is drying fast after. Mesh jacket, boots that drain, and a change of socks in a zip bag. I have tested the expensive way so you do not have to." },
   { id:"p-ingrid-sail", author:"ingrid", audience:"friends", ts:hoursAgo(26),
     body:"Took the boat out past the lighthouse this morning, just me and a thermos. No wind worth mentioning and I did not care. Some days the point is only to be out there." },
@@ -610,7 +885,7 @@ var POSTS = [
     body:"Seed swap logistics, since someone has to: I am bringing labeled envelopes, a pencil that works, and a list of who took what last time so nobody ends up with forty tomato starts again. Looking at no one. Looking at everyone." },
   { id:"p-ana-sauce", author:"ana", audience:"everyone", ts:hoursAgo(40),
     body:"Sunday sauce question: do you brown the paste or not? My grandmother would rise from the grave if I skipped it. My brother says it makes no difference. Settling a family argument here." },
-  { id:"p-yusuf-camera", author:"yusuf", audience:"everyone", ts:hoursAgo(44),
+  { id:"p-yusuf-camera", author:"yusuf", audience:"everyone", type:"picture", plate:"skyline", ts:hoursAgo(44),
     body:"I build my shot lists with AI now, mood boards, scout frames, the works. Then I go shoot them for real. Twice this month the generated version was prettier and the real one was better. The camera still wins, but the planning got faster and I will take that trade." },
   { id:"p-tomas-light", author:"tomas", audience:"everyone", ts:hoursAgo(50),
     body:"The streetlight at 87th and 212th is back on. Three weeks of dark and the county fixed it in one morning once Mrs. Alvarez started calling every day. Lesson I keep relearning: the squeaky wheel is a legitimate civic strategy." },
@@ -630,6 +905,35 @@ var POSTS = [
     body:"Neighbor called about a tripping breaker. Third time this month. We found it: a space heater and a hair dryer sharing one tired circuit. Spread the load, people. Your walls are not magic." },
   { id:"p-rosa-cuttings", author:"rosa", audience:"everyone", ts:hoursAgo(161),
     body:"Last call on the cuttings, neighbors. I have monstera, pothos, and more Cuban oregano than any one yard should hold. They are in a bucket by the mailbox on 92nd. Take what you will actually plant. Whatever is left Friday goes to the compost, and the compost does not need more oregano." },
+  /* picture and poll posts, mixed through both streams */
+  { id:"p-sam-beach", author:"sam", audience:"everyone", type:"picture", plate:"beach", ts:hoursAgo(7),
+    body:"Dawn patrol, no kayak today. Just coffee, an empty beach, and the water deciding to be calm. Some mornings you do not need a plan." },
+  { id:"p-pete-poll", author:"pete", audience:"everyone", type:"poll", ts:hoursAgo(9),
+    body:"Sunday loop crew, settle it: wheels up at what time?",
+    poll:{ question:"Sunday loop crew, settle it: wheels up at what time?",
+      options:[{ text:"6:00, dark and cool", votes:3 }, { text:"6:30, the classic", votes:5 },
+               { text:"7:00, civilized", votes:2 }] } },
+  { id:"p-lila-poll", author:"lila", audience:"friends", type:"poll", ts:hoursAgo(11),
+    body:"Friends, the night drive list needs a closer. Last track before home:",
+    poll:{ question:"Friends, the night drive list needs a closer. Last track before home:",
+      options:[{ text:"Etherwood, Begin by Letting Go", votes:2 }, { text:"LSB, Missing You", votes:3 },
+               { text:"Calibre, Grow", votes:2 }, { text:"Bop, Blurred Memories", votes:1 }] } },
+  { id:"p-marisol-sunset", author:"marisol", audience:"friends", type:"picture", plate:"sunset", ts:hoursAgo(13),
+    body:"Took this from the dock behind my sister's place. Nineteen years of hosting and I still stop for this. Friends get the good light first." },
+  { id:"p-rosa-tomatoes", author:"rosa", audience:"friends", type:"picture", plate:"tomatoes", ts:hoursAgo(15),
+    body:"First real harvest off the vines by the fence. The orange ones are not ready and they know it. Friends, come by this week and I will send you home with a bag." },
+  { id:"p-marisol-poll", author:"marisol", audience:"everyone", type:"poll", ts:hoursAgo(17),
+    body:"Mango overflow, official vote. What does the street actually want?",
+    poll:{ question:"Mango overflow, official vote. What does the street actually want?",
+      options:[{ text:"Porch bags, take what you need", votes:6 }, { text:"Mango bread for everyone", votes:4 },
+               { text:"Smoothies on the sidewalk", votes:3 }] } },
+  { id:"p-priya-poll", author:"priya", audience:"everyone", type:"poll", ts:hoursAgo(24),
+    body:"Builders, honest question. What do you reach for first on a new project?",
+    poll:{ question:"Builders, honest question. What do you reach for first on a new project?",
+      options:[{ text:"A written spec, when X do Y", votes:5 }, { text:"A rough prototype by tonight", votes:4 },
+               { text:"Talking to the nine users", votes:3 }] } },
+  { id:"p-pete-nightride", author:"pete", audience:"everyone", type:"picture", plate:"night-ride", ts:hoursAgo(36),
+    body:"Rode home from Henry's after dark with the chain finally right. Empty road, full moon, headlight doing its one job. Night loops hit different." },
   /* friends-only posts from people George is not friends with yet.
      He cannot see these anywhere until they are friends. */
   { id:"p-ana-shift", author:"ana", audience:"friends", ts:hoursAgo(18),
@@ -709,21 +1013,34 @@ var REPLIES = {
   "p-marcus-space": [
     { author:"devon", ts:hoursAgo(49), body:"Space and dynamics. If every bar is the loudest bar, none of them are." }
   ],
+  "p-sam-beach": [
+    { author:"ingrid", ts:hoursAgo(6), body:"Calm water and no plan is the whole religion. Saving you a thermos spot Sunday." }
+  ],
+  "p-pete-poll": [
+    { author:"ingrid", ts:hoursAgo(8), body:"Voted 6:30 like a person with a thermos and a system." },
+    { author:"henry", ts:hoursAgo(7), body:"Any of these work if the chain is checked the night before. That part is not up for a vote." }
+  ],
+  "p-rosa-tomatoes": [
+    { author:"june", ts:hoursAgo(13), body:"Those red ones have my name on them and I will bring bread in trade." }
+  ],
+  "p-lila-poll": [
+    { author:"devon", ts:hoursAgo(9), body:"LSB to close. The drive home should feel like landing, not arriving." }
+  ],
   "p-rosa-cuttings": [
     { author:"june", ts:hoursAgo(150), body:"Took two monstera cuttings, thank you. The oregano I left for braver people." },
     { author:"marisol", ts:hoursAgo(140), body:"Your oregano from last spring now owns my whole side yard. This is not a complaint." }
   ]
 };
 
-/* Strider's private briefing. Not a post. It appears only in
-   George's edition, where only George can see it. */
-var BRIEFING = "Morning, George. Your friends were busy. Lila's night drive list is the thread to read, three strong picks already and she is judging. Marisol has Christmas news she only told friends. Faith's dataset janitor story will make you feel seen. Rosa's plant cuttings expire today if you want any, they are in the Forum. Pete is organizing a sunrise loop for Sunday. Coffee first, though.";
+/* Strider's private briefing. Not a post. It sits at the top of
+   George's Forum, where only George can see it. */
+var BRIEFING = "Morning, George. Lila's night drive list is the thread to read, and she has a poll up for the closer. Pete is letting the Sunday loop vote on wheels-up time. Marisol has Christmas news she only told friends, plus a sunset worth stopping for. Sam posted the beach at dawn. Rosa's plant cuttings expire today if you want any. Coffee first, though.";
 
 /* ---------- state (seed + your overlay, persisted) ---------- */
 var LS_KEY = "porch-v1";
 function freshState() {
   return {
-    read:[], pins:[], replies:{}, posts:[], profile:null, wall:{},
+    pins:[], replies:{}, posts:[], profile:null, wall:{}, pollVotes:{},
     friends:SEED_FRIENDS.slice(), requestsIn:SEED_REQUESTS_IN.slice(), requestsOut:[],
     blocked:[], reports:[], visibility:"open", wallDeleted:[]
   };
@@ -733,7 +1050,11 @@ function freshState() {
 function normalizeState(s) {
   var f = freshState();
   for (var k in f) if (s[k] === undefined) s[k] = f[k];
-  s.posts.forEach(function (p) { if (!p.audience) p.audience = "friends"; });
+  delete s.read; /* older saves carried read state; it is dropped */
+  s.posts.forEach(function (p) {
+    if (!p.audience) p.audience = "friends";
+    if (!p.type) p.type = "text";
+  });
   return s;
 }
 function loadState() {
@@ -744,8 +1065,14 @@ function loadState() {
   } catch (e) { return freshState(); }
 }
 var state = loadState();
+/* Returns false when the device refuses the write (storage full),
+   so composing can say so honestly instead of pretending. */
 function save() {
-  try { if (typeof localStorage !== "undefined") localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  try {
+    if (typeof localStorage === "undefined") return true;
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+    return true;
+  } catch (e) { return false; }
 }
 
 /* ---------- pure helpers (harness-tested) ---------- */
@@ -774,15 +1101,15 @@ function canSeePost(st, post) {
   if (post.audience === "everyone") return true;
   return isFriend(st, post.author);
 }
-var EDITION_WINDOW = 40 * HOUR;
-/* The edition is your friends' morning paper: their recent posts,
-   both audiences, oldest first so it reads like a paper. */
-function buildEdition(st, now) {
+/* The Friends view: your friends' posts, both audiences, newest
+   first, with your own posts alongside. Friends-only posts live
+   here and on the author's porch, nowhere else. */
+function buildFriendsFeed(st, now) {
   now = now || Date.now();
   return allPosts(st).filter(function (p) {
-    return isFriend(st, p.author) && !isBlocked(st, p.author) &&
-      p.ts >= now - EDITION_WINDOW && !isExpired(p, now);
-  }).sort(function (a, b) { return a.ts - b.ts; });
+    return (p.author === "george" || isFriend(st, p.author)) &&
+      !isBlocked(st, p.author) && canSeePost(st, p) && !isExpired(p, now);
+  }).sort(function (a, b) { return b.ts - a.ts; });
 }
 /* The Forum is everyone's public posts, strictly chronological,
    newest first. No ranking, no algorithm, no amplification. */
@@ -819,14 +1146,6 @@ function expiryLabel(post, now) {
   var d = expiryDays(post, now);
   return "expires in " + d + (d === 1 ? " day" : " days");
 }
-function isCaughtUp(st) {
-  var ed = buildEdition(st);
-  return ed.length > 0 && ed.every(function (p) { return st.read.indexOf(p.id) >= 0; });
-}
-function readCount(st) {
-  return buildEdition(st).filter(function (p) { return st.read.indexOf(p.id) >= 0; }).length;
-}
-function markRead(st, id) { if (st.read.indexOf(id) < 0) st.read.push(id); }
 function togglePin(st, id) {
   var i = st.pins.indexOf(id);
   if (i >= 0) st.pins.splice(i, 1); else st.pins.push(id);
@@ -842,10 +1161,78 @@ function addReply(st, postId, body, now) {
   st.replies[postId].push(r);
   return r;
 }
-function addPost(st, body, audience, now) {
-  var p = { id:"u-" + now, author:"george", audience:audience, ts:now, mine:true, body:body };
+function addPost(st, body, audience, now, extra) {
+  var p = { id:"u-" + now, author:"george", audience:audience, ts:now, mine:true,
+    type:"text", body:body };
+  if (extra) {
+    if (extra.type) p.type = extra.type;
+    if (extra.plate) p.plate = extra.plate;
+    if (extra.image) p.image = extra.image;
+    if (extra.poll) p.poll = extra.poll;
+  }
   st.posts.push(p);
   return p;
+}
+/* Polls: a question and two to four options. Tallies are the poll's
+   content, not a scoreboard; there are still no counts on people. */
+function validatePollInput(question, options) {
+  var q = (question || "").trim();
+  var opts = (options || []).map(function (o) { return (o || "").trim(); })
+    .filter(function (o) { return o.length > 0; });
+  if (!q || opts.length < 2 || opts.length > 4) return null;
+  return { question:q, options:opts };
+}
+function createPollPost(st, question, options, audience, now) {
+  var v = validatePollInput(question, options);
+  if (!v) return null;
+  return addPost(st, v.question, audience, now, {
+    type:"poll",
+    poll:{ question:v.question,
+      options:v.options.map(function (t) { return { text:t, votes:0 }; }) }
+  });
+}
+function myVote(st, postId) {
+  var v = st.pollVotes ? st.pollVotes[postId] : undefined;
+  return (typeof v === "number") ? v : null;
+}
+/* Vote once, change it whenever. Your vote lives in your overlay,
+   so seeded tallies stay exactly as seeded. */
+function votePoll(st, postId, optionIndex) {
+  var post = postById(st, postId);
+  if (!post || post.type !== "poll" || !post.poll) return false;
+  if (optionIndex < 0 || optionIndex >= post.poll.options.length) return false;
+  if (!st.pollVotes) st.pollVotes = {};
+  st.pollVotes[postId] = optionIndex;
+  return true;
+}
+function pollResults(st, post) {
+  var mine = myVote(st, post.id);
+  var counts = post.poll.options.map(function (o, i) {
+    return o.votes + (mine === i ? 1 : 0);
+  });
+  var total = counts.reduce(function (a, b) { return a + b; }, 0);
+  var pcts = counts.map(function () { return 0; });
+  if (total > 0) {
+    var raw = counts.map(function (c) { return c / total * 100; });
+    pcts = raw.map(function (r) { return Math.floor(r); });
+    var left = 100 - pcts.reduce(function (a, b) { return a + b; }, 0);
+    var order = raw.map(function (r, i) { return [r - pcts[i], i]; })
+      .sort(function (a, b) { return b[0] - a[0]; });
+    for (var i = 0; i < left; i++) pcts[order[i % order.length][1]]++;
+  }
+  return {
+    total:total, mine:mine,
+    options:post.poll.options.map(function (o, i) {
+      return { text:o.text, count:counts[i], pct:pcts[i] };
+    })
+  };
+}
+/* Device photos are downscaled before they are stored, so a picture
+   post stays small enough for on-device storage. */
+function downscaleDimensions(w, h, max) {
+  if (!w || !h) return [max, max];
+  var scale = Math.min(1, max / Math.max(w, h));
+  return [Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale))];
 }
 /* friends: request and accept, mutual or nothing */
 function sendRequest(st, id) {
@@ -975,14 +1362,20 @@ function songLink(song) {
 }
 
 /* ---------- rendering ---------- */
-var view = "edition";       // edition | forum | friends | porch | profile | safety
-var activeTab = "edition";
+var view = "forum";         // forum | friends | porch | profile | safety
+var activeTab = "forum";
+var forumView = "everyone"; // everyone | friends
 var openProfileId = null;
 var navStack = [];          // where Back returns to
 var openThreads = {};       // postId -> true
 var findQuery = "";
 var postNote = "";          // transient truthful note after composing or acting
 var composeAudience = "everyone";
+var composeType = "text";   // text | picture | poll
+var composePlate = null;    // chosen built-in plate id
+var composeImage = null;    // chosen device photo, downscaled data URL
+var composeError = "";      // honest compose problem, shown in the card
+var composeDraft = { text:"", caption:"", question:"", options:["", ""] };
 var editing = false;        // Your Porch edit mode
 var reportFor = null;       // { kind:"post"|"person", id, author }
 var joinStep = -1;          // joining preview: -1 closed, 0..3 steps
@@ -1040,19 +1433,52 @@ function audienceChip(post) {
     ? '<span class="chip audF">Friends only</span>'
     : '<span class="chip">Everyone</span>';
 }
+function pictureHTML(post) {
+  var html = '<div class="postPicture">';
+  if (post.image) {
+    html += '<img class="postImg" src="' + post.image + '" alt="' +
+      esc(post.body || ("Photo posted by " + MEMBERS[post.author].name)) + '">';
+  } else {
+    html += plateSVG(post.plate);
+  }
+  html += "</div>";
+  if (post.body) html += '<div class="picCaption">' + esc(post.body) + "</div>";
+  return html;
+}
+function pollHTML(post) {
+  var res = pollResults(state, post);
+  var html = '<div class="pollQ">' + esc(post.poll.question) + "</div>";
+  res.options.forEach(function (o, i) {
+    var voted = res.mine !== null;
+    html += '<button class="pollOpt' + (res.mine === i ? " mine" : "") +
+      '" data-action="vote-poll" data-id="' + post.id + '" data-option="' + i + '">';
+    if (voted) html += '<span class="pollFill" style="width:' + o.pct + '%"></span>';
+    html += '<span class="pollRow"><span class="pollText">' + esc(o.text) + "</span>";
+    if (voted) html += '<span class="pollPct">' + o.pct + "%</span>";
+    html += "</span></button>";
+  });
+  if (res.mine !== null) {
+    html += '<div class="pollMeta">' + res.total + (res.total === 1 ? " vote" : " votes") +
+      " · you voted for <b>" + esc(res.options[res.mine].text) +
+      "</b>. Tap another option to change your vote.</div>";
+  } else {
+    html += '<div class="pollMeta">Tap an option to vote. Results show after you vote.</div>';
+  }
+  return html;
+}
 function postCard(post, opts) {
   opts = opts || {};
   var now = Date.now();
   var authorProfile = profileOf(state, post.author);
-  var isRead = state.read.indexOf(post.id) >= 0;
   var pinned = state.pins.indexOf(post.id) >= 0;
   var exp = expiryLabel(post, now);
-  var html = '<article class="card' + (opts.edition && isRead ? " read" : "") +
-    '" style="border-left:4px solid ' + authorProfile.accent + '">';
+  var html = '<article class="card" style="border-left:4px solid ' + authorProfile.accent + '">';
   html += '<div class="pHead">' + avatar(post.author, true) + "<div>" +
     "<div>" + nameLink(post.author) + "</div>" +
     '<div class="pMeta">' + relTime(post.ts, now) + "</div></div></div>";
-  html += '<div class="pBody">' + esc(post.body) + "</div>";
+  if (post.type === "picture") html += pictureHTML(post);
+  else if (post.type === "poll" && post.poll) html += pollHTML(post);
+  else html += '<div class="pBody">' + esc(post.body) + "</div>";
   html += '<div class="pFoot">';
   html += audienceChip(post);
   if (opts.pinned && exp === "expired") html += '<span class="chip">kept on your shelf</span>';
@@ -1061,10 +1487,6 @@ function postCard(post, opts) {
   html += '<button class="act" data-action="toggle-thread" data-id="' + post.id + '">Reply</button>';
   html += '<button class="act' + (pinned ? " on" : "") + '" data-action="pin" data-id="' + post.id + '">' +
     (pinned ? "Pinned" : "Pin") + "</button>";
-  if (opts.edition) {
-    html += '<button class="act' + (isRead ? " on" : "") + '" data-action="mark-read" data-id="' + post.id + '">' +
-      (isRead ? "Read" : "Mark read") + "</button>";
-  }
   if (post.author !== "george") {
     html += '<button class="act quiet" data-action="report-open" data-kind="post" data-id="' +
       post.id + '" data-author="' + post.author + '">Report</button>';
@@ -1079,18 +1501,65 @@ function postCard(post, opts) {
   return html;
 }
 
-/* Compose with an audience choice, explained in plain words. */
+/* Compose: text, a picture, or a poll, with an audience choice
+   explained in plain words. The draft survives re-renders, so
+   switching type or audience never eats what George typed. */
 function composeHTML(context) {
   var everyone = composeAudience === "everyone";
-  var html = '<div class="card composeCard"><div class="cTitle">Write something</div>';
-  html += '<textarea id="compose-' + context + '" rows="3" placeholder="Say it like yourself."></textarea>';
+  var html = '<div class="card composeCard"><div class="cTitle">Post something</div>';
+  html += '<div class="typeRow">' +
+    ["text", "picture", "poll"].map(function (t) {
+      var label = t === "text" ? "Text" : (t === "picture" ? "Picture" : "Poll");
+      return '<button class="typeBtn' + (composeType === t ? " sel" : "") +
+        '" data-action="set-compose-type" data-id="' + t + '">' + label + "</button>";
+    }).join("") + "</div>";
+  if (composeError) html += '<div class="composeError">' + esc(composeError) + "</div>";
+  if (composeType === "text") {
+    html += '<textarea id="compose-text" data-compose="text" rows="3" placeholder="Say it like yourself.">' +
+      esc(composeDraft.text) + "</textarea>";
+  } else if (composeType === "picture") {
+    if (composeImage) {
+      html += '<div class="composePreview"><img src="' + composeImage + '" alt="Your chosen photo"></div>';
+    } else if (composePlate) {
+      html += '<div class="composePreview">' + plateSVG(composePlate) + "</div>";
+    }
+    html += '<div class="plateGrid">';
+    PLATES.forEach(function (pl) {
+      html += '<div><button class="plateThumb' + (composePlate === pl.id && !composeImage ? " sel" : "") +
+        '" data-action="set-plate" data-id="' + pl.id + '" aria-label="' + esc(pl.name) + '">' +
+        plateSVG(pl.id) + '</button><div class="plateName">' + esc(pl.name) + "</div></div>";
+    });
+    html += "</div>";
+    html += '<label class="filePick" for="compose-file">Choose a photo from your device</label>' +
+      '<input type="file" id="compose-file" accept="image/*" style="display:none">';
+    html += '<textarea id="compose-caption" data-compose="caption" rows="2" placeholder="Caption, if you want one.">' +
+      esc(composeDraft.caption) + "</textarea>";
+  } else {
+    html += '<input type="text" id="compose-question" data-compose="question" placeholder="Ask a real question." value="' +
+      esc(composeDraft.question) + '" style="margin-bottom:8px">';
+    composeDraft.options.forEach(function (opt, i) {
+      html += '<div class="pollFieldRow">' +
+        '<input type="text" data-compose-option="' + i + '" placeholder="Option ' + (i + 1) +
+        '" value="' + esc(opt) + '">';
+      if (composeDraft.options.length > 2) {
+        html += '<button class="act quiet" data-action="poll-remove-option" data-id="' + i +
+          '" aria-label="Remove option ' + (i + 1) + '">Remove</button>';
+      }
+      html += "</div>";
+    });
+    if (composeDraft.options.length < 4) {
+      html += '<button class="act" data-action="poll-add-option">Add an option</button>';
+    }
+    html += '<div class="audExplain" style="margin-top:8px">Two to four options. People vote once, ' +
+      "see the results, and can change their vote. The poll expires in 7 days like every post.</div>";
+  }
   html += '<div class="audRow">' +
     '<button class="audBtn' + (everyone ? " sel" : "") + '" data-action="set-audience" data-id="everyone">Everyone</button>' +
     '<button class="audBtn' + (!everyone ? " sel" : "") + '" data-action="set-audience" data-id="friends">Friends only</button>' +
     "</div>";
   html += '<div class="audExplain">' + (everyone
     ? "Everyone on Porch can see this in the Forum, in chronological order with everything else."
-    : "Only your friends can see this. It will not appear in the Forum. Your friends will see it in their editions.") +
+    : "Only your friends can see this, in the Friends view of their Forum and on your porch. It will not appear in the Everyone view.") +
     "</div>";
   html += '<div class="composeRow"><span class="spacer"></span>' +
     '<button class="send" data-action="compose" data-id="' + context + '">Post</button></div>';
@@ -1101,60 +1570,39 @@ function noteHTML() {
   return postNote ? '<div class="postNote">' + esc(postNote) + "</div>" : "";
 }
 
-function renderEdition() {
-  var ed = buildEdition(state);
-  var read = readCount(state);
-  var d = new Date();
-  var dateStr = d.toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric", year:"numeric" });
-  var html = '<div class="masthead"><div class="kicker">Porch · social media that ends</div>' +
-    "<h1>The Porch Edition</h1>" +
-    '<div class="dateline">' + dateStr + " · your friends' morning paper</div></div>" +
-    '<hr class="rule">';
-  html += '<section class="briefing"><div class="who">Strider · George\'s agent</div>' +
+/* Strider's briefing is a private threshold card at the top of the
+   Forum. It is not a post, has no thread, and nobody else sees it. */
+function briefingHTML() {
+  return '<section class="briefing"><div class="who">Strider · George\'s agent</div>' +
     '<div class="priv">Strider\'s briefing for you. Only you see this. Nobody else can tell Strider is connected.</div>' +
     "<p>" + esc(BRIEFING) + "</p></section>";
-  html += noteHTML();
-  var pct = ed.length ? Math.round(read / ed.length * 100) : 100;
-  html += '<div class="progressWrap"><div class="progressTrack"><div class="progressFill" style="width:' + pct + '%"></div></div>' +
-    '<div class="progressText">' + read + " of " + ed.length + " read</div></div>";
-  html += composeHTML("edition");
-  if (!ed.length) {
-    html += '<div class="endCard"><div class="big">A quiet edition.</div>' +
-      "<p>Your friends have not posted since yesterday. The Forum is awake if you want company.</p></div>";
-  } else {
-    ed.forEach(function (p) { html += postCard(p, { edition:true }); });
-    var remaining = ed.length - read;
-    if (isCaughtUp(state)) {
-      html += '<div class="endCard"><div class="big">You\'re caught up.</div>' +
-        "<p>That was the whole edition. Next edition tomorrow at 7 AM. Go enjoy the evening.</p></div>";
-    } else {
-      html += '<div class="endCard"><div class="big">' + remaining + (remaining === 1 ? " post" : " posts") + " to go.</div>" +
-        "<p>When they are read, you are caught up, and Porch will say so.</p></div>";
-    }
-    html += '<div class="quietLine">That\'s the whole edition. It ends on purpose.</div>';
-  }
-  if (state.posts.length) {
-    html += '<div class="secHead">From your porch</div>' +
-      '<div class="emptyNote">What you wrote. Friends-only posts reach your friends in their editions and live on your porch. Everyone posts are in the Forum too.</div>';
-    state.posts.slice().reverse().forEach(function (p) { html += postCard(p, {}); });
-  }
-  return html;
 }
-
 function renderForum() {
-  var html = '<div class="masthead"><div class="kicker">Everyone, in order</div>' +
+  var friendsView = forumView === "friends";
+  var html = '<div class="masthead"><div class="kicker">Porch · social media that ends</div>' +
     "<h1>The Forum</h1>" +
-    '<div class="dateline">Every public post, newest first. No ranking, no algorithm, nothing amplified.<br>' +
-    "Posts expire after 7 days, so the square stays current.</div></div><hr class=\"rule\">";
+    '<div class="dateline">' + (friendsView
+      ? "Your friends' posts, both audiences, newest first.<br>Friends-only posts live here and on the author's porch."
+      : "Every public post, newest first. No ranking, no algorithm, nothing amplified.<br>Posts expire after 7 days, so the square stays current.") +
+    '</div></div><hr class="rule">';
+  html += briefingHTML();
   html += noteHTML();
+  html += '<div class="audRow viewToggle">' +
+    '<button class="audBtn' + (!friendsView ? " sel" : "") + '" data-action="set-forum-view" data-id="everyone">Everyone</button>' +
+    '<button class="audBtn' + (friendsView ? " sel" : "") + '" data-action="set-forum-view" data-id="friends">Friends</button>' +
+    "</div>";
   html += composeHTML("forum");
-  var posts = buildForum(state);
+  var posts = friendsView ? buildFriendsFeed(state) : buildForum(state);
   if (!posts.length) {
-    html += '<div class="emptyNote">The square is quiet right now. Your post could be the one that starts the day.</div>';
+    html += '<div class="emptyNote">' + (friendsView
+      ? "Your friends have been quiet. Their posts, public and friends-only, will gather here."
+      : "The square is quiet right now. Your post could be the one that starts the day.") + "</div>";
   }
   posts.forEach(function (p) { html += postCard(p, {}); });
-  html += '<div class="quietLine">That is everything public, in the order it was written.<br>' +
-    "Friends-only posts never appear here.</div>";
+  html += '<div class="quietLine">' + (friendsView
+    ? "That is everything from your friends, in the order it was written.<br>Older than a week is gone, on purpose."
+    : "That is everything public. Friends-only posts never appear here.<br>Older than a week is gone, on purpose.") +
+    "</div>";
   return html;
 }
 
@@ -1313,13 +1761,13 @@ function profileControlsHTML(id) {
 }
 function renderProfile() {
   var id = openProfileId;
-  if (!id || !MEMBERS[id]) return renderEdition();
+  if (!id || !MEMBERS[id]) return renderForum();
   var html = '<button class="backBtn" data-action="back">&larr; Back</button>';
   html += noteHTML();
   if (isBlocked(state, id)) {
     html += '<div class="card gateCard"><div class="big">You blocked ' + esc(MEMBERS[id].name) + ".</div>" +
       "<p>Block is absolute. They cannot see your porch or your posts, and you will not see theirs, " +
-      "in the Forum, in your edition, or anywhere else. They are not told.</p>" +
+      "in the Forum, in the Friends view, or anywhere else. They are not told.</p>" +
       '<button class="act" data-action="unblock" data-id="' + id + '">Unblock</button></div>';
     return html;
   }
@@ -1396,8 +1844,8 @@ function howPorchWorksHTML() {
     "<p><b>Your porch is home base.</b> Everyone has one, decorated their way: theme, banner, mood, song on repeat, a wall friends write on. Identity lives here, not in a tally.</p>" +
     "<p><b>Friends are mutual.</b> Request and accept, both ways or not at all. Porch does not count your friends, show the number to anyone, or rank people against each other.</p>" +
     "<p><b>The Forum is the town square.</b> Every public post, strictly chronological, newest first. No ranking and no algorithm, so a post can be seen by everyone but cannot be amplified. It scrolls away and expires like everything else.</p>" +
-    "<p><b>Every post chooses its audience.</b> Everyone puts it in the Forum. Friends only keeps it between you and your friends, in their editions and on your porch. Two choices, plain words, made when you write.</p>" +
-    "<p><b>The edition is your friends' morning paper.</b> Once a day, one finite edition of what your friends wrote. When you finish it, you are caught up, and Porch says so. There is no infinite scroll and nothing to refresh.</p>" +
+    "<p><b>Every post chooses its audience.</b> Everyone puts it in the Forum for the whole square. Friends only keeps it between you and your friends, in the Friends view of their Forum and on your porch. Two choices, plain words, made when you write. Text, a picture, or a poll, same choice either way.</p>" +
+    "<p><b>The Forum ends.</b> Chronological, newest first, no infinite scroll and nothing to refresh. Scroll to the bottom and Porch tells you that is everything. Then you go live your day.</p>" +
     "<p><b>No metrics exist.</b> No tallies of any kind, no counts, no scores, not even private ones. Replies are the only signal, and they are words from people.</p>" +
     "<p><b>No private messages.</b> Talk happens on walls, in threads, and in friends-only posts, where it is visible to the people it concerns. Harassment has nowhere private to hide.</p>" +
     "<p><b>Block is absolute, and there is no location.</b> Block someone and you vanish from each other completely. Porch collects no location, ever, so there is nothing to stalk with.</p>" +
@@ -1405,7 +1853,7 @@ function howPorchWorksHTML() {
     "<p><b>Agents are invisible here.</b> Connect your agent if you want. It reads for you and briefs you privately, and nobody else can tell it is there. It cannot post or reply. Every post here is a person writing. Porch cannot stop someone pasting words their agent drafted, and does not pretend to. The porch is simply built for people.</p>" +
     "<p><b>Accounts are built to be hard to steal.</b> Email and a passkey to join, no password anywhere. A phone number is used for vouching, so a vouch means something. The safety page explains the whole design.</p>" +
     "<p><b>No ads.</b> Members pay a small flat fee and own the place. Your attention is not the product.</p>" +
-    "<p><b>Leave anytime.</b> Export everything, delete your account, take your posts and go. A network that cannot hold you hostage has to earn you every edition.</p>" +
+    "<p><b>Leave anytime.</b> Export everything, delete your account, take your posts and go. A network that cannot hold you hostage has to earn you every day.</p>" +
     "</div>";
 }
 function renderPorch() {
@@ -1426,7 +1874,7 @@ function renderPorch() {
   if (!pinned.length) html += '<div class="emptyNote">Nothing pinned yet. Posts expire after 7 days; pinning is how you keep one.</div>';
   pinned.forEach(function (p) { html += postCard(p, { pinned:true }); });
   html += '<div class="secHead">Your posts</div>';
-  if (!state.posts.length) html += '<div class="emptyNote">Nothing written yet. The Forum and your edition both take posts, with an audience choice.</div>';
+  if (!state.posts.length) html += '<div class="emptyNote">Nothing written yet. The Forum takes text, pictures, and polls, each with an audience choice.</div>';
   state.posts.slice().reverse().forEach(function (p) { html += postCard(p, {}); });
   html += '<div class="card safetyCard"><h3>Accounts and safety</h3>' +
     "<p>How joining works, why there are no passwords to steal, what a phone number is for, " +
@@ -1501,8 +1949,8 @@ function renderSafety() {
     "<p><b>Little data, little to lose.</b> Porch collects only what the account needs. No location, " +
     "no tracking, no ad profile. The less a place holds about you, the less a break-in can take.</p></div>";
   html += '<div class="card safetyCard"><h3>Safety by design</h3>' +
-    "<p><b>Block is absolute.</b> Block someone and you vanish from each other everywhere: forum, " +
-    "edition, porches, walls. No loopholes, and they are not told.</p>" +
+    "<p><b>Block is absolute.</b> Block someone and you vanish from each other everywhere: the Forum, " +
+    "the Friends view, porches, walls. No loopholes, and they are not told.</p>" +
     "<p><b>No private messages.</b> Talk happens on walls, in threads, and in friends-only posts. " +
     "Harassment has nowhere private to hide, and what is said can be reported with context.</p>" +
     "<p><b>Your porch, your gate.</b> Open to everyone, or friends only. Your choice, one tap, " +
@@ -1549,15 +1997,14 @@ function render(keepScroll) {
   if (!el) return;
   var y = keepScroll ? el.scrollTop : 0;
   var html;
-  if (view === "edition") html = renderEdition();
-  else if (view === "forum") html = renderForum();
+  if (view === "forum") html = renderForum();
   else if (view === "friends") html = renderFriends();
   else if (view === "profile") html = renderProfile();
   else if (view === "safety") html = renderSafety();
   else html = renderPorch();
   el.innerHTML = html;
   el.scrollTop = y;
-  ["edition", "forum", "friends", "porch"].forEach(function (t) {
+  ["forum", "friends", "porch"].forEach(function (t) {
     var b = document.getElementById("tab-" + t);
     if (b && b.classList) b.classList.toggle("on", activeTab === t);
   });
@@ -1596,7 +2043,7 @@ function onAction(action, id, el) {
   else if (action === "back") {
     var prev = navStack.pop();
     if (prev) { view = prev.view; openProfileId = prev.profileId; }
-    else view = "edition";
+    else view = "forum";
     clearTransient();
     render();
   }
@@ -1605,7 +2052,6 @@ function onAction(action, id, el) {
     view = "safety"; activeTab = "porch"; clearTransient();
     render();
   }
-  else if (action === "mark-read") { markRead(state, id); save(); render(true); }
   else if (action === "pin") { togglePin(state, id); save(); render(true); }
   else if (action === "toggle-thread") { openThreads[id] = !openThreads[id]; render(true); }
   else if (action === "send-reply") {
@@ -1613,18 +2059,60 @@ function onAction(action, id, el) {
     var body = ta && ta.value ? ta.value.trim() : "";
     if (body) { addReply(state, id, body, Date.now()); save(); render(true); }
   }
-  else if (action === "set-audience") { composeAudience = id; render(true); }
+  else if (action === "set-forum-view") { forumView = id; clearTransient(); render(); }
+  else if (action === "set-audience") { composeAudience = id; composeError = ""; render(true); }
+  else if (action === "set-compose-type") { composeType = id; composeError = ""; render(true); }
+  else if (action === "set-plate") { composePlate = id; composeImage = null; composeError = ""; render(true); }
+  else if (action === "poll-add-option") {
+    if (composeDraft.options.length < 4) composeDraft.options.push("");
+    render(true);
+  }
+  else if (action === "poll-remove-option") {
+    if (composeDraft.options.length > 2) composeDraft.options.splice(Number(id), 1);
+    render(true);
+  }
+  else if (action === "vote-poll") {
+    if (votePoll(state, id, Number(el.getAttribute("data-option")))) save();
+    render(true);
+  }
   else if (action === "compose") {
-    var box = document.getElementById("compose-" + id);
-    var text = box && box.value ? box.value.trim() : "";
-    if (text) {
-      addPost(state, text, composeAudience, Date.now());
-      save();
-      postNote = composeAudience === "everyone"
-        ? "Posted to the Forum. Everyone on Porch can see it, in chronological order."
-        : "Posted for your friends only. It is not in the Forum. Your friends will see it in their editions, and it lives on your porch.";
-      render(true);
+    var now = Date.now(), posted = null;
+    if (composeType === "text") {
+      var text = composeDraft.text.trim();
+      if (!text) composeError = "Write something first, then post it.";
+      else posted = addPost(state, text, composeAudience, now);
+    } else if (composeType === "picture") {
+      if (!composeImage && !composePlate) {
+        composeError = "Choose a photo from your device, or pick one of the plates first.";
+      } else {
+        posted = addPost(state, composeDraft.caption.trim(), composeAudience, now,
+          composeImage ? { type:"picture", image:composeImage }
+                       : { type:"picture", plate:composePlate });
+      }
+    } else {
+      posted = createPollPost(state, composeDraft.question, composeDraft.options,
+        composeAudience, now);
+      if (!posted) composeError = "A poll needs a question and at least two options.";
     }
+    if (posted) {
+      if (!save()) {
+        /* The device refused the write, most likely a big photo.
+           Roll the post back and say so plainly. */
+        state.posts = state.posts.filter(function (p) { return p.id !== posted.id; });
+        composeError = "That was too large for this device's storage, so it was not posted. " +
+          "Try a smaller photo, or one of the plates.";
+        postNote = "";
+      } else {
+        composeError = "";
+        composeDraft = { text:"", caption:"", question:"", options:["", ""] };
+        composePlate = null; composeImage = null;
+        forumView = composeAudience === "friends" ? "friends" : "everyone";
+        postNote = composeAudience === "everyone"
+          ? "Posted to the Forum. Everyone on Porch can see it, in chronological order."
+          : "Posted for your friends only. It is not in the Everyone view. Your friends will see it in their Friends view, and it lives on your porch.";
+      }
+    }
+    render(true);
   }
   else if (action === "wall-send") {
     var wb = document.getElementById("wall-box");
@@ -1649,7 +2137,7 @@ function onAction(action, id, el) {
   else if (action === "accept-request") {
     if (acceptRequest(state, id)) {
       save();
-      postNote = MEMBERS[id].name + " is now your friend. Their recent posts join your edition, and your friends-only posts are open to them.";
+      postNote = MEMBERS[id].name + " is now your friend. Their posts join your Friends view, and your friends-only posts are open to them.";
     }
     render(true);
   }
@@ -1739,10 +2227,59 @@ function onAction(action, id, el) {
     try { if (typeof localStorage !== "undefined") localStorage.removeItem(LS_KEY); } catch (e) {}
     state = freshState(); openThreads = {}; editing = false; navStack = [];
     joinStep = -1; findQuery = ""; composeAudience = "everyone";
+    composeType = "text"; composePlate = null; composeImage = null; composeError = "";
+    composeDraft = { text:"", caption:"", question:"", options:["", ""] };
+    forumView = "everyone";
     clearTransient();
-    view = "edition"; activeTab = "edition";
+    view = "forum"; activeTab = "forum";
     if (typeof location !== "undefined" && location.reload) location.reload(); else render();
   }
+}
+
+/* A chosen photo is downscaled on the device before it is stored.
+   Nothing is uploaded anywhere; this prototype has no server. */
+function handlePhotoFile(file) {
+  if (!file || typeof FileReader === "undefined" || typeof Image === "undefined") {
+    composeError = "This browser could not read that photo. The plates still work.";
+    render(true);
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var dims = downscaleDimensions(img.naturalWidth, img.naturalHeight, 1200);
+        var canvas = document.createElement("canvas");
+        canvas.width = dims[0]; canvas.height = dims[1];
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#191c15"; ctx.fillRect(0, 0, dims[0], dims[1]);
+        ctx.drawImage(img, 0, 0, dims[0], dims[1]);
+        var url = canvas.toDataURL("image/jpeg", 0.82);
+        if (url.length > 1400000) {
+          var dims2 = downscaleDimensions(img.naturalWidth, img.naturalHeight, 900);
+          canvas.width = dims2[0]; canvas.height = dims2[1];
+          ctx.fillStyle = "#191c15"; ctx.fillRect(0, 0, dims2[0], dims2[1]);
+          ctx.drawImage(img, 0, 0, dims2[0], dims2[1]);
+          url = canvas.toDataURL("image/jpeg", 0.72);
+        }
+        composeImage = url; composePlate = null; composeError = "";
+      } catch (e) {
+        composeError = "That photo could not be prepared on this device. Try another, or a plate.";
+      }
+      render(true);
+    };
+    img.onerror = function () {
+      composeError = "That file did not read as a photo. Try another, or a plate.";
+      render(true);
+    };
+    img.src = reader.result;
+  };
+  reader.onerror = function () {
+    composeError = "That photo could not be read. Try another, or a plate.";
+    render(true);
+  };
+  reader.readAsDataURL(file);
 }
 
 if (typeof document !== "undefined" && document.addEventListener) {
@@ -1752,9 +2289,20 @@ if (typeof document !== "undefined" && document.addEventListener) {
     if (!t) return;
     onAction(t.getAttribute("data-action"), t.getAttribute("data-id"), t);
   });
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t && t.id === "compose-file" && t.files && t.files[0]) handlePhotoFile(t.files[0]);
+  });
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (!t || !t.getAttribute) return;
+    var draftField = t.getAttribute("data-compose");
+    if (draftField) { composeDraft[draftField] = t.value; return; }
+    var optIndex = t.getAttribute("data-compose-option");
+    if (optIndex !== null && optIndex !== undefined) {
+      composeDraft.options[Number(optIndex)] = t.value;
+      return;
+    }
     var field = t.getAttribute("data-field");
     if (!field) return;
     if (field === "mood" || field === "about") {
