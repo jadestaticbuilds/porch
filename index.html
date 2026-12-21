@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Porch · Social media that ends</title>
+<meta name="description" content="A daily edition from your rooms. No metrics, no ads, no endless feed.">
+<script data-goatcounter="https://georgestriderbuilds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { height:100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #191c15;
+    background-image: radial-gradient(120% 70% at 50% 0%, #2a2f1e 0%, #191c15 55%, #12140f 100%);
+    background-attachment: fixed;
+    color: #f3e9d7;
+    height: 100dvh;
+    -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+    overflow: hidden;
+  }
+  textarea, input { -webkit-user-select:text; user-select:text; }
+  #app { max-width:560px; margin:0 auto; height:100dvh; display:flex; flex-direction:column; position:relative; }
+  #view { flex:1; overflow-y:auto; padding: 18px 16px 24px; animation: fade .25s ease; }
+  @keyframes fade { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform:none; } }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+
+  /* masthead */
+  .masthead { text-align:center; padding: 10px 0 4px; }
+  .masthead .kicker { font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:#b8a98f; }
+  .masthead h1 { font-family:Georgia, "Times New Roman", serif; font-size:31px; font-weight:700; letter-spacing:.01em; margin:4px 0 2px; }
+  .masthead .dateline { font-size:12.5px; color:#cbbfa3; }
+  .rule { border:none; border-top:1px solid rgba(243,233,215,.22); border-bottom:3px double rgba(243,233,215,.22); height:5px; margin:12px 0; }
+
+  /* briefing */
+  .briefing {
+    background: linear-gradient(160deg, rgba(61,255,158,.09), rgba(61,255,158,.03));
+    border:1px solid rgba(61,255,158,.35); border-radius:16px; padding:14px 16px; margin-bottom:18px;
+  }
+  .briefing .who { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#3dff9e; font-weight:700; }
+  .briefing .priv { font-size:11px; color:#b8a98f; margin:2px 0 8px; }
+  .briefing p { font-size:14.5px; line-height:1.55; }
+
+  /* progress */
+  .progressWrap { margin: 2px 0 16px; }
+  .progressTrack { height:4px; border-radius:99px; background:rgba(243,233,215,.14); overflow:hidden; }
+  .progressFill { height:100%; background:#3dff9e; border-radius:99px; transition:width .35s ease; }
+  .progressText { font-size:11.5px; color:#b8a98f; margin-top:6px; letter-spacing:.06em; text-align:center; }
+
+  .roomHead { margin: 22px 0 10px; }
+  .roomHead h2 { font-family:Georgia, "Times New Roman", serif; font-size:19px; }
+  .roomHead .purpose { font-size:12.5px; color:#b8a98f; margin-top:2px; line-height:1.45; }
+
+  .card {
+    background: rgba(243,233,215,.045); border:1px solid rgba(243,233,215,.1);
+    border-radius:16px; padding:14px 16px; margin-bottom:12px;
+  }
+  .card.read { opacity:.62; }
+  .pHead { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .avatar {
+    width:36px; height:36px; border-radius:50%; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:800; color:#191c15; letter-spacing:.02em;
+  }
+  .pName { font-weight:700; font-size:14.5px; line-height:1.25; }
+  .pMeta { font-size:11.5px; color:#b8a98f; line-height:1.35; }
+  .pBody { font-size:15px; line-height:1.58; white-space:pre-wrap; }
+  .pFoot { display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .chip {
+    font-size:11px; color:#cbbfa3; border:1px solid rgba(243,233,215,.2);
+    padding:3px 9px; border-radius:99px; letter-spacing:.03em;
+  }
+  .chip.soon { color:#ffb340; border-color:rgba(255,179,64,.5); }
+  .chip.tomorrow { color:#3dff9e; border-color:rgba(61,255,158,.45); }
+  .spacer { flex:1; }
+  button.act {
+    background:none; border:1px solid rgba(243,233,215,.28); color:#f3e9d7;
+    border-radius:99px; padding:6px 13px; font-size:12.5px; font-weight:700; cursor:pointer;
+  }
+  button.act.on { background:#3dff9e; color:#10240f; border-color:#3dff9e; }
+  button.act:active { transform:scale(.96); }
+
+  .thread { margin-top:12px; border-top:1px solid rgba(243,233,215,.1); padding-top:10px; display:none; }
+  .thread.open { display:block; }
+  .reply { display:flex; gap:9px; margin-bottom:10px; }
+  .reply .avatar { width:28px; height:28px; font-size:11px; }
+  .reply .rBody { font-size:14px; line-height:1.5; }
+  .reply .rName { font-weight:700; font-size:13px; }
+  .reply .rMeta { font-size:11px; color:#b8a98f; }
+  .noReplies { font-size:13px; color:#b8a98f; margin-bottom:10px; }
+  .composeRow { display:flex; gap:8px; align-items:flex-end; }
+  textarea, input[type="text"] {
+    flex:1; background:rgba(0,0,0,.28); border:1px solid rgba(243,233,215,.22); color:#f3e9d7;
+    border-radius:12px; padding:10px 12px; font-size:14.5px; font-family:inherit; resize:vertical;
+  }
+  textarea:focus, input:focus { outline:1px solid rgba(61,255,158,.6); }
+  button.send {
+    background:#3dff9e; color:#10240f; border:none; border-radius:12px;
+    padding:11px 16px; font-size:13.5px; font-weight:800; cursor:pointer; flex:0 0 auto;
+  }
+
+  .endCard { text-align:center; padding:26px 18px 8px; }
+  .endCard .big { font-family:Georgia, "Times New Roman", serif; font-size:21px; margin-bottom:6px; }
+  .endCard p { font-size:13.5px; color:#cbbfa3; line-height:1.55; }
+  .quietLine { text-align:center; font-size:12px; color:#8f8268; margin-top:14px; letter-spacing:.05em; }
+
+  /* rooms + directory */
+  .roomCard { cursor:pointer; }
+  .roomCard h3 { font-family:Georgia, "Times New Roman", serif; font-size:17.5px; margin-bottom:3px; }
+  .roomCard .purpose { font-size:13px; color:#cbbfa3; line-height:1.5; }
+  .roomCard .meta { font-size:11.5px; color:#b8a98f; margin-top:8px; letter-spacing:.04em; }
+  .catHead { font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#b8a98f; margin:20px 0 10px; }
+  .memberRow { display:flex; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid rgba(243,233,215,.07); }
+  .memberRow:last-child { border-bottom:none; }
+  .memberRow .avatar { width:32px; height:32px; font-size:12px; }
+  .memberRow .bio { font-size:12.5px; color:#b8a98f; line-height:1.4; }
+  .backBtn { background:none; border:none; color:#3dff9e; font-size:14px; font-weight:700; cursor:pointer; padding:2px 0 10px; }
+  .dangerBtn { background:none; border:1px solid rgba(255,120,100,.45); color:#ff9d8a; border-radius:99px; padding:8px 16px; font-size:13px; font-weight:700; cursor:pointer; }
+
+  /* shelf */
+  .profile { text-align:center; padding:8px 0 4px; }
+  .profile .avatar { width:64px; height:64px; font-size:22px; margin:0 auto 10px; }
+  .profile h2 { font-family:Georgia, "Times New Roman", serif; font-size:23px; }
+  .badge {
+    display:inline-block; font-size:11px; font-weight:800; letter-spacing:.1em; color:#10240f;
+    background:#3dff9e; border-radius:99px; padding:3px 11px; margin-top:8px; text-transform:uppercase;
+  }
+  .profile .sub { font-size:13px; color:#cbbfa3; margin-top:8px; line-height:1.55; }
+  .howto p { font-size:14px; line-height:1.62; margin-bottom:10px; }
+  .howto b { color:#fff6e3; }
+  .secHead { font-family:Georgia, "Times New Roman", serif; font-size:18px; margin:24px 0 10px; }
+  .emptyNote { font-size:13.5px; color:#b8a98f; line-height:1.55; padding:4px 0 8px; }
+
+  /* tab bar */
+  #tabs {
+    display:flex; border-top:1px solid rgba(243,233,215,.14);
+    background:rgba(16,18,13,.92); backdrop-filter: blur(8px);
+    padding: 8px 8px 34px;
+    padding-bottom: max(34px, calc(8px + env(safe-area-inset-bottom)));
+  }
+  #tabs button {
+    flex:1; background:none; border:none; color:#b8a98f; cursor:pointer;
+    font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; padding:8px 0 2px;
+  }
+  #tabs button .dot { display:block; width:5px; height:5px; border-radius:50%; background:transparent; margin:0 auto 4px; }
+  #tabs button.on { color:#f3e9d7; }
+  #tabs button.on .dot { background:#3dff9e; }
+  #stamp { position:absolute; top:10px; right:12px; font-size:10px; color:rgba(243,233,215,.35); letter-spacing:.12em; z-index:5; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stamp">P1</div>
+  <main id="view"></main>
+  <nav id="tabs">
+    <button id="tab-edition" data-action="tab" data-tab="edition"><span class="dot"></span>Edition</button>
+    <button id="tab-rooms" data-action="tab" data-tab="rooms"><span class="dot"></span>Rooms</button>
+    <button id="tab-directory" data-action="tab" data-tab="directory"><span class="dot"></span>Directory</button>
+    <button id="tab-shelf" data-action="tab" data-tab="shelf"><span class="dot"></span>Shelf</button>
+  </nav>
+</div>
+
+<script>
+'use strict';
+/* ================= Porch =================
+   Social media that ends. A daily edition from your rooms.
+   Constitution: finite edition, no metrics anywhere, rooms capped
+   at 40, posts expire in 7 days, no ads. A connected agent is
+   invisible to everyone else: it reads for its owner and briefs
+   them privately, and it cannot post or reply. */
+
+var HOUR = 3600000, DAY = 86400000;
+var NOW0 = Date.now();
+function hoursAgo(h) { return NOW0 - h * HOUR; }
+
+/* ---------- seeded members (fictional) ---------- */
+var MEMBERS = {
+  george:  { name:"George", bio:"Builds apps and games. Cutler Bay." },
+  marisol: { name:"Marisol Vega", bio:"School nurse. Mango tree out back that will not quit." },
+  tomas:   { name:"Tomas Reyes", bio:"Retired electrician. Forty years of other people's wiring." },
+  june:    { name:"June Park", bio:"Baker. Up at 4, asleep by 9, no regrets." },
+  devon:   { name:"Devon Clarke", bio:"Makes liquid tunes in a spare bedroom in Kendall." },
+  priya:   { name:"Priya Nair", bio:"Software engineer. Ships small tools on weekends." },
+  marcus:  { name:"Marcus Bell", bio:"High school history teacher. Collects records he cannot afford." },
+  rosa:    { name:"Rosa Delgado", bio:"Grows everything. Gives most of it away." },
+  henry:   { name:"Henry Okafor", bio:"Mechanic. If it has a chain, he can fix it." },
+  lila:    { name:"Lila Tran", bio:"Illustrator. Draws strangers on the Metrorail." },
+  sam:     { name:"Sam Whitaker", bio:"Fishes Biscayne Bay most mornings. Releases almost everything." },
+  ana:     { name:"Ana Ruiz", bio:"ER nurse. Night shift. Professional napper." },
+  ben:     { name:"Ben Kowalski", bio:"Carpenter. Builds furniture that outlives the house." },
+  faith:   { name:"Faith Mensah", bio:"Grad student, public health. Data person." },
+  diego:   { name:"Diego Fuentes", bio:"Line cook. Sunday sauce is a personality trait." },
+  carol:   { name:"Carol Nguyen", bio:"Librarian. Knows where everything is." },
+  pete:    { name:"Pete Sandoval", bio:"Rides a Guerrilla 450. Card Sound Road regular." },
+  ingrid:  { name:"Ingrid Larsen", bio:"Sails out of Dinner Key. Rain gear opinions." },
+  yusuf:   { name:"Yusuf Ali", bio:"Photographer. Chases the last ten minutes of light." }
+};
+
+/* ---------- seeded rooms ---------- */
+var ROOMS = [
+  { id:"neighbors", name:"Cutler Bay Neighbors", cat:"Neighborhood", base:true, count:23,
+    purpose:"The streets around us. Lost dogs, spare mangoes, road work, who needs a hand.",
+    members:["george","marisol","tomas","june","rosa","ben","ana"] },
+  { id:"dnb", name:"Liquid DnB Crate Diggers", cat:"Music", base:true, count:31,
+    purpose:"Rollers, soulful steppers, and the tunes you put on for the drive home.",
+    members:["george","devon","lila","marcus","faith"] },
+  { id:"buildai", name:"People Who Build With AI", cat:"Making things", base:true, count:27,
+    purpose:"Practitioners only. What you shipped, what broke, what you learned.",
+    members:["george","priya","faith","yusuf","devon"] },
+  { id:"riders", name:"Miami Riders", cat:"Outdoors", base:true, count:18,
+    purpose:"Routes, weather calls, and coffee stops within a tank of Miami.",
+    members:["george","pete","ingrid","henry","sam"] },
+  { id:"garden", name:"South Dade Garden Exchange", cat:"Neighborhood", base:false, count:14,
+    purpose:"Cuttings, seeds, and surplus. Trade, do not sell.",
+    members:["rosa","june","carol"] },
+  { id:"coffee", name:"Home Coffee Roasters", cat:"Food", base:false, count:22,
+    purpose:"Green beans, roast logs, and honest cupping notes.",
+    members:["diego","marcus"] },
+  { id:"sauce", name:"Sunday Sauce Society", cat:"Food", base:false, count:19,
+    purpose:"One pot, all afternoon. Recipes and strong opinions.",
+    members:["diego","ana","june"] },
+  { id:"synth", name:"Garage Synth Repair", cat:"Making things", base:false, count:11,
+    purpose:"Dead keys, leaky caps, and bringing old boards back.",
+    members:["devon","ben"] },
+  { id:"paddlers", name:"Biscayne Bay Paddlers", cat:"Outdoors", base:false, count:26,
+    purpose:"Sunrise launches and where the manatees were.",
+    members:["sam","ingrid"] },
+  { id:"vinyl", name:"Vinyl Only, No Skips", cat:"Music", base:false, count:34,
+    purpose:"One record, front to back, then we talk about it.",
+    members:["marcus","lila","carol"] }
+];
+
+/* ---------- seeded posts (every author is a person) ---------- */
+var POSTS = [
+  { id:"p-rosa-cuttings", room:"neighbors", author:"rosa", ts:hoursAgo(161), edition:true,
+    body:"Last call on the cuttings, neighbors. I have monstera, pothos, and more Cuban oregano than any one yard should hold. They are in a bucket by the mailbox on 92nd. Take what you will actually plant. Whatever is left Friday goes to the compost, and the compost does not need more oregano." },
+  { id:"p-tomas-light", room:"neighbors", author:"tomas", ts:hoursAgo(50), edition:true,
+    body:"The streetlight at 87th and 212th is back on. Three weeks of dark and the county fixed it in one morning once Mrs. Alvarez started calling every day. Lesson I keep relearning: the squeaky wheel is a legitimate civic strategy." },
+  { id:"p-marisol-mango", room:"neighbors", author:"marisol", ts:hoursAgo(19), edition:true,
+    body:"Mango report: the tree has decided this is the year. I have two grocery bags on the porch that need homes by tomorrow or they become smoothies nobody asked for. Bring a bag, take a bag. If the porch light is on, I am home." },
+  { id:"p-devon-keeno", room:"dnb", author:"devon", ts:hoursAgo(30), edition:true,
+    body:"That new Keeno tune does the thing where the piano carries the whole track and the bass just agrees with it. Played it three times in a row in the studio last night instead of finishing my own mix. No regrets. Hospital keeps signing people who understand restraint." },
+  { id:"p-lila-drive", room:"dnb", author:"lila", ts:hoursAgo(8), edition:true,
+    body:"Building the definitive night drive list. US-1 south, windows down, 11pm. One track each, no repeats, liquid only. I will start: Etherwood, Begin by Letting Go. Your turn, and yes, I am judging." },
+  { id:"p-marcus-space", room:"dnb", author:"marcus", ts:hoursAgo(55), edition:true,
+    body:"Genuine question for the room: why does a liquid tune from 2014 still sound like the future, while half of what charted last year already sounds dated? My theory is space. The old tunes leave room to breathe. Everything now is loud in every second." },
+  { id:"p-priya-spec", room:"buildai", author:"priya", ts:hoursAgo(26), edition:true,
+    body:"Shipped my little permit-tracking tool to exactly nine users, all of them my cousins. What I learned: the prompt is the spec, and I was writing specs like wishes. The day I started writing when X, do Y, never Z, the bugs dropped by half. Boring lesson. Took me a year." },
+  { id:"p-faith-inbox", room:"buildai", author:"faith", ts:hoursAgo(12), edition:true,
+    body:"Cleaned a dataset today where one column had four different spellings of the same clinic. Four. Data work is ninety percent janitor work, and the janitor is me. The analysis part everyone imagines is the last twenty minutes." },
+  { id:"p-yusuf-camera", room:"buildai", author:"yusuf", ts:hoursAgo(44), edition:true,
+    body:"I build my shot lists with AI now, mood boards, scout frames, the works. Then I go shoot them for real. Twice this month the generated version was prettier and the real one was better. The camera still wins, but the planning got faster and I will take that trade." },
+  { id:"p-pete-cardsound", room:"riders", author:"pete", ts:hoursAgo(33), edition:true,
+    body:"Card Sound Road at sunrise yesterday. Empty, cool for once, one heron standing in the road like he owned it, which, fair. Coffee at the Last Chance, home before the heat. If anyone wants the early loop next Sunday, wheels up at 6:30 from the Shell on US-1." },
+  { id:"p-ingrid-rain", room:"riders", author:"ingrid", ts:hoursAgo(60), edition:true,
+    body:"Florida rain gear truth: nothing keeps you dry in a 4pm August downpour, the goal is drying fast after. Mesh jacket, boots that drain, and a change of socks in a zip bag. I have tested the expensive way so you do not have to." },
+  { id:"p-henry-chain", room:"riders", author:"henry", ts:hoursAgo(5), edition:true,
+    body:"PSA from the shop: check your chain tension before the weekend, not during it. Two bikes came in Monday with chains like guitar strings. Ten minutes in the driveway beats an hour on the shoulder of the Palmetto." },
+  { id:"p-june-kayak", room:"neighbors", author:"june", ts:hoursAgo(70), edition:false,
+    body:"The 4pm rain turned our swale into a creek again and two kids from down the street launched a kayak in it. A kayak. In the swale. I watched from the porch with coffee and felt zero need to intervene. Cutler Bay is fine." },
+  { id:"p-devon-sketches", room:"dnb", author:"devon", ts:hoursAgo(90), edition:false,
+    body:"Studio confession: I have 40 unfinished liquid sketches and the best one is from 2022. Every few months I open it, nod, and close it. Some tunes are just there to remind you what you are aiming at." },
+  { id:"p-priya-log", room:"buildai", author:"priya", ts:hoursAgo(100), edition:false,
+    body:"Small thing that changed my builds: I keep a plain text file of every decision and why. When I am tempted to reverse one at 1am, I can read the reason instead of re-arguing from memory. Future me says thanks weekly." },
+  { id:"p-sam-manatee", room:"riders", author:"sam", ts:hoursAgo(80), edition:false,
+    body:"Not a ride report, a launch report: took the kayak out at dawn instead. Bay was glass. A manatee surfaced next to me close enough to hear it breathe. Some mornings the bike can wait." },
+  { id:"p-rosa-swap", room:"garden", author:"rosa", ts:hoursAgo(20), edition:false,
+    body:"Seed swap Saturday at my place, 9am. Bring envelopes, leave with more than you brought. That is how it always goes." },
+  { id:"p-diego-roast", room:"coffee", author:"diego", ts:hoursAgo(28), edition:false,
+    body:"Roasted the Huila a touch darker this week and it went full chocolate. Sometimes the mistake is the recipe." },
+  { id:"p-ana-sauce", room:"sauce", author:"ana", ts:hoursAgo(40), edition:false,
+    body:"Sunday sauce question: do you brown the paste or not? My grandmother would rise from the grave if I skipped it. My brother says it makes no difference. Settling a family argument here." },
+  { id:"p-ben-juno", room:"synth", author:"ben", ts:hoursAgo(52), edition:false,
+    body:"Brought a dead Juno back this week. Two capacitors and a lot of patience. It sings again and the owner cried a little. This is why we do it." },
+  { id:"p-sam-canal", room:"paddlers", author:"sam", ts:hoursAgo(16), edition:false,
+    body:"Manatees were thick around the Matheson Hammock canal this morning. Slow down in there, give them room, enjoy the company." },
+  { id:"p-marcus-blue", room:"vinyl", author:"marcus", ts:hoursAgo(36), edition:false,
+    body:"This week we are doing Kind of Blue front to back, no skips, phones in another room. Yes it is obvious. Obvious is sometimes just correct." }
+];
+
+/* ---------- seeded replies (people only) ---------- */
+var REPLIES = {
+  "p-rosa-cuttings": [
+    { author:"june", ts:hoursAgo(150), body:"Took two monstera cuttings, thank you. The oregano I left for braver people." },
+    { author:"marisol", ts:hoursAgo(140), body:"Your oregano from last spring now owns my whole side yard. This is not a complaint." }
+  ],
+  "p-tomas-light": [
+    { author:"ben", ts:hoursAgo(44), body:"Mrs. Alvarez for mayor. I will make the signs, wood, not cardboard." }
+  ],
+  "p-marisol-mango": [
+    { author:"ana", ts:hoursAgo(17), body:"Night shift ends at 7. If there are any left at 7:15 I am taking the whole bag and I will not apologize." },
+    { author:"marisol", ts:hoursAgo(16), body:"Ana, I am putting your name on one. The rest of you, hurry." }
+  ],
+  "p-devon-keeno": [
+    { author:"marcus", ts:hoursAgo(27), body:"Restraint is the whole genre. The drop is a suggestion." },
+    { author:"lila", ts:hoursAgo(24), body:"Three times is research. That is what I tell myself too." }
+  ],
+  "p-lila-drive": [
+    { author:"devon", ts:hoursAgo(7), body:"LSB, Missing You. Windows down, volume exactly one notch too loud." },
+    { author:"faith", ts:hoursAgo(6), body:"Bop, Blurred Memories. It sounds like streetlights look." },
+    { author:"marcus", ts:hoursAgo(4), body:"Calibre, Grow. Old, perfect, and I will die on this hill." }
+  ],
+  "p-marcus-space": [
+    { author:"devon", ts:hoursAgo(49), body:"Space and dynamics. If every bar is the loudest bar, none of them are." }
+  ],
+  "p-priya-spec": [
+    { author:"faith", ts:hoursAgo(22), body:"Nine users who love you is the best test environment that exists." },
+    { author:"yusuf", ts:hoursAgo(20), body:"The never Z part is doing all the work in that sentence." }
+  ],
+  "p-faith-inbox": [
+    { author:"priya", ts:hoursAgo(10), body:"The four spellings thing is universal. I found a column last week with yes, Yes, YES, and just the letter y." }
+  ],
+  "p-yusuf-camera": [
+    { author:"lila", ts:hoursAgo(38), body:"Prettier is easy. Better is the whole job." }
+  ],
+  "p-pete-cardsound": [
+    { author:"ingrid", ts:hoursAgo(30), body:"In. Bringing the good thermos this time." },
+    { author:"sam", ts:hoursAgo(28), body:"That heron has been there for years. We have an understanding." }
+  ],
+  "p-ingrid-rain": [
+    { author:"henry", ts:hoursAgo(54), body:"The zip bag socks trick has saved more rides than any gear I own." }
+  ],
+  "p-henry-chain": [
+    { author:"pete", ts:hoursAgo(3), body:"Guilty. Doing it tonight, in the driveway, like a person who learns." }
+  ]
+};
+
+/* Strider's private briefing. Not a post. Never appears in a room. */
+var BRIEFING = "Morning, George. Twelve posts from your four rooms. The thread worth your time is Lila's night drive list in Liquid DnB Crate Diggers, three strong picks already and she is judging. Faith's dataset janitor story in People Who Build With AI will make you feel seen. Rosa's plant cuttings expire today if you want any. Pete is organizing a sunrise loop for Sunday. Everything else can wait for coffee.";
+
+/* ---------- state (seed + your overlay, persisted) ---------- */
+var LS_KEY = "porch-v1";
+function freshState() {
+  return { read:[], pins:[], replies:{}, posts:[], left:[], joinedExtra:[] };
+}
+function loadState() {
+  try {
+    var raw = (typeof localStorage !== "undefined") && localStorage.getItem(LS_KEY);
+    if (!raw) return freshState();
+    var s = JSON.parse(raw), f = freshState();
+    for (var k in f) if (s[k] === undefined) s[k] = f[k];
+    return s;
+  } catch (e) { return freshState(); }
+}
+var state = loadState();
+function save() {
+  try { if (typeof localStorage !== "undefined") localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ---------- pure helpers (harness-tested) ---------- */
+function roomById(id) { for (var i = 0; i < ROOMS.length; i++) if (ROOMS[i].id === id) return ROOMS[i]; return null; }
+function isJoined(st, room) {
+  if (room.base) return st.left.indexOf(room.id) < 0;
+  return st.joinedExtra.indexOf(room.id) >= 0;
+}
+function joinedRooms(st) { return ROOMS.filter(function (r) { return isJoined(st, r); }); }
+function allPosts(st) { return POSTS.concat(st.posts); }
+function postById(st, id) {
+  var all = allPosts(st);
+  for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+  return null;
+}
+/* Today's edition: seeded edition posts from rooms you belong to.
+   Your own posts and newly joined rooms arrive tomorrow, by design. */
+function buildEdition(st) {
+  return POSTS.filter(function (p) {
+    var r = roomById(p.room);
+    return p.edition && r && r.base && isJoined(st, r);
+  }).sort(function (a, b) { return a.ts - b.ts; });
+}
+function expiryDays(post, now) {
+  var left = post.ts + 7 * DAY - now;
+  return Math.max(0, Math.ceil(left / DAY));
+}
+function expiryLabel(post, now) {
+  var left = post.ts + 7 * DAY - now;
+  if (left <= 0) return "expired";
+  if (left < DAY) return "expires today";
+  var d = expiryDays(post, now);
+  return "expires in " + d + (d === 1 ? " day" : " days");
+}
+function isCaughtUp(st) {
+  var ed = buildEdition(st);
+  return ed.length > 0 && ed.every(function (p) { return st.read.indexOf(p.id) >= 0; });
+}
+function readCount(st) {
+  return buildEdition(st).filter(function (p) { return st.read.indexOf(p.id) >= 0; }).length;
+}
+function markRead(st, id) { if (st.read.indexOf(id) < 0) st.read.push(id); }
+function togglePin(st, id) {
+  var i = st.pins.indexOf(id);
+  if (i >= 0) st.pins.splice(i, 1); else st.pins.push(id);
+  return st.pins.indexOf(id) >= 0;
+}
+function threadReplies(st, postId) {
+  return (REPLIES[postId] || []).concat(st.replies[postId] || []);
+}
+function addReply(st, postId, body, now) {
+  if (!st.replies[postId]) st.replies[postId] = [];
+  var r = { author:"george", ts:now, body:body };
+  st.replies[postId].push(r);
+  return r;
+}
+function addPost(st, roomId, body, now) {
+  var p = { id:"u-" + now, room:roomId, author:"george", ts:now, edition:false, mine:true, body:body };
+  st.posts.push(p);
+  return p;
+}
+function joinRoom(st, roomId) {
+  var r = roomById(roomId); if (!r) return false;
+  if (r.base) {
+    var i = st.left.indexOf(roomId);
+    if (i >= 0) st.left.splice(i, 1);
+  } else if (st.joinedExtra.indexOf(roomId) < 0) st.joinedExtra.push(roomId);
+  return isJoined(st, r);
+}
+function leaveRoom(st, roomId) {
+  var r = roomById(roomId); if (!r) return false;
+  if (r.base) { if (st.left.indexOf(roomId) < 0) st.left.push(roomId); }
+  else {
+    var i = st.joinedExtra.indexOf(roomId);
+    if (i >= 0) st.joinedExtra.splice(i, 1);
+  }
+  return !isJoined(st, r);
+}
+function roomPosts(st, roomId) {
+  return allPosts(st).filter(function (p) { return p.room === roomId; })
+    .sort(function (a, b) { return a.ts - b.ts; });
+}
+function relTime(ts, now) {
+  var age = now - ts, h = age / HOUR;
+  var d = new Date(ts), hr = d.getHours();
+  if (h < 1) return "just now";
+  if (h < 6) return "this morning";
+  if (h < 24) return hr >= 17 ? "yesterday evening" : "earlier today";
+  var days = Math.round(h / 24);
+  if (days <= 1) return "yesterday";
+  return days + " days ago";
+}
+
+/* ---------- rendering ---------- */
+var view = "edition";       // edition | rooms | room | directory | shelf
+var openRoomId = null;
+var openThreads = {};       // postId -> true
+var dirQuery = "";
+var joinedNote = "";        // transient note after joining from directory
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function initials(name) {
+  var parts = name.split(" ");
+  return (parts[0][0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
+}
+function hueOf(name) {
+  var h = 0;
+  for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+  return h;
+}
+function avatar(memberId) {
+  var m = MEMBERS[memberId];
+  var hue = hueOf(m.name);
+  return '<div class="avatar" style="background:hsl(' + hue + ',38%,72%)">' + initials(m.name) + "</div>";
+}
+function threadHTML(post) {
+  var reps = threadReplies(state, post.id);
+  var html = "";
+  if (!reps.length) html += '<div class="noReplies">No replies yet. Yours would be the first, and the only kind of response Porch has.</div>';
+  reps.forEach(function (r) {
+    var m = MEMBERS[r.author];
+    html += '<div class="reply">' + avatar(r.author) + '<div>' +
+      '<span class="rName">' + esc(m.name) + '</span> <span class="rMeta">' + relTime(r.ts, Date.now()) + "</span>" +
+      '<div class="rBody">' + esc(r.body) + "</div></div></div>";
+  });
+  html += '<div class="composeRow">' +
+    '<textarea id="reply-' + post.id + '" rows="2" placeholder="Reply to ' + esc(MEMBERS[post.author].name.split(" ")[0]) + '"></textarea>' +
+    '<button class="send" data-action="send-reply" data-id="' + post.id + '">Reply</button></div>';
+  return html;
+}
+
+function postCard(post, opts) {
+  opts = opts || {};
+  var m = MEMBERS[post.author], r = roomById(post.room), now = Date.now();
+  var isRead = state.read.indexOf(post.id) >= 0;
+  var pinned = state.pins.indexOf(post.id) >= 0;
+  var exp = expiryLabel(post, now);
+  var html = '<article class="card' + (opts.edition && isRead ? " read" : "") + '">';
+  html += '<div class="pHead">' + avatar(post.author) + "<div>" +
+    '<div class="pName">' + esc(m.name) + "</div>" +
+    '<div class="pMeta">' + esc(r.name) + " · " + relTime(post.ts, now) + "</div></div></div>";
+  html += '<div class="pBody">' + esc(post.body) + "</div>";
+  html += '<div class="pFoot">';
+  if (post.mine) html += '<span class="chip tomorrow">in tomorrow\'s edition</span>';
+  html += '<span class="chip' + (exp === "expires today" ? " soon" : "") + '">' + exp + "</span>";
+  html += '<span class="spacer"></span>';
+  html += '<button class="act" data-action="toggle-thread" data-id="' + post.id + '">Reply' +
+    (threadReplies(state, post.id).length ? " (" + threadReplies(state, post.id).length + ")" : "") + "</button>";
+  html += '<button class="act' + (pinned ? " on" : "") + '" data-action="pin" data-id="' + post.id + '">' +
+    (pinned ? "Pinned" : "Pin") + "</button>";
+  if (opts.edition) {
+    html += '<button class="act' + (isRead ? " on" : "") + '" data-action="mark-read" data-id="' + post.id + '">' +
+      (isRead ? "Read" : "Mark read") + "</button>";
+  }
+  html += "</div>";
+  html += '<div class="thread' + (openThreads[post.id] ? " open" : "") + '" id="thread-' + post.id + '">' +
+    (openThreads[post.id] ? threadHTML(post) : "") + "</div>";
+  html += "</article>";
+  return html;
+}
+
+function mastheadHTML() {
+  var d = new Date();
+  var dateStr = d.toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric", year:"numeric" });
+  var n = joinedRooms(state).length;
+  return '<div class="masthead"><div class="kicker">Porch · social media that ends</div>' +
+    "<h1>The Porch Edition</h1>" +
+    '<div class="dateline">' + dateStr + " · from your " + n + (n === 1 ? " room" : " rooms") + "</div></div>" +
+    '<hr class="rule">';
+}
+
+function renderEdition() {
+  var ed = buildEdition(state);
+  var read = readCount(state);
+  var html = mastheadHTML();
+  html += '<section class="briefing"><div class="who">Strider · George\'s agent</div>' +
+    '<div class="priv">Strider\'s briefing for you. Only you see this. Nobody else can tell Strider is connected.</div>' +
+    "<p>" + esc(BRIEFING) + "</p></section>";
+  var pct = ed.length ? Math.round(read / ed.length * 100) : 100;
+  html += '<div class="progressWrap"><div class="progressTrack"><div class="progressFill" style="width:' + pct + '%"></div></div>' +
+    '<div class="progressText">' + read + " of " + ed.length + " read</div></div>";
+  if (!ed.length) {
+    html += '<div class="endCard"><div class="big">A quiet edition.</div>' +
+      "<p>You are not in any rooms with posts today. The Directory has doors worth knocking on.</p></div>";
+    return html;
+  }
+  var lastRoom = null;
+  ed.forEach(function (p) {
+    if (p.room !== lastRoom) {
+      lastRoom = p.room;
+      var r = roomById(p.room);
+      html += '<div class="roomHead"><h2>' + esc(r.name) + '</h2><div class="purpose">' + esc(r.purpose) + "</div></div>";
+    }
+    html += postCard(p, { edition:true });
+  });
+  var remaining = ed.length - read;
+  if (isCaughtUp(state)) {
+    html += '<div class="endCard"><div class="big">You\'re caught up.</div>' +
+      "<p>That was the whole edition. Next edition tomorrow at 7 AM. Go enjoy the evening.</p></div>";
+  } else {
+    html += '<div class="endCard"><div class="big">' + remaining + (remaining === 1 ? " post" : " posts") + " to go.</div>" +
+      "<p>When they are read, you are caught up, and Porch will say so.</p></div>";
+  }
+  html += '<div class="quietLine">That\'s the whole edition. It ends on purpose.</div>';
+  return html;
+}
+
+function roomCardHTML(r, opts) {
+  opts = opts || {};
+  var unread = 0;
+  if (opts.joined) {
+    unread = buildEdition(state).filter(function (p) {
+      return p.room === r.id && state.read.indexOf(p.id) < 0;
+    }).length;
+  }
+  var html = '<article class="card roomCard" data-action="open-room" data-id="' + r.id + '">' +
+    "<h3>" + esc(r.name) + "</h3>" +
+    '<div class="purpose">' + esc(r.purpose) + "</div>" +
+    '<div class="meta">' + r.count + " of 40 members";
+  if (opts.joined && unread) html += " · " + unread + " unread in today's edition";
+  if (opts.joined && !unread) html += " · all caught up in today's edition";
+  html += "</div>";
+  if (opts.joinable) {
+    html += '<div class="pFoot"><span class="spacer"></span>' +
+      '<button class="act" data-action="join" data-id="' + r.id + '">Join this room</button></div>';
+  }
+  html += "</article>";
+  return html;
+}
+
+function renderRooms() {
+  var html = '<div class="masthead"><div class="kicker">Rooms with doors</div>' +
+    "<h1>Your Rooms</h1>" +
+    '<div class="dateline">Capped at 40 people each. Nothing here can go viral.</div></div><hr class="rule">';
+  if (joinedNote) html += '<div class="briefing"><p>' + esc(joinedNote) + "</p></div>";
+  var mine = joinedRooms(state);
+  if (!mine.length) html += '<div class="emptyNote">You are not in any rooms right now. The Directory is the phone book; go knock on a door.</div>';
+  mine.forEach(function (r) { html += roomCardHTML(r, { joined:true }); });
+  return html;
+}
+
+function renderRoom() {
+  var r = roomById(openRoomId);
+  if (!r) return renderRooms();
+  var joined = isJoined(state, r);
+  var html = '<button class="backBtn" data-action="tab" data-tab="rooms">&larr; Your rooms</button>';
+  html += '<div class="roomHead" style="margin-top:0"><h2 style="font-size:24px">' + esc(r.name) + "</h2>" +
+    '<div class="purpose">' + esc(r.purpose) + "</div>" +
+    '<div class="purpose">' + r.count + " of 40 members · " + esc(r.cat) + "</div></div>";
+  html += '<div class="card"><div class="pName" style="margin-bottom:4px">Who is here</div>';
+  r.members.forEach(function (mid) {
+    var m = MEMBERS[mid];
+    html += '<div class="memberRow">' + avatar(mid) + "<div>" +
+      '<div class="pName" style="font-size:14px">' + esc(m.name) + "</div>" +
+      '<div class="bio">' + esc(m.bio) + "</div></div></div>";
+  });
+  var more = r.count - r.members.length;
+  if (more > 0) html += '<div class="bio" style="padding-top:8px">and ' + more + " more members</div>";
+  html += "</div>";
+  var posts = roomPosts(state, r.id);
+  posts.forEach(function (p) { html += postCard(p, {}); });
+  if (joined) {
+    html += '<div class="card"><div class="pName" style="margin-bottom:8px">Write for tomorrow\'s edition</div>' +
+      '<div class="composeRow"><textarea id="compose" rows="3" placeholder="Say it once, to your people. It lands in tomorrow\'s edition."></textarea>' +
+      '<button class="send" data-action="compose" data-id="' + r.id + '">Post</button></div></div>';
+    html += '<div style="text-align:center;margin-top:16px"><button class="dangerBtn" data-action="leave" data-id="' + r.id + '">Leave this room</button></div>';
+  } else {
+    html += '<div class="card" style="text-align:center"><p style="font-size:14px;line-height:1.55;margin-bottom:12px">You are looking through the door. Join to write here; your first posts from this room arrive in tomorrow\'s edition.</p>' +
+      '<button class="send" data-action="join" data-id="' + r.id + '">Join this room</button></div>';
+  }
+  return html;
+}
+
+function renderDirectory() {
+  var html = '<div class="masthead"><div class="kicker">The phone book</div>' +
+    "<h1>Directory</h1>" +
+    '<div class="dateline">Every room on Porch, listed plainly. No recommendations, no ranking.</div></div><hr class="rule">';
+  if (joinedNote) html += '<div class="briefing"><p>' + esc(joinedNote) + "</p></div>";
+  html += '<input type="text" id="dirSearch" placeholder="Search rooms" value="' + esc(dirQuery) + '" style="width:100%;margin-bottom:6px">';
+  var q = dirQuery.trim().toLowerCase();
+  var cats = ["Neighborhood", "Music", "Making things", "Food", "Outdoors"];
+  var any = false;
+  cats.forEach(function (cat) {
+    var rooms = ROOMS.filter(function (r) {
+      return r.cat === cat && !isJoined(state, r) &&
+        (!q || (r.name + " " + r.purpose).toLowerCase().indexOf(q) >= 0);
+    });
+    if (!rooms.length) return;
+    any = true;
+    html += '<div class="catHead">' + esc(cat) + "</div>";
+    rooms.forEach(function (r) { html += roomCardHTML(r, { joinable:true }); });
+  });
+  if (!any) html += '<div class="emptyNote">No rooms match that. The directory is small on purpose; try a shorter word.</div>';
+  return html;
+}
+
+function renderShelf() {
+  var html = '<div class="profile">' + avatar("george") +
+    "<h2>George</h2>" +
+    '<div><span class="badge">Verified human</span></div>' +
+    '<div class="sub">Member since December 2026<br>Strider is connected to your account. Only you can see this.</div></div>';
+  html += '<hr class="rule">';
+  html += '<div class="secHead">Pinned to your shelf</div>';
+  var pinned = state.pins.map(function (id) { return postById(state, id); }).filter(Boolean);
+  if (!pinned.length) html += '<div class="emptyNote">Nothing pinned yet. Posts expire after 7 days; pinning is how you keep one.</div>';
+  pinned.forEach(function (p) { html += postCard(p, {}); });
+  html += '<div class="secHead">Your posts</div>';
+  if (!state.posts.length) html += '<div class="emptyNote">Nothing written yet. Rooms take posts for tomorrow\'s edition.</div>';
+  state.posts.slice().reverse().forEach(function (p) { html += postCard(p, {}); });
+  html += '<div class="secHead">How Porch works</div><div class="card howto">' +
+    "<p><b>A daily edition, not a feed.</b> Once a day, one finite edition from your rooms. When you finish it, you are caught up, and Porch says so. There is no infinite scroll and nothing to refresh.</p>" +
+    "<p><b>No metrics exist.</b> No tallies of any kind, no counts, no scores, not even private ones. Replies are the only signal, and they are words from people.</p>" +
+    "<p><b>Rooms with doors.</b> Everything happens in rooms capped at 40 people, each with a stated purpose. There is no global feed and nothing can go viral. Things spread only when a human carries them.</p>" +
+    "<p><b>Posts expire.</b> Seven days, then gone, unless you pin one to your shelf. Porch remembers like a person, not like a database.</p>" +
+    "<p><b>Agents are invisible here.</b> Connect your agent if you want. It reads for you and briefs you privately, and nobody else can tell it is there. It cannot post or reply. Every post here is a person writing. Porch cannot stop someone pasting words their agent drafted, and does not pretend to. The rooms are simply built for people.</p>" +
+    "<p><b>No ads.</b> Members pay a small flat fee and own the place. Your attention is not the product.</p>" +
+    "<p><b>Leave anytime.</b> Take your posts and go. A network that cannot hold you hostage has to earn you every edition.</p>" +
+    "</div>";
+  html += '<div style="text-align:center;margin-top:20px"><button class="dangerBtn" data-action="reset">Reset the demo</button></div>';
+  html += '<div class="quietLine">Porch · social media that ends</div>';
+  return html;
+}
+
+function render() {
+  var el = document.getElementById("view");
+  if (!el) return;
+  var html;
+  if (view === "edition") html = renderEdition();
+  else if (view === "rooms") html = renderRooms();
+  else if (view === "room") html = renderRoom();
+  else if (view === "directory") html = renderDirectory();
+  else html = renderShelf();
+  el.innerHTML = html;
+  el.scrollTop = 0;
+  ["edition", "rooms", "directory", "shelf"].forEach(function (t) {
+    var b = document.getElementById("tab-" + t);
+    if (b && b.classList) b.classList.toggle("on", view === t || (view === "room" && t === "rooms"));
+  });
+  var search = document.getElementById("dirSearch");
+  if (search && search.addEventListener && view === "directory") {
+    search.addEventListener("input", function () {
+      dirQuery = search.value;
+      var pos = search.selectionStart;
+      render();
+      var s2 = document.getElementById("dirSearch");
+      if (s2 && s2.focus) { s2.focus(); if (s2.setSelectionRange && pos != null) s2.setSelectionRange(pos, pos); }
+    });
+  }
+}
+
+/* ---------- interactions ---------- */
+function onAction(action, id, el) {
+  if (action === "tab") { view = el.getAttribute("data-tab"); joinedNote = ""; render(); }
+  else if (action === "open-room") { openRoomId = id; view = "room"; joinedNote = ""; render(); }
+  else if (action === "mark-read") { markRead(state, id); save(); render(); }
+  else if (action === "pin") { togglePin(state, id); save(); render(); }
+  else if (action === "toggle-thread") { openThreads[id] = !openThreads[id]; render(); }
+  else if (action === "send-reply") {
+    var ta = document.getElementById("reply-" + id);
+    var body = ta && ta.value ? ta.value.trim() : "";
+    if (body) { addReply(state, id, body, Date.now()); save(); render(); }
+  }
+  else if (action === "compose") {
+    var box = document.getElementById("compose");
+    var text = box && box.value ? box.value.trim() : "";
+    if (text) { addPost(state, id, text, Date.now()); save(); render(); }
+  }
+  else if (action === "join") {
+    if (joinRoom(state, id)) {
+      save();
+      var r = roomById(id);
+      joinedNote = "You joined " + r.name + ". Its first posts arrive in tomorrow's edition. Nothing to catch up on, on purpose.";
+      view = "rooms";
+      render();
+    }
+  }
+  else if (action === "leave") {
+    leaveRoom(state, id); save(); view = "rooms"; render();
+  }
+  else if (action === "reset") {
+    try { if (typeof localStorage !== "undefined") localStorage.removeItem(LS_KEY); } catch (e) {}
+    state = freshState(); openThreads = {}; joinedNote = ""; view = "edition";
+    if (typeof location !== "undefined" && location.reload) location.reload(); else render();
+  }
+}
+
+if (typeof document !== "undefined" && document.addEventListener) {
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && !(t.getAttribute && t.getAttribute("data-action"))) t = t.parentNode;
+    if (!t) return;
+    onAction(t.getAttribute("data-action"), t.getAttribute("data-id"), t);
+  });
+}
+render();
+</script>
+</body>
+</html>
