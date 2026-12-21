@@ -1,0 +1,18 @@
+{
+    "background_color": "#191c15",
+    "description": "An open forum in chronological order, mutual friends, and a porch that looks like you. No metrics, no ads, no endless feed.",
+    "display": "standalone",
+    "icons": [
+        {
+            "purpose": "any",
+            "sizes": "any",
+            "src": "icon.svg",
+            "type": "image/svg+xml"
+        }
+    ],
+    "name": "Porch \u00b7 Social media that ends",
+    "scope": "./",
+    "short_name": "Porch",
+    "start_url": "./index.html",
+    "theme_color": "#191c15"
+}
